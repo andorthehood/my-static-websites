@@ -31,7 +31,7 @@ const Post: NextPage<PostProps> = function Post(props) {
 };
 
 export const getStaticPaths: GetStaticPaths = async function getStaticPaths() {
-	const posts = await collectPosts();
+	const posts = await collectPosts('./_posts/');
 	const postFiles = Object.values(posts).map(({ slug }) => slug);
 	const paths = postFiles.map(file => ({ params: { slug: file } }));
 	return {
@@ -41,7 +41,7 @@ export const getStaticPaths: GetStaticPaths = async function getStaticPaths() {
 };
 
 export const getStaticProps: GetStaticProps = async function (context): Promise<GetStaticPropsResult<PostProps>> {
-	const posts = await collectPosts();
+	const posts = await collectPosts('./_posts/');
 	const post = posts.find(({ slug }) => slug === context.params?.slug) || posts[0];
 	return {
 		props: post,
