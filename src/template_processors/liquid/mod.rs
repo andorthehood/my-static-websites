@@ -4,6 +4,7 @@
 /// including conditional tags, renders, for loops, assign tags, unless tags, and variable substitution.
 mod _if;
 mod assign;
+mod dependencies;
 mod for_loop;
 mod nested_access;
 mod parse_render_tag;
@@ -18,6 +19,7 @@ mod whitespace;
 
 pub use _if::process_liquid_conditional_tags;
 pub use assign::process_liquid_assign_tags;
+pub(super) use dependencies::track_reads;
 pub use for_loop::process_liquid_for_loops;
 pub use processor::process_liquid_tags_with_assigns;
 pub use remove::remove_liquid_variables;

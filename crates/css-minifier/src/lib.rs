@@ -22,7 +22,13 @@ use std::{io, path::Path};
 pub const INPUT_EXTENSION: &str = "css";
 pub const OUTPUT_EXTENSION: &str = "css";
 
-pub fn transform(_path: &Path, contents: &[u8]) -> io::Result<Vec<u8>> {
+type ReportDependency<'a> = dyn FnMut(&Path, Option<(&Path, &[u8])>) + 'a;
+
+pub fn transform(
+    _path: &Path,
+    contents: &[u8],
+    _report: &mut ReportDependency<'_>,
+) -> io::Result<Vec<u8>> {
     Ok(minifier::minify_css(&String::from_utf8_lossy(contents)).into_bytes())
 }
 
@@ -34,7 +40,7 @@ mod tests {
     fn transform_minifies_css() {
         let contents = b"body   {   margin:   0;   padding:   0;   }";
         assert_eq!(
-            transform(Path::new("style.css"), contents).unwrap(),
+            transform(Path::new("style.css"), contents, &mut |_, _| {}).unwrap(),
             b"body{margin:0;padding:0;}"
         );
     }

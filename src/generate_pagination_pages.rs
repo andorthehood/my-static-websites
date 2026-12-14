@@ -21,6 +21,7 @@ pub fn generate_pagination_pages(
     }
 
     let total_pages = posts.len().div_ceil(posts_per_page);
+    let output_directory = format!("{}/{site_name}/", config.output_dir);
 
     for page_num in 1..=total_pages {
         let start = (page_num - 1) * posts_per_page;
@@ -77,8 +78,10 @@ pub fn generate_pagination_pages(
         );
 
         // Try to render using pagination layout template
+        let page_slug = format!("page{page_num}");
         let body = match load_and_render_pagination_layout(
             site_name,
+            &format!("{output_directory}{page_slug}"),
             global_variables.get("pagination_layout"),
             &variables,
             includes,
@@ -90,8 +93,8 @@ pub fn generate_pagination_pages(
 
         render_page(
             &body,
-            &format!("{}/{site_name}/", config.output_dir),
-            &format!("page{page_num}"),
+            &output_directory,
+            &page_slug,
             main_layout,
             includes,
             &variables,

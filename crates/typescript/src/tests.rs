@@ -11,7 +11,8 @@ const a = document.querySelector<HTMLElement>('a');
 const b = (a as HTMLElement)!;
 ";
 
-    let js = String::from_utf8(transform(Path::new("router.ts"), ts).unwrap()).unwrap();
+    let js =
+        String::from_utf8(transform(Path::new("router.ts"), ts, &mut |_, _| {}).unwrap()).unwrap();
 
     assert!(!js.contains("interface X"));
     assert!(!js.contains("HTMLAnchorElement"));
@@ -96,7 +97,9 @@ fn preserves_url_in_string_literal() {
 		.then(function(blob){ URL.createObjectURL(blob); });
 })();
 		"#;
-    let js = String::from_utf8(transform(Path::new("url.ts"), ts.as_bytes()).unwrap()).unwrap();
+    let js =
+        String::from_utf8(transform(Path::new("url.ts"), ts.as_bytes(), &mut |_, _| {}).unwrap())
+            .unwrap();
     assert!(js.contains("https://cdn.polgarand.org/clippy/swaying.gif"));
 }
 

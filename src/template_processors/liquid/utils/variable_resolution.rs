@@ -1,3 +1,4 @@
+use super::super::dependencies::{lookup, record_prefix};
 use std::collections::HashMap;
 
 /// Gets all items from an array-like structure in the variables `HashMap`
@@ -12,17 +13,21 @@ pub fn get_array_items(
     source: &str,
     variables: &HashMap<String, String>,
 ) -> Vec<HashMap<String, String>> {
+    let prefix = format!("{source}.");
+    record_prefix(&prefix);
+
     let mut items = Vec::new();
     let mut current_index = 0;
 
     loop {
         let mut item = HashMap::new();
         let mut found_any = false;
+        let index_prefix = format!("{current_index}.");
 
         // Look for all properties of the current item
         for (key, value) in variables {
-            if let Some(stripped) = key.strip_prefix(&format!("{source}.")) {
-                if let Some(remainder) = stripped.strip_prefix(&format!("{current_index}.")) {
+            if let Some(stripped) = key.strip_prefix(&prefix) {
+                if let Some(remainder) = stripped.strip_prefix(&index_prefix) {
                     item.insert(remainder.to_string(), value.clone());
                     found_any = true;
                 }
@@ -56,7 +61,7 @@ pub fn resolve_variable_value(
         Some(expression[1..expression.len() - 1].to_string())
     } else {
         // Try to look up as a variable name
-        variables.get(expression).cloned()
+        lookup(variables, expression).cloned()
     }
 }
 
@@ -67,6 +72,7 @@ pub fn resolve_variable_value(
 pub fn find_collection_size(collection_name: &str, variables: &HashMap<String, String>) -> usize {
     let mut max_index = 0;
     let collection_prefix = format!("{collection_name}.");
+    record_prefix(&collection_prefix);
 
     for key in variables.keys() {
         if key.starts_with(&collection_prefix) {

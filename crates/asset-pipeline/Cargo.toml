@@ -6,6 +6,7 @@ publish = false
 
 # These dependency tables are the registry, in execution order.
 # Each plugin exports INPUT_EXTENSION, OUTPUT_EXTENSION, and transform.
+# Transforms report external file inputs through the dependency callback.
 [dependencies.lepkefing-typescript]
 path = "../typescript"
 

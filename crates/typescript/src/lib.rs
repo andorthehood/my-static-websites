@@ -20,7 +20,13 @@ use type_annotations::remove_type_annotations;
 pub const INPUT_EXTENSION: &str = "ts";
 pub const OUTPUT_EXTENSION: &str = "js";
 
-pub fn transform(_path: &Path, contents: &[u8]) -> io::Result<Vec<u8>> {
+type ReportDependency<'a> = dyn FnMut(&Path, Option<(&Path, &[u8])>) + 'a;
+
+pub fn transform(
+    _path: &Path,
+    contents: &[u8],
+    _report: &mut ReportDependency<'_>,
+) -> io::Result<Vec<u8>> {
     Ok(strip_typescript_types(&String::from_utf8_lossy(contents)).into_bytes())
 }
 

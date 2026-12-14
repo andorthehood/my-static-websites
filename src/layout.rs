@@ -1,10 +1,11 @@
+use crate::cache::BuildCache;
 use crate::config::SiteConfig;
 use crate::error::Result;
 use std::fs;
 use std::path::Path;
 
 use crate::template_processors::liquid::replace_template_variables;
-use crate::template_processors::process_template_tags;
+use crate::template_processors::process_template_tags_cached;
 use crate::types::{TemplateIncludes, Variables};
 use std::collections::HashMap;
 
@@ -41,6 +42,7 @@ pub fn insert_body_into_layout(layout: &str, body: &str) -> Result<String> {
 /// Returns an error if the layout is configured but cannot be loaded or rendered.
 pub fn load_and_render_pagination_layout(
     site_name: &str,
+    output_path: &str,
     layout_name: Option<&String>,
     context_variables: &Variables,
     includes: &TemplateIncludes,
@@ -61,15 +63,20 @@ pub fn load_and_render_pagination_layout(
     })?;
 
     // Process the layout content with all template tags and variables
-    let rendered_content =
-        process_template_tags(&layout_content, context_variables, Some(includes), None).map_err(
-            |err| {
-                crate::error::Error::Liquid(format!(
-                    "Failed to render pagination layout '{}': {}",
-                    layout_name, err
-                ))
-            },
-        )?;
+    let cache = BuildCache::new(&config.output_dir, site_name);
+    let rendered_content = process_template_tags_cached(
+        &cache,
+        (output_path, "pagination-layout"),
+        &layout_content,
+        context_variables,
+        Some(includes),
+    )
+    .map_err(|err| {
+        crate::error::Error::Liquid(format!(
+            "Failed to render pagination layout '{}': {}",
+            layout_name, err
+        ))
+    })?;
 
     Ok(Some(rendered_content))
 }
