@@ -1,4 +1,4 @@
-use crate::converters::typescript::utils::{is_identifier_char, push_char_from};
+use crate::utils::{is_identifier_char, push_char_from};
 
 /// Represents the state of string and comment parsing
 #[allow(clippy::struct_excessive_bools)]

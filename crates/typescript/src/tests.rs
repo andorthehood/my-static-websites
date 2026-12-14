@@ -1,4 +1,25 @@
-use super::strip_typescript_types;
+use super::{strip_typescript_types, transform};
+use std::path::Path;
+
+#[test]
+fn transform_strips_types() {
+    let ts = br"
+interface X { a: string }
+const links: HTMLAnchorElement[] = [];
+function f(x: number): Promise<void> { return new Promise<void>((resolve)=>resolve()); }
+const a = document.querySelector<HTMLElement>('a');
+const b = (a as HTMLElement)!;
+";
+
+    let js = String::from_utf8(transform(Path::new("router.ts"), ts).unwrap()).unwrap();
+
+    assert!(!js.contains("interface X"));
+    assert!(!js.contains("HTMLAnchorElement"));
+    assert!(!js.contains("Promise<void>"));
+    assert!(!js.contains("<HTMLElement>"));
+    assert!(!js.contains(" as "));
+    assert!(!js.contains("!;"));
+}
 
 #[test]
 fn strips_router_like_types() {
@@ -57,7 +78,6 @@ function handleLinkClick(event: Event): void {
     assert!(js.contains("function handleStyleTags(data)"));
     assert!(js.contains("pageSpecificStyleTags.forEach((style) => style.remove());"));
     assert!(js.contains("return new Promise((resolve) => {"));
-    // Avoid brittle formatting checks for browser APIs; converter is covered by copier tests as well
 }
 
 #[test]
@@ -76,7 +96,7 @@ fn preserves_url_in_string_literal() {
 		.then(function(blob){ URL.createObjectURL(blob); });
 })();
 		"#;
-    let js = strip_typescript_types(ts);
+    let js = String::from_utf8(transform(Path::new("url.ts"), ts.as_bytes()).unwrap()).unwrap();
     assert!(js.contains("https://cdn.polgarand.org/clippy/swaying.gif"));
 }
 

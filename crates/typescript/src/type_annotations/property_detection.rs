@@ -1,4 +1,4 @@
-use crate::converters::typescript::utils::is_identifier_char;
+use crate::utils::is_identifier_char;
 
 /// Finds the start of the property name by walking backwards
 pub fn find_property_name_start(b: &[u8], mut j: usize) -> usize {

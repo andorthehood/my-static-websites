@@ -2,7 +2,7 @@
 use core::arch::global_asm;
 
 #[cfg(target_arch = "x86_64")]
-global_asm!(include_str!("../optimize_hex_color_x86_64.s"));
+global_asm!(include_str!("optimize_hex_color_x86_64.s"));
 
 #[cfg(target_arch = "x86_64")]
 extern "C" {

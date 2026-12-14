@@ -1,4 +1,4 @@
-use crate::converters::typescript::is_identifier_char::is_identifier_byte;
+use crate::is_identifier_char::is_identifier_byte;
 
 #[inline]
 pub fn is_identifier_char(c: char) -> bool {

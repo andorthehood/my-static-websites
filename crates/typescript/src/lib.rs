@@ -1,3 +1,5 @@
+use std::{io, path::Path};
+
 mod is_identifier_char;
 
 mod as_casts;
@@ -15,6 +17,13 @@ use postfix_non_null::remove_postfix_non_null;
 use query_selector_generics::remove_query_selector_generics;
 use type_annotations::remove_type_annotations;
 
+pub const INPUT_EXTENSION: &str = "ts";
+pub const OUTPUT_EXTENSION: &str = "js";
+
+pub fn transform(_path: &Path, contents: &[u8]) -> io::Result<Vec<u8>> {
+    Ok(strip_typescript_types(&String::from_utf8_lossy(contents)).into_bytes())
+}
+
 /// Minimal TypeScript-to-JavaScript stripper tailored for constructs used in router.ts.
 /// This does not fully parse TS; it heuristically removes:
 /// - `interface ... { ... }` blocks
@@ -26,7 +35,7 @@ use type_annotations::remove_type_annotations;
 /// - Postfix non-null assertions like `value!` or `call()`
 ///
 /// It intentionally does NOT implement enums or other TS features.
-pub fn strip_typescript_types(input: &str) -> String {
+fn strip_typescript_types(input: &str) -> String {
     let without_interfaces = remove_interface_blocks(input);
     let without_generics = remove_query_selector_generics(&without_interfaces);
     let without_call_generics = remove_generics_before_calls(&without_generics);
