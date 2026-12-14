@@ -134,7 +134,7 @@ Environment overrides use the `STATIC_SITE_` prefix. For example, `STATIC_SITE_O
 
 ### Deploy to Cloudflare Pages
 
-In GitHub Actions, open **Deploy to Cloudflare Pages**, click **Run workflow**, and select `main`. Choose `polgarand.org`, `polgarhivatal.nl`, or both. The workflow builds and verifies the selected sites before deploying them.
+In GitHub Actions, open **Deploy polgarand.org to Cloudflare Pages** or **Deploy polgarhivatal.nl to Cloudflare Pages**. Click **Run workflow** and select `main`. Each workflow builds and verifies its site before deploying it.
 
 ## Site Structure
 
