@@ -1,10 +1,10 @@
-name: Deploy polgarhivatal.nl to Cloudflare Pages
+name: Deploy polgarand.org
 
 on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy-polgarhivatal-production
+  group: deploy-polgarand-production
   cancel-in-progress: false
 
 permissions:
@@ -15,7 +15,7 @@ env:
 
 jobs:
   build:
-    name: Generate polgarhivatal.nl
+    name: Generate polgarand.org
     runs-on: ubuntu-24.04
     timeout-minutes: 15
 
@@ -36,22 +36,22 @@ jobs:
         run: rustup toolchain install 1.87.0 --profile minimal --no-self-update
 
       - name: Generate site
-        run: cargo +1.87.0 run --locked -- generate polgarhivatal.nl
+        run: cargo +1.87.0 run --locked -- generate polgarand.org
 
       - name: Verify generated site
-        run: test -f out/polgarhivatal.nl/index.html
+        run: test -f out/polgarand.org/index.html
 
       - name: Upload generated site
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: polgarhivatal-site
-          path: out/polgarhivatal.nl
+          name: polgarand-site
+          path: out/polgarand.org
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
 
   deploy:
-    name: Deploy polgarhivatal.nl
+    name: Deploy polgarand.org
     needs: build
     permissions: {}
     runs-on: ubuntu-24.04
@@ -61,8 +61,8 @@ jobs:
       - name: Download generated site
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: polgarhivatal-site
-          path: out/polgarhivatal.nl
+          name: polgarand-site
+          path: out/polgarand.org
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@ebbaa1584979971c8614a24965b4405ff95890e0 # v4.0.0
@@ -70,4 +70,4 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4.114.0"
-          command: pages deploy out/polgarhivatal.nl --project-name=polgarhivatal --branch=main
+          command: pages deploy out/polgarand.org --project-name=polgarand --branch=main
