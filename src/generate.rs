@@ -10,6 +10,7 @@ use crate::{
     load_data::load_site_data,
     load_includes::load_liquid_includes,
     render_page::render_page,
+    site_ignore::SiteIgnore,
     types::{ContentCollection, TemplateIncludes, Variables},
 };
 use std::{
@@ -53,7 +54,11 @@ struct SiteContent {
 }
 
 /// Loads all site content (posts, pages, includes, etc.)
-fn load_site_content(site_name: &str, config: &SiteConfig) -> Result<SiteContent> {
+fn load_site_content(
+    site_name: &str,
+    config: &SiteConfig,
+    ignored: &SiteIgnore,
+) -> Result<SiteContent> {
     let posts_dir = format!(
         "{}/{site_name}/{}",
         config.sites_base_dir, config.posts_subdir
@@ -69,11 +74,11 @@ fn load_site_content(site_name: &str, config: &SiteConfig) -> Result<SiteContent
 
     // Gracefully handle sites without a posts directory
     let posts = if std::path::Path::new(&posts_dir).exists() {
-        load_and_parse_files_with_front_matter_in_directory(&posts_dir)?
+        load_and_parse_files_with_front_matter_in_directory(&posts_dir, ignored)?
     } else {
         Vec::new()
     };
-    let pages = load_and_parse_files_with_front_matter_in_directory(&pages_dir)?;
+    let pages = load_and_parse_files_with_front_matter_in_directory(&pages_dir, ignored)?;
     let includes = load_liquid_includes(&includes_dir);
     let site_config = load_site_config(site_name, config)?;
     let data_variables = load_site_data(site_name, config)?;
@@ -356,6 +361,8 @@ pub fn generate(site_name: &str, config: &SiteConfig) -> Result<()> {
 
     // Validate that the site directory exists
     validate_site_directory(site_name, config)?;
+    let site_dir = format!("{}/{site_name}", config.sites_base_dir);
+    let ignored = SiteIgnore::load(Path::new(&site_dir))?;
 
     // Get the current system time
     let now = SystemTime::now();
@@ -367,7 +374,7 @@ pub fn generate(site_name: &str, config: &SiteConfig) -> Result<()> {
     copy_data(site_name, config)?;
 
     // Load all site content
-    let content = load_site_content(site_name, config)?;
+    let content = load_site_content(site_name, config, &ignored)?;
 
     // Setup global variables
     let (global_variables, posts_per_page) =
@@ -460,6 +467,56 @@ mod tests {
             ("category", "Tech"),
         ]);
         assert!(is_post_visible_in_main_pagination(&post));
+    }
+
+    #[test]
+    fn test_site_generation_skips_ignored_content() {
+        let directory = tempfile::tempdir().unwrap();
+        let site_dir = directory.path().join("test");
+        let output_dir = directory.path().join("output");
+        let config = SiteConfig {
+            sites_base_dir: directory.path().to_str().unwrap().to_owned(),
+            output_dir: output_dir.to_str().unwrap().to_owned(),
+            ..SiteConfig::default()
+        };
+
+        for subdir in [
+            "pages/_archived",
+            "pages/_archived-notes",
+            "posts",
+            "layouts",
+        ] {
+            fs::create_dir_all(site_dir.join(subdir)).unwrap();
+        }
+        fs::write(
+            site_dir.join(".siteignore"),
+            "# Archived pages and drafts\n\npages/_archived/\nposts/draft.md\n",
+        )
+        .unwrap();
+        fs::write(site_dir.join("layouts/main.html"), "<main>{{body}}</main>").unwrap();
+        fs::write(
+            site_dir.join("pages/_archived-notes/current.md"),
+            "Published",
+        )
+        .unwrap();
+        // An attempted read of an ignored content file would fail UTF-8 decoding.
+        fs::write(site_dir.join("pages/_archived/old.md"), [0xff]).unwrap();
+        fs::write(site_dir.join("posts/draft.md"), [0xff]).unwrap();
+
+        generate("test", &config).unwrap();
+
+        let generated_site = output_dir.join("test");
+        for extension in ["html", "json"] {
+            assert!(generated_site
+                .join(format!("_archived-notes/current.{extension}"))
+                .is_file());
+            assert!(!generated_site
+                .join(format!("_archived/old.{extension}"))
+                .exists());
+            assert!(!generated_site
+                .join(format!("posts/draft.{extension}"))
+                .exists());
+        }
     }
 
     #[test]

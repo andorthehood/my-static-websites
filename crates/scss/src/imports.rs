@@ -1,17 +1,25 @@
 use super::ReportDependency;
+use std::borrow::Cow;
 use std::collections::HashSet;
 use std::fs;
+use std::io;
 use std::path::{Path, PathBuf};
 
 pub fn inline_scss_file(
     path: &Path,
+    contents: Option<&[u8]>,
     visited: &mut HashSet<PathBuf>,
     out: &mut String,
     report: &mut ReportDependency<'_>,
-) -> std::io::Result<()> {
+) -> io::Result<()> {
     let abs = fs::canonicalize(path)?;
-    let content = fs::read_to_string(&abs)?;
-    report(path, Some((&abs, content.as_bytes())));
+    let bytes = match contents {
+        Some(contents) => Cow::Borrowed(contents),
+        None => Cow::Owned(fs::read(&abs)?),
+    };
+    let content = std::str::from_utf8(&bytes)
+        .map_err(|error| io::Error::new(io::ErrorKind::InvalidData, error))?;
+    report(path, Some((&abs, &bytes)));
     if !visited.insert(abs.clone()) {
         return Ok(());
     }
@@ -23,7 +31,7 @@ pub fn inline_scss_file(
             // Try to resolve any local-like target; if we cannot, print a warning but keep the line
             if let Some(candidate) = resolve_scss_like_path(base_dir, &target, report) {
                 // Recursively inline dependency
-                inline_scss_file(&candidate, visited, out, report)?;
+                inline_scss_file(&candidate, None, visited, out, report)?;
                 continue; // do not emit the @use/@import line
             }
             eprintln!(
@@ -131,7 +139,7 @@ mod tests {
 
         let mut visited: HashSet<PathBuf> = HashSet::new();
         let mut css = String::new();
-        inline_scss_file(&main_scss, &mut visited, &mut css, &mut |_, _| {}).unwrap();
+        inline_scss_file(&main_scss, None, &mut visited, &mut css, &mut |_, _| {}).unwrap();
         assert!(css.contains(".btn { color: red; }"));
         assert!(css.contains("h1 { font-weight: 700; }"));
         assert!(css.contains("body { margin: 0; }"));
@@ -149,7 +157,7 @@ mod tests {
         fs::write(&b, "@use './a';\n.b{color:red;}\n").unwrap();
         let mut visited: HashSet<PathBuf> = HashSet::new();
         let mut css = String::new();
-        inline_scss_file(&a, &mut visited, &mut css, &mut |_, _| {}).unwrap();
+        inline_scss_file(&a, None, &mut visited, &mut css, &mut |_, _| {}).unwrap();
         assert!(css.contains(".a{color:blue;}"));
         assert!(css.contains(".b{color:red;}"));
     }
@@ -165,7 +173,7 @@ mod tests {
 
         let mut visited: HashSet<PathBuf> = HashSet::new();
         let mut css = String::new();
-        inline_scss_file(&main, &mut visited, &mut css, &mut |_, _| {}).unwrap();
+        inline_scss_file(&main, None, &mut visited, &mut css, &mut |_, _| {}).unwrap();
         assert!(css.contains(".window { display: block; }"));
         assert!(css.contains("body { margin: 0; }"));
         assert!(!css.contains("@import"));

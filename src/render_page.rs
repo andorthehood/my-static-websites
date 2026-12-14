@@ -3,7 +3,7 @@ use crate::config::SiteConfig;
 use crate::error::Result;
 use crate::layout::{build_layout_path, insert_body_into_layout, load_layout};
 
-use crate::template_processors::{process_template_tags, process_template_tags_cached};
+use crate::template_processors::process_template_tags_cached;
 use crate::types::{TemplateIncludes, Variables};
 use crate::write::{write_html_to_file, write_json_to_file};
 use pipeline::transform_page;
@@ -77,7 +77,7 @@ pub fn render_page(
         Some(cache) => {
             process_template_tags_cached(cache, (&file_name, phase), input, variables, includes)
         }
-        None => process_template_tags(input, variables, includes, None),
+        None => Ok(liquid::render(input, variables, includes)?),
     };
 
     // Check if the content is markdown or HTML or liquid template

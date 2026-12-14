@@ -8,6 +8,7 @@ mod cache;
 mod file_copier;
 mod file_readers;
 mod load_data;
+mod site_ignore;
 mod write;
 
 // Template processing

@@ -1,6 +1,7 @@
 use crate::config::SiteConfig;
 use crate::error::Result;
 use crate::generate::generate;
+use crate::site_ignore::SiteIgnore;
 use std::collections::HashMap;
 use std::fs;
 use std::io;
@@ -45,29 +46,38 @@ fn setup_regular_output(config: &SiteConfig) -> Result<()> {
     Ok(())
 }
 
-type SiteSnapshot = HashMap<PathBuf, (SystemTime, u64)>;
+type SiteSnapshot = HashMap<PathBuf, Option<(SystemTime, u64)>>;
 
-fn snapshot_directory(dir: &Path, snapshot: &mut SiteSnapshot) -> Result<()> {
+fn snapshot_directory(dir: &Path, ignored: &SiteIgnore, snapshot: &mut SiteSnapshot) -> Result<()> {
     if !dir.exists() {
         return Ok(());
     }
 
     for entry in fs::read_dir(dir)? {
         let entry = entry?;
-        let metadata = entry.metadata()?;
         let path = entry.path();
-        snapshot.insert(path.clone(), (metadata.modified()?, metadata.len()));
-        if metadata.is_dir() {
-            snapshot_directory(&path, snapshot)?;
+        if ignored.contains(&path) {
+            continue;
         }
+
+        let metadata = entry.metadata()?;
+        let file_state = if metadata.is_dir() {
+            snapshot_directory(&path, ignored, snapshot)?;
+            // Track the directory's presence without treating changes to ignored children as edits.
+            None
+        } else {
+            Some((metadata.modified()?, metadata.len()))
+        };
+        snapshot.insert(path, file_state);
     }
 
     Ok(())
 }
 
 fn site_snapshot(dir: &Path) -> Result<SiteSnapshot> {
+    let ignored = SiteIgnore::load(dir)?;
     let mut snapshot = SiteSnapshot::new();
-    snapshot_directory(dir, &mut snapshot)?;
+    snapshot_directory(dir, &ignored, &mut snapshot)?;
     Ok(snapshot)
 }
 
@@ -148,5 +158,31 @@ mod tests {
         let after = site_snapshot(directory.path()).unwrap();
 
         assert_ne!(before, after);
+    }
+
+    #[test]
+    fn snapshot_skips_ignored_files_and_subtrees() {
+        let directory = tempfile::tempdir().unwrap();
+        let site = directory.path();
+        let ignored_file = site.join("posts/draft.md");
+        let archived_file = site.join("posts/_archived/old.md");
+        let active_file = site.join("posts/current.md");
+        let ignore_file = site.join(".siteignore");
+        fs::create_dir_all(archived_file.parent().unwrap()).unwrap();
+        fs::write(&ignore_file, "posts/_archived/\nposts/draft.md\n").unwrap();
+        fs::write(&active_file, "Published").unwrap();
+
+        let before = site_snapshot(site).unwrap();
+        fs::write(&ignored_file, "Draft").unwrap();
+        fs::write(&archived_file, "Archived").unwrap();
+        let after = site_snapshot(site).unwrap();
+
+        assert_eq!(before, after);
+        assert!(after.contains_key(&active_file));
+
+        fs::remove_file(ignore_file).unwrap();
+        let unignored = site_snapshot(site).unwrap();
+        assert!(unignored.contains_key(&ignored_file));
+        assert!(unignored.contains_key(&archived_file));
     }
 }

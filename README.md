@@ -111,6 +111,18 @@ The `--ramdisk` flag enables storing generated files in RAM instead of on disk, 
 
 Both `generate` and `watch` reuse cached asset transformations and Liquid renders. Cache records live in `out/.static-site-cache/` alongside the generated site directories. You can remove this directory to clear the cache.
 
+### Exclude archived content
+
+Add a `.siteignore` file at the root of a site to skip archived content during page and post discovery and in watch mode. List one literal site-relative file or directory per line. A directory entry covers everything inside it. Blank lines and lines starting with `#` are ignored.
+
+```text
+_archived/
+pages/old-projects/
+posts/draft.md
+```
+
+Polgarand uses this to skip its `_archived/` directory in watch mode. To remove an already generated route from an existing output directory, regenerate into a clean output directory.
+
 ### Start development server
 ```bash
 cargo run serve <site_name>

@@ -1,4 +1,5 @@
 use crate::config::SiteConfig;
+use crate::site_ignore::SiteIgnore;
 use crate::types::{ContentCollection, ContentItem};
 use front_matter::parse_content_with_front_matter;
 use std::fs;
@@ -51,8 +52,13 @@ pub fn load_and_parse_file_with_front_matter(file_path: &Path) -> Result<Content
 
 pub fn load_and_parse_files_with_front_matter_in_directory(
     dir_path: &str,
+    ignored: &SiteIgnore,
 ) -> Result<ContentCollection> {
     let path = Path::new(dir_path);
+
+    if ignored.contains(path) {
+        return Ok(Vec::new());
+    }
 
     if !path.exists() {
         return Err(Error::new(
@@ -62,7 +68,7 @@ pub fn load_and_parse_files_with_front_matter_in_directory(
     }
 
     let mut results = Vec::new();
-    load_and_parse_files_recursive(path, path, &mut results)?;
+    load_and_parse_files_recursive(path, path, ignored, &mut results)?;
 
     results.sort_by(|a: &ContentItem, b| b["slug"].cmp(&a["slug"]));
 
@@ -72,6 +78,7 @@ pub fn load_and_parse_files_with_front_matter_in_directory(
 fn load_and_parse_files_recursive(
     root_path: &Path,
     current_path: &Path,
+    ignored: &SiteIgnore,
     results: &mut ContentCollection,
 ) -> Result<()> {
     for entry in fs::read_dir(current_path).map_err(|e| {
@@ -82,9 +89,12 @@ fn load_and_parse_files_recursive(
     })? {
         let entry = entry?;
         let path = entry.path();
+        if ignored.contains(&path) {
+            continue;
+        }
 
         if path.is_dir() {
-            load_and_parse_files_recursive(root_path, &path, results)?;
+            load_and_parse_files_recursive(root_path, &path, ignored, results)?;
         } else if is_supported_content_file(&path) {
             let mut parsed_content = load_and_parse_file_with_front_matter(&path)?;
             let slug = slug_from_relative_path(root_path, &path)?;
@@ -170,7 +180,10 @@ mod tests {
 
     #[test]
     fn test_load_and_parse_files_with_front_matter_in_directory_missing() {
-        let result = load_and_parse_files_with_front_matter_in_directory("/definitely/not/exist");
+        let result = load_and_parse_files_with_front_matter_in_directory(
+            "/definitely/not/exist",
+            &SiteIgnore::default(),
+        );
         assert!(result.is_err());
         let err = result.err().unwrap();
         assert_eq!(err.kind(), ErrorKind::NotFound);
@@ -242,9 +255,11 @@ mod tests {
         )
         .unwrap();
 
-        let parsed =
-            load_and_parse_files_with_front_matter_in_directory(pages_path.to_str().unwrap())
-                .unwrap();
+        let parsed = load_and_parse_files_with_front_matter_in_directory(
+            pages_path.to_str().unwrap(),
+            &SiteIgnore::default(),
+        )
+        .unwrap();
 
         let slugs = parsed
             .iter()
@@ -267,9 +282,11 @@ mod tests {
         )
         .unwrap();
 
-        let parsed =
-            load_and_parse_files_with_front_matter_in_directory(pages_path.to_str().unwrap())
-                .unwrap();
+        let parsed = load_and_parse_files_with_front_matter_in_directory(
+            pages_path.to_str().unwrap(),
+            &SiteIgnore::default(),
+        )
+        .unwrap();
 
         assert_eq!(parsed.len(), 1);
         assert_eq!(parsed[0].get("slug"), Some(&"profile/resume".to_string()));
