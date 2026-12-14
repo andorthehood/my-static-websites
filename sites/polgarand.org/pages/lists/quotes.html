@@ -1,0 +1,12 @@
+---
+layout: page
+title: 'My Favorite Quotes'
+date: 2025-11-13 19:00:00 -0100
+location: 'Zandvoort, Netherlands'
+---
+
+<ul>
+    {% for quote in data.quotes %}
+        <li>“{{ quote.quote }}“<br />― {{ quote.author }} ({{ quote.year }})</li>
+    {% endfor %}
+</ul>
