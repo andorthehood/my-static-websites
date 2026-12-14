@@ -1,4 +1,4 @@
-use crate::converters::typescript::utils::is_identifier_char;
+use crate::utils::is_identifier_char;
 
 use super::property_detection::is_object_literal_property;
 use super::type_skipping::{remove_optional_marker_from_output, skip_type_annotation};

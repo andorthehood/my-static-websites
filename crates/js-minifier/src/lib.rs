@@ -1,3 +1,12 @@
+use std::{io, path::Path};
+
+pub const INPUT_EXTENSION: &str = "js";
+pub const OUTPUT_EXTENSION: &str = "js";
+
+pub fn transform(_path: &Path, contents: &[u8]) -> io::Result<Vec<u8>> {
+    Ok(minify_js(&String::from_utf8_lossy(contents)).into_bytes())
+}
+
 /// Represents the state of JavaScript parsing
 #[allow(clippy::struct_excessive_bools)]
 struct JsParseState {
@@ -222,7 +231,7 @@ fn handle_whitespace(
 }
 
 /// Minifies JavaScript by removing unnecessary whitespace and comments while preserving functionality
-pub fn minify_js(js: &str) -> String {
+fn minify_js(js: &str) -> String {
     let mut result = String::with_capacity(js.len());
     let mut chars = js.chars().peekable();
     let mut state = JsParseState::new();
@@ -300,6 +309,15 @@ pub fn minify_js(js: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn transform_minifies_js() {
+        let contents = b"function   test(  ) {   // A comment\n    return   42;   }";
+        assert_eq!(
+            transform(Path::new("script.js"), contents).unwrap(),
+            b"function test(){return 42;}"
+        );
+    }
 
     #[test]
     fn test_basic_whitespace_removal() {

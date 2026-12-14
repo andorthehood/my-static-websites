@@ -1,4 +1,4 @@
-use crate::converters::typescript::utils::push_char_from;
+use crate::utils::push_char_from;
 
 use super::parse_state::ParseState;
 

@@ -84,8 +84,38 @@ name = "lepkefing"
 version = "0.1.0"
 dependencies = [
  "insta",
+ "lepkefing-asset-pipeline",
  "tempfile",
 ]
+
+[[package]]
+name = "lepkefing-asset-pipeline"
+version = "0.1.0"
+dependencies = [
+ "lepkefing-css-minifier",
+ "lepkefing-js-minifier",
+ "lepkefing-scss",
+ "lepkefing-typescript",
+]
+
+[[package]]
+name = "lepkefing-css-minifier"
+version = "0.1.0"
+
+[[package]]
+name = "lepkefing-js-minifier"
+version = "0.1.0"
+
+[[package]]
+name = "lepkefing-scss"
+version = "0.1.0"
+dependencies = [
+ "tempfile",
+]
+
+[[package]]
+name = "lepkefing-typescript"
+version = "0.1.0"
 
 [[package]]
 name = "libc"

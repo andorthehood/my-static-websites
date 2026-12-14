@@ -77,15 +77,15 @@ tmux-kill-all:
 
 .PHONY: format
 format:
-	cargo fmt
+	cargo fmt --all
 
 .PHONY: lint
 lint:
-	cargo clippy
+	cargo clippy --workspace
 
 .PHONY: lint-pedantic
 lint-pedantic:
-	cargo clippy -- -W clippy::pedantic
+	cargo clippy --workspace -- -W clippy::pedantic
 
 # Coverage targets
 .PHONY: coverage
@@ -98,7 +98,7 @@ coverage-ci:
 
 .PHONY: test
 test:
-	cargo test -- --test-threads=1
+	cargo test --workspace -- --test-threads=1
 
 # Help target to show usage
 .PHONY: help

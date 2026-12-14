@@ -1,4 +1,4 @@
-use crate::converters::typescript::utils::push_char_from;
+use crate::utils::push_char_from;
 
 pub fn remove_as_casts(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
