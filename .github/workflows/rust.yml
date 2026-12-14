@@ -35,3 +35,6 @@ jobs:
       
       - name: Run tests
         run: cargo test --workspace --verbose -- --test-threads=1
+
+      - name: Generate Polgarand in release mode
+        run: cargo run --locked --release -- generate polgarand.org

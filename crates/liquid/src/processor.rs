@@ -14,7 +14,6 @@ use std::collections::HashMap;
 ///
 /// # Arguments
 /// * `template` - The template string to process
-/// * `conditions` - List of condition names that should evaluate to true (deprecated)
 /// * `templates` - Map of template names to their content for renders
 /// * `variables` - Mutable variables map for assign tags and for loop processing
 ///
@@ -22,7 +21,6 @@ use std::collections::HashMap;
 /// The processed template with all liquid tags evaluated
 pub fn process_liquid_tags_with_assigns(
     template: &str,
-    _conditions: &[String],
     templates: &HashMap<String, String>,
     variables: &mut HashMap<String, String>,
 ) -> Result<String> {
@@ -57,12 +55,9 @@ mod tests {
         variables.insert("users.1.active".to_string(), "false".to_string());
 
         let templates = HashMap::new();
-        let conditions = Vec::new();
 
         let input = "{% assign active_users = users | where: \"active\", \"true\" %}Found {{ active_users.0.name }}";
-        let result =
-            process_liquid_tags_with_assigns(input, &conditions, &templates, &mut variables)
-                .unwrap();
+        let result = process_liquid_tags_with_assigns(input, &templates, &mut variables).unwrap();
 
         assert_eq!(result, "Found {{ active_users.0.name }}");
         assert_eq!(
@@ -79,12 +74,9 @@ mod tests {
         variables.insert("items.2".to_string(), "cherry".to_string());
 
         let templates = HashMap::new();
-        let conditions = Vec::new();
 
         let input = "{% for item in items %}{{ item }}{% unless forloop.last %}, {% endunless %}{% endfor %}";
-        let result =
-            process_liquid_tags_with_assigns(input, &conditions, &templates, &mut variables)
-                .unwrap();
+        let result = process_liquid_tags_with_assigns(input, &templates, &mut variables).unwrap();
 
         // Should have commas for first two items but not the last
         let expected = "{{ items.0 }}, {{ items.1 }}, {{ items.2 }}";
@@ -100,13 +92,10 @@ mod tests {
         variables.insert("users.1.active".to_string(), "false".to_string());
 
         let templates = HashMap::new();
-        let conditions = Vec::new();
 
         let input =
             "{% for user in users %}{% if user.active %}{{ user.name }} {% endif %}{% endfor %}";
-        let result =
-            process_liquid_tags_with_assigns(input, &conditions, &templates, &mut variables)
-                .unwrap();
+        let result = process_liquid_tags_with_assigns(input, &templates, &mut variables).unwrap();
 
         // Only the active user should be included
         let expected = "{{ users.0.name }} ";
@@ -122,12 +111,9 @@ mod tests {
         variables.insert("zero_flag".to_string(), "0".to_string());
 
         let templates = HashMap::new();
-        let conditions = Vec::new();
 
         let input = "{% if empty_flag %}A{% endif %}{% if false_flag %}B{% endif %}{% if missing_flag %}C{% endif %}{% if other_flag %}D{% endif %}{% if zero_flag %}E{% endif %}";
-        let result =
-            process_liquid_tags_with_assigns(input, &conditions, &templates, &mut variables)
-                .unwrap();
+        let result = process_liquid_tags_with_assigns(input, &templates, &mut variables).unwrap();
 
         // Only other_flag and zero_flag are truthy
         let expected = "DE";
@@ -145,13 +131,10 @@ mod tests {
         variables.insert("users.2.flag".to_string(), "yes".to_string());
 
         let templates = HashMap::new();
-        let conditions = Vec::new();
 
         let input =
             "{% for user in users %}{% if user.flag %}{{ user.name }} {% endif %}{% endfor %}";
-        let result =
-            process_liquid_tags_with_assigns(input, &conditions, &templates, &mut variables)
-                .unwrap();
+        let result = process_liquid_tags_with_assigns(input, &templates, &mut variables).unwrap();
 
         // Only Carol's flag is truthy
         let expected = "{{ users.2.name }} ";

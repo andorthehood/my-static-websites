@@ -1,8 +1,6 @@
-// Template processors module
-// This module contains different template processing implementations
+//! Generator integration for Liquid rendering and caching.
 
 mod cached;
-pub mod liquid;
 mod processor;
 
 pub(crate) use cached::process_template_tags_cached;

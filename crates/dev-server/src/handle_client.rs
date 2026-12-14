@@ -1,16 +1,10 @@
-use crate::config::SiteConfig;
-use crate::error::{Error, Result};
 use std::fs;
-use std::io::prelude::*;
+use std::io::{self, Read, Write};
 use std::net::TcpStream;
-use std::path::PathBuf;
+use std::path::Path;
 use std::time::Duration;
 
-pub(super) fn handle_client(
-    mut stream: TcpStream,
-    site_name: &str,
-    config: &SiteConfig,
-) -> Result<()> {
+pub(super) fn handle_client(mut stream: TcpStream, site_dir: &Path) -> io::Result<()> {
     stream.set_read_timeout(Some(Duration::new(5, 0)))?;
 
     let mut buffer = [0; 512];
@@ -24,8 +18,7 @@ pub(super) fn handle_client(
             let path = path.trim_start_matches('/');
 
             // Construct the file path
-            let mut file_path = PathBuf::from(&config.output_dir);
-            file_path.push(site_name);
+            let mut file_path = site_dir.to_path_buf();
 
             // If path is empty or just "/", serve index.html
             if path.is_empty() {
@@ -54,7 +47,7 @@ pub(super) fn handle_client(
         }
         Err(e) => {
             eprintln!("Failed to read from stream: {e}");
-            Err(Error::Io(e))
+            Err(e)
         }
     }
 }

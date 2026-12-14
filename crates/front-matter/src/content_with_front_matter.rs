@@ -1,8 +1,8 @@
-use super::{extract_front_matter, parse_front_matter};
+use super::front_matter::{extract_front_matter, parse_front_matter};
 use std::collections::HashMap;
 
 /// Extracts the content of a string, excluding the front matter.
-pub fn extract_content(content: &str) -> Option<&str> {
+fn extract_content(content: &str) -> Option<&str> {
     let mut end_of_front_matter = 0;
 
     if let Some(start) = content.find("---") {

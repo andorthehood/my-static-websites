@@ -65,45 +65,45 @@ impl SiteConfig {
     pub fn from_environment() -> Self {
         let mut config = Self::default();
 
-        if let Ok(value) = env::var("LEPKEFING_OUTPUT_DIR") {
+        if let Ok(value) = env::var("STATIC_SITE_OUTPUT_DIR") {
             config.output_dir = value;
         }
-        if let Ok(value) = env::var("LEPKEFING_SITES_BASE_DIR") {
+        if let Ok(value) = env::var("STATIC_SITE_SITES_BASE_DIR") {
             config.sites_base_dir = value;
         }
-        if let Ok(value) = env::var("LEPKEFING_POSTS_SUBDIR") {
+        if let Ok(value) = env::var("STATIC_SITE_POSTS_SUBDIR") {
             config.posts_subdir = value;
         }
-        if let Ok(value) = env::var("LEPKEFING_PAGES_SUBDIR") {
+        if let Ok(value) = env::var("STATIC_SITE_PAGES_SUBDIR") {
             config.pages_subdir = value;
         }
-        if let Ok(value) = env::var("LEPKEFING_INCLUDES_SUBDIR") {
+        if let Ok(value) = env::var("STATIC_SITE_INCLUDES_SUBDIR") {
             config.includes_subdir = value;
         }
-        if let Ok(value) = env::var("LEPKEFING_LAYOUTS_SUBDIR") {
+        if let Ok(value) = env::var("STATIC_SITE_LAYOUTS_SUBDIR") {
             config.layouts_subdir = value;
         }
-        if let Ok(value) = env::var("LEPKEFING_ASSETS_SUBDIR") {
+        if let Ok(value) = env::var("STATIC_SITE_ASSETS_SUBDIR") {
             config.assets_subdir = value;
         }
-        if let Ok(value) = env::var("LEPKEFING_DATA_SUBDIR") {
+        if let Ok(value) = env::var("STATIC_SITE_DATA_SUBDIR") {
             config.data_subdir = value;
         }
-        if let Ok(value) = env::var("LEPKEFING_MAIN_LAYOUT") {
+        if let Ok(value) = env::var("STATIC_SITE_MAIN_LAYOUT") {
             config.main_layout = value;
         }
-        if let Ok(value) = env::var("LEPKEFING_CONFIG_FILE") {
+        if let Ok(value) = env::var("STATIC_SITE_CONFIG_FILE") {
             config.config_file = value;
         }
-        if let Ok(value) = env::var("LEPKEFING_DEFAULT_POSTS_PER_PAGE") {
+        if let Ok(value) = env::var("STATIC_SITE_DEFAULT_POSTS_PER_PAGE") {
             if let Ok(parsed) = value.parse::<usize>() {
                 config.default_posts_per_page = parsed;
             }
         }
-        if let Ok(value) = env::var("LEPKEFING_SERVER_HOST") {
+        if let Ok(value) = env::var("STATIC_SITE_SERVER_HOST") {
             config.server_host = value;
         }
-        if let Ok(value) = env::var("LEPKEFING_SERVER_PORT") {
+        if let Ok(value) = env::var("STATIC_SITE_SERVER_PORT") {
             if let Ok(parsed) = value.parse::<u16>() {
                 config.server_port = parsed;
             }

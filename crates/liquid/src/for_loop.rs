@@ -15,7 +15,7 @@ use std::collections::HashMap;
 /// ```
 ///
 /// Into:
-/// ```
+/// ```text
 /// Name: {{ people.0.name }}
 /// Name: {{ people.1.name }}
 /// Name: {{ people.2.name }}
@@ -62,7 +62,7 @@ fn process_single_pass(template: &str, variables: &HashMap<String, String>) -> R
                 let parts: Vec<&str> = for_content.split(" in ").collect();
 
                 if parts.len() != 2 {
-                    return Err(Error::Liquid("Invalid for loop syntax".to_string()));
+                    return Err(Error("Invalid for loop syntax".to_string()));
                 }
 
                 let item_var = parts[0].trim();
@@ -72,7 +72,7 @@ fn process_single_pass(template: &str, variables: &HashMap<String, String>) -> R
                 let mut rhs_iter = rhs.split_whitespace();
                 let collection_var = rhs_iter
                     .next()
-                    .ok_or_else(|| Error::Liquid("Invalid for loop syntax".to_string()))?
+                    .ok_or_else(|| Error("Invalid for loop syntax".to_string()))?
                     .trim();
                 let params_str = rhs_iter.collect::<Vec<_>>().join(" ");
 
@@ -491,7 +491,7 @@ fn resolve_loop_assign_value(
         return Ok(expression.to_string());
     }
 
-    Err(Error::Liquid(format!(
+    Err(Error(format!(
         "Unable to resolve loop assign expression: {expression}"
     )))
 }
@@ -503,16 +503,16 @@ fn apply_loop_assign_filter(
     assigned_values: &HashMap<String, String>,
 ) -> Result<String> {
     let (filter_name, filter_args) = parse_filter_invocation(filter_expression)
-        .ok_or_else(|| Error::Liquid("Invalid filter syntax".to_string()))?;
+        .ok_or_else(|| Error("Invalid filter syntax".to_string()))?;
     let left = value
         .trim()
         .parse::<i64>()
-        .map_err(|_| Error::Liquid(format!("numeric filter requires a number, got: {value}")))?;
+        .map_err(|_| Error(format!("numeric filter requires a number, got: {value}")))?;
     let right = resolve_loop_assign_value(&filter_args, variables, assigned_values)?
         .trim()
         .parse::<i64>()
         .map_err(|_| {
-            Error::Liquid(format!(
+            Error(format!(
                 "numeric filter requires a number, got: {}",
                 filter_args.trim()
             ))
@@ -522,13 +522,11 @@ fn apply_loop_assign_filter(
         "plus" => Ok((left + right).to_string()),
         "modulo" => {
             if right == 0 {
-                return Err(Error::Liquid(
-                    "modulo filter argument cannot be zero".to_string(),
-                ));
+                return Err(Error("modulo filter argument cannot be zero".to_string()));
             }
             Ok((left % right).to_string())
         }
-        _ => Err(Error::Liquid(format!("Unknown filter: {filter_name}"))),
+        _ => Err(Error(format!("Unknown filter: {filter_name}"))),
     }
 }
 

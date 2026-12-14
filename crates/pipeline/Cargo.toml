@@ -1,5 +1,5 @@
 [package]
-name = "lepkefing-pipeline"
+name = "pipeline"
 version = "0.1.0"
 edition = "2021"
 publish = false
@@ -7,24 +7,24 @@ publish = false
 # The dependency tables form the transformer registry in execution order.
 # Asset plugins export INPUT_EXTENSION, OUTPUT_EXTENSION, and transform.
 # Asset transforms report external file inputs through the dependency callback.
-[dependencies.lepkefing-typescript]
+[dependencies.typescript]
 path = "../typescript"
 
-[dependencies.lepkefing-scss]
+[dependencies.scss]
 path = "../scss"
 
-[dependencies.lepkefing-js-minifier]
+[dependencies.js-minifier]
 path = "../js-minifier"
 
-[dependencies.lepkefing-css-minifier]
+[dependencies.css-minifier]
 path = "../css-minifier"
 
 # Page plugins use page- aliases and export INPUT_EXTENSION and a text transform.
 # The renderer selects the Markdown and HTML stages as it composes a page.
 [dependencies.page-markdown]
-package = "lepkefing-markdown"
+package = "markdown"
 path = "../markdown"
 
 [dependencies.page-html-minifier]
-package = "lepkefing-html-minifier"
+package = "html-minifier"
 path = "../html-minifier"

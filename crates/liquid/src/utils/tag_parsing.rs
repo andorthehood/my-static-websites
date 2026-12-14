@@ -1,4 +1,4 @@
-use crate::template_processors::liquid::utils::find_equal::find_equal_index;
+use super::find_equal::find_equal_index;
 
 use crate::error::{Error, Result};
 use std::iter::Peekable;
@@ -103,7 +103,7 @@ pub fn read_until_closing_tag(chars: &mut Peekable<Chars>) -> Result<String> {
     }
 
     if !found_closing {
-        return Err(Error::Liquid("Unclosed liquid tag".to_string()));
+        return Err(Error("Unclosed liquid tag".to_string()));
     }
 
     Ok(content)
@@ -159,7 +159,7 @@ pub fn read_nested_block(
 
     while depth > 0 {
         let Some(c) = chars.next() else {
-            return Err(Error::Liquid(format!(
+            return Err(Error(format!(
                 "Unclosed block - missing {{% {end_keyword} %}}"
             )));
         };

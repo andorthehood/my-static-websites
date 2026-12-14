@@ -25,7 +25,7 @@ fn find_nested_if_block(template: &str, start_pos: usize) -> Result<Option<Neste
 
     // Find the end of the opening tag
     let Some(opening_end_rel) = template_slice[if_start_rel..].find("%}") else {
-        return Err(Error::Liquid("Unclosed {% if tag".to_string()));
+        return Err(Error("Unclosed {% if tag".to_string()));
     };
     let opening_end = if_start + opening_end_rel + 2;
 
@@ -58,9 +58,7 @@ fn read_nested_if_content(chars: &mut Peekable<Chars>) -> Result<String> {
 
     while depth > 0 {
         let Some(c) = chars.next() else {
-            return Err(Error::Liquid(
-                "Unclosed block - missing {% endif %}".to_string(),
-            ));
+            return Err(Error("Unclosed block - missing {% endif %}".to_string()));
         };
 
         if c == '{' && chars.peek() == Some(&'%') {
@@ -108,7 +106,7 @@ fn split_if_branches(content: &str) -> Result<(&str, Option<&str>)> {
         let rest = &content[idx..];
         if rest.starts_with("{%") {
             let Some(close_rel) = rest.find("%}") else {
-                return Err(Error::Liquid("Unclosed liquid tag in if block".to_string()));
+                return Err(Error("Unclosed liquid tag in if block".to_string()));
             };
             let tag_end = idx + close_rel + 2;
             let tag_inner = &content[idx + 2..idx + close_rel];
@@ -190,7 +188,7 @@ pub fn process_liquid_conditional_tags(
 
     // Check if there are any unclosed if tags remaining
     if result.contains("{% if") {
-        return Err(Error::Liquid("Missing {% endif %} tag".to_string()));
+        return Err(Error("Missing {% endif %} tag".to_string()));
     }
 
     Ok(result)

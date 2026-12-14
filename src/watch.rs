@@ -8,6 +8,8 @@ use std::path::{Path, PathBuf};
 use std::thread;
 use std::time::{Duration, SystemTime};
 
+const RAMDISK_OUTPUT: &str = "/dev/shm/my-static-websites-out";
+
 /// Sets up a RAM-based directory for storing generated files during development.
 ///
 /// This function creates a temporary directory in RAM (/dev/shm) to store the generated
@@ -15,7 +17,7 @@ use std::time::{Duration, SystemTime};
 /// development when files are frequently regenerated.
 fn setup_ramdisk(config: &SiteConfig) -> Result<()> {
     // Create a directory in /dev/shm which is already a tmpfs
-    let out_dir = "/dev/shm/lepkefing_out";
+    let out_dir = RAMDISK_OUTPUT;
     if Path::new(out_dir).exists() {
         fs::remove_dir_all(out_dir)?;
     }
@@ -24,12 +26,10 @@ fn setup_ramdisk(config: &SiteConfig) -> Result<()> {
     // Create a symlink from ./out to our ramdisk
     let current_dir = std::env::current_dir()?;
     let out_path = current_dir.join(&config.output_dir);
-    if out_path.exists() {
-        if out_path.is_symlink() {
-            fs::remove_file(&out_path)?;
-        } else {
-            fs::remove_dir_all(&out_path)?;
-        }
+    if out_path.is_symlink() {
+        fs::remove_file(&out_path)?;
+    } else if out_path.exists() {
+        fs::remove_dir_all(&out_path)?;
     }
     std::os::unix::fs::symlink(out_dir, out_path)?;
 
@@ -91,7 +91,7 @@ pub fn watch(site_name: &str, use_ramdisk: bool, config: &SiteConfig) -> Result<
             println!("✓ RAM disk available: yes (Linux detected)");
             println!("Setting up RAM-based output directory...");
             setup_ramdisk(config)?;
-            println!("✓ RAM disk enabled: using /dev/shm/lepkefing_out");
+            println!("✓ RAM disk enabled: using {RAMDISK_OUTPUT}");
         }
         #[cfg(not(target_os = "linux"))]
         {

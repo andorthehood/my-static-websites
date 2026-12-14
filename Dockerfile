@@ -1,34 +1,30 @@
 # ---------- Builder: compile and generate ----------
-FROM rust:1.82-bookworm AS builder
+FROM rust:1.87-bookworm AS builder
 
 WORKDIR /app
 
-# Pre-copy manifest for better layer caching (no external deps used, but keeps structure standard)
+# Copy the workspace and fetch locked dependencies
 COPY Cargo.toml Cargo.lock ./
-# Prefetch dependencies (lockfile respected) without requiring real sources
-RUN mkdir -p src && echo 'fn main(){}' > src/main.rs && cargo fetch --locked
-
-# Copy source
+COPY crates ./crates
 COPY src ./src
-COPY Makefile ./Makefile
-COPY README.md ./README.md
+RUN cargo fetch --locked
 
 # Provide test fixtures needed by unit tests without copying full sites
-RUN mkdir -p sites
 COPY sites/test ./sites/test
+COPY sites/polgarand.org/assets ./sites/polgarand.org/assets
 
 # Run tests in single-threaded mode per repo rules
-RUN cargo test -- --test-threads=1
+RUN cargo test --locked --workspace -- --test-threads=1
 
 # Build release binary
-RUN cargo build --release
+RUN cargo build --locked --release
 
 # Copy sites only after the binary is built for better caching
 COPY sites ./sites
 
 # Generate sites (outputs into ./out/<site_name>)
-RUN ./target/release/lepkefing generate polgarhivatal.nl \
- && ./target/release/lepkefing generate polgarand.org
+RUN ./target/release/my-static-websites generate polgarhivatal.nl \
+ && ./target/release/my-static-websites generate polgarand.org
 
 
 # ---------- Runtime: nginx to serve generated output ----------
@@ -38,8 +34,9 @@ FROM nginx:alpine AS runtime
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 
 # Copy generated static sites
-COPY --from=builder /app/out /usr/share/nginx/html
+COPY --from=builder /app/out/polgarand.org /usr/share/nginx/html/polgarand.org
+COPY --from=builder /app/out/polgarhivatal.nl /usr/share/nginx/html/polgarhivatal.nl
 
 EXPOSE 80
 
-CMD ["nginx", "-g", "daemon off;"] 
+CMD ["nginx", "-g", "daemon off;"]

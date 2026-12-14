@@ -55,7 +55,7 @@ Use Rust's visibility modifiers to create proper module boundaries:
 - `src/converters/` - Update visibility of internal functions
 - `src/minifier/` - Update visibility of internal functions
 - `src/parsers/` - Update visibility of internal functions
-- `src/server/` - Update visibility of internal functions
+- `crates/dev-server/` - Update visibility of internal functions
 - All module `mod.rs` files - Update re-exports
 
 ## Risks & Considerations

@@ -11,7 +11,7 @@ completed: null
 
 ## Problem Description
 
-`src/template_processors/liquid/assign.rs` combines tag scanning, assign parsing, filter parsing/execution, data projection into variables, and tests in one file.
+`crates/liquid/src/assign.rs` combines tag scanning, assign parsing, filter parsing/execution, data projection into variables, and tests in one file.
 
 ## Proposed Solution
 
@@ -23,7 +23,7 @@ Split into focused modules (scanner, parser, filter dispatcher, `where` filter, 
 - Define internal interfaces between scanning, parsing, filtering, and variable writes.
 
 ### Step 2: Extract modules
-- Move implementation under `src/template_processors/liquid/assign/`.
+- Move implementation under `crates/liquid/src/assign/`.
 - Keep `process_liquid_assign_tags` as public entry point.
 
 ### Step 3: Move tests
@@ -43,8 +43,8 @@ Split into focused modules (scanner, parser, filter dispatcher, `where` filter, 
 
 ## Affected Components
 
-- `src/template_processors/liquid/assign.rs`
-- `src/template_processors/liquid/mod.rs`
+- `crates/liquid/src/assign.rs`
+- `crates/liquid/src/lib.rs`
 
 ## Notes
 

@@ -8,8 +8,8 @@ find_equal_scan:
 	test rsi, rsi
 	je .Lfind_equal_not_found
 .Lfind_equal_loop:
-	mov bl, BYTE PTR [rdi + rax]
-	cmp bl, 0x3d            # '='
+	mov r8b, BYTE PTR [rdi + rax]
+	cmp r8b, 0x3d            # '='
 	je .Lfind_equal_found
 	inc rax
 	cmp rax, rsi

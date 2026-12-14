@@ -29,12 +29,15 @@ It powers my real websites:
 
 <pre>
 my-static-websites/
-├── <a href="./Cargo.toml">Cargo.toml</a> (Cargo workspace and lepkefing CLI package)
-├── <a href="./crates">crates/</a> (Transformer pipeline, independent transformers, and JSON parser)
+├── <a href="./Cargo.toml">Cargo.toml</a> (Cargo workspace and my-static-websites CLI package)
+├── <a href="./crates">crates/</a> (Independent processing and development crates)
 │   ├── <a href="./crates/css-minifier">css-minifier/</a> (CSS minification)
+│   ├── <a href="./crates/dev-server">dev-server/</a> (Local development server)
+│   ├── <a href="./crates/front-matter">front-matter/</a> (Front matter and content parsing)
 │   ├── <a href="./crates/html-minifier">html-minifier/</a> (Rendered HTML minification)
 │   ├── <a href="./crates/js-minifier">js-minifier/</a> (JavaScript minification)
 │   ├── <a href="./crates/json-parser">json-parser/</a> (JSON parsing for site data)
+│   ├── <a href="./crates/liquid">liquid/</a> (Liquid rendering and variable dependency tracking)
 │   ├── <a href="./crates/markdown">markdown/</a> (Markdown to HTML conversion)
 │   ├── <a href="./crates/pipeline">pipeline/</a> (Runs asset and page transformers)
 │   │   └── <a href="./crates/pipeline/Cargo.toml">Cargo.toml</a> (Transformer registry and execution order)
@@ -45,9 +48,7 @@ my-static-websites/
 │   ├── <a href="./src/generate.rs">generate.rs</a> (Site build orchestration)
 │   ├── <a href="./src/cache.rs">cache.rs</a> (Persistent build cache)
 │   ├── <a href="./src/render_page.rs">render_page.rs</a> (Page rendering and routing JSON)
-│   ├── <a href="./src/parsers">parsers/</a> (Front matter parsing)
-│   ├── <a href="./src/template_processors">template_processors/</a> (Liquid rendering and its cache)
-│   ├── <a href="./src/server">server/</a> (Local development server)
+│   ├── <a href="./src/template_processors">template_processors/</a> (Page template composition and render cache)
 │   ├── <a href="./src/watch.rs">watch.rs</a> (Rebuilds when site files change)
 │   └── <a href="./src/snapshots">snapshots/</a> (Expected output for regression tests)
 ├── <a href="./sites">sites/</a> (Site content, templates, and assets)
@@ -108,7 +109,7 @@ This starts watching your site's directory for changes and automatically regener
 
 The `--ramdisk` flag enables storing generated files in RAM instead of on disk, which can help prevent SSD wear during development. This feature is only available on Linux systems and will automatically fall back to regular disk storage on other operating systems.
 
-Both `generate` and `watch` reuse cached asset transformations and Liquid renders. Cache records live in `out/.lepkefing-cache/` alongside the generated site directories. You can remove this directory to clear the cache.
+Both `generate` and `watch` reuse cached asset transformations and Liquid renders. Cache records live in `out/.static-site-cache/` alongside the generated site directories. You can remove this directory to clear the cache.
 
 ### Start development server
 ```bash
@@ -116,6 +117,8 @@ cargo run serve <site_name>
 ```
 
 This starts a local development server to preview your generated site.
+
+Environment overrides use the `STATIC_SITE_` prefix. For example, `STATIC_SITE_OUTPUT_DIR` sets the output directory and `STATIC_SITE_SERVER_PORT` sets the development server port.
 
 ## Site Structure
 

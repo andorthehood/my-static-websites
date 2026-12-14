@@ -56,8 +56,8 @@ fn process_assign_statement(
     variables: &mut HashMap<String, String>,
 ) -> Result<bool> {
     // Parse: variable_name = source | filter: args using utility function
-    let (variable_name, expression) = parse_assignment(statement)
-        .ok_or_else(|| Error::Liquid("Invalid assign syntax".to_string()))?;
+    let (variable_name, expression) =
+        parse_assignment(statement).ok_or_else(|| Error("Invalid assign syntax".to_string()))?;
 
     if expression.contains("forloop.") {
         return Ok(false);
@@ -109,7 +109,7 @@ fn apply_filter(
 ) -> Result<FilterResult> {
     // Parse filter: "name: args"
     let (filter_name, filter_args) = super::utils::parse_filter_invocation(filter_expression)
-        .ok_or_else(|| Error::Liquid("Invalid filter syntax".to_string()))?;
+        .ok_or_else(|| Error("Invalid filter syntax".to_string()))?;
 
     match filter_name.as_str() {
         "where" => apply_where_filter(source, &filter_args, variables).map(FilterResult::Array),
@@ -121,7 +121,7 @@ fn apply_filter(
             left % right
         })
         .map(FilterResult::Scalar),
-        _ => Err(Error::Liquid(format!("Unknown filter: {filter_name}"))),
+        _ => Err(Error(format!("Unknown filter: {filter_name}"))),
     }
 }
 
@@ -136,9 +136,7 @@ fn apply_numeric_filter(
     let argument_value = resolve_numeric_value(argument, variables)?;
 
     if !allow_zero_argument && argument_value == 0 {
-        return Err(Error::Liquid(
-            "numeric filter argument cannot be zero".to_string(),
-        ));
+        return Err(Error("numeric filter argument cannot be zero".to_string()));
     }
 
     Ok(operation(source_value, argument_value).to_string())
@@ -152,7 +150,7 @@ fn resolve_numeric_value(expression: &str, variables: &HashMap<String, String>) 
     value
         .trim()
         .parse::<i64>()
-        .map_err(|_| Error::Liquid(format!("numeric filter requires a number, got: {value}")))
+        .map_err(|_| Error(format!("numeric filter requires a number, got: {value}")))
 }
 
 fn apply_where_filter(
@@ -163,7 +161,7 @@ fn apply_where_filter(
     // Parse args: "property", value or 'property', value
     let parts = split_respecting_quotes(args);
     if parts.len() != 2 {
-        return Err(Error::Liquid(
+        return Err(Error(
             "where filter requires exactly 2 arguments".to_string(),
         ));
     }
@@ -534,7 +532,7 @@ mod tests {
         let template = "{% assign res = items | where %}"; // no ':' -> invalid filter syntax
         let result = process_liquid_assign_tags(template, &mut variables);
         assert!(result.is_err());
-        if let Err(Error::Liquid(msg)) = result {
+        if let Err(Error(msg)) = result {
             assert!(msg.contains("Invalid filter syntax"));
         } else {
             panic!("expected liquid error");
@@ -549,7 +547,7 @@ mod tests {
         let template = r#"{% assign filtered = items | where: "status" %}"#;
         let result = process_liquid_assign_tags(template, &mut variables);
         assert!(result.is_err());
-        if let Err(Error::Liquid(msg)) = result {
+        if let Err(Error(msg)) = result {
             assert!(msg.contains("where filter requires exactly 2 arguments"));
         } else {
             panic!("expected liquid error");

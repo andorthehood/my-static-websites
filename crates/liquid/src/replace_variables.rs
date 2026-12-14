@@ -72,9 +72,7 @@ fn resolve_expression_value(
     }
 
     if !is_valid_variable_name(expression) {
-        return Err(Error::Liquid(format!(
-            "Invalid variable name: {expression}"
-        )));
+        return Err(Error(format!("Invalid variable name: {expression}")));
     }
 
     Ok(resolve_nested_path(expression, variables))
@@ -82,23 +80,23 @@ fn resolve_expression_value(
 
 fn apply_output_filter(value: &str, filter_expression: &str) -> Result<String> {
     let (filter_name, filter_args) = super::utils::parse_filter_invocation(filter_expression)
-        .ok_or_else(|| Error::Liquid("Invalid filter syntax".to_string()))?;
+        .ok_or_else(|| Error("Invalid filter syntax".to_string()))?;
 
     match filter_name.as_str() {
         "plus" => apply_plus_filter(value, &filter_args),
-        _ => Err(Error::Liquid(format!("Unknown filter: {filter_name}"))),
+        _ => Err(Error(format!("Unknown filter: {filter_name}"))),
     }
 }
 
 fn apply_plus_filter(value: &str, argument: &str) -> Result<String> {
     let left = value.trim().parse::<i64>().map_err(|_| {
-        Error::Liquid(format!(
+        Error(format!(
             "plus filter requires a numeric value, got: {}",
             value.trim()
         ))
     })?;
     let right = argument.trim().parse::<i64>().map_err(|_| {
-        Error::Liquid(format!(
+        Error(format!(
             "plus filter requires a numeric argument, got: {}",
             argument.trim()
         ))

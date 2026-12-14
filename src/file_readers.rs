@@ -1,6 +1,6 @@
 use crate::config::SiteConfig;
-use crate::parsers::parse_content_with_front_matter;
 use crate::types::{ContentCollection, ContentItem};
+use front_matter::parse_content_with_front_matter;
 use std::fs;
 use std::io::{Error, ErrorKind, Result};
 use std::path::{Path, PathBuf};

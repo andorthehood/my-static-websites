@@ -59,7 +59,7 @@ Implement feature flags to make components optional:
 - `src/watch.rs` - Add feature flags for ramdisk support
 - `src/converters/` - Add feature flags for TypeScript/SCSS support
 - `src/minifier/` - Add feature flags for minification
-- `src/server/` - Add feature flags for development server
+- `crates/dev-server/` - Add feature flags for development server
 - Build scripts and CI/CD - Update for feature testing
 
 ## Risks & Considerations

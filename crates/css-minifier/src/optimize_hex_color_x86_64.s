@@ -29,7 +29,7 @@ optimize_hex_color_scan:
     jge .Lcheck_shortening
     
     # Load next character
-    mov bl, BYTE PTR [rdi + rax]
+    mov r10b, BYTE PTR [rdi + rax]
     
     # Check if it's a hex digit
     call .Lis_hex_digit
@@ -37,7 +37,7 @@ optimize_hex_color_scan:
     jz .Lcheck_shortening     # not hex, stop collecting
     
     # Store hex char in buffer and continue
-    mov BYTE PTR [r8 + r9], bl
+    mov BYTE PTR [r8 + r9], r10b
     inc r9
     mov rax, r9               # update return count
     jmp .Lcollect_loop
@@ -48,16 +48,16 @@ optimize_hex_color_scan:
     jne .Lcleanup
     
     # Check if chars[0] == chars[1] && chars[2] == chars[3] && chars[4] == chars[5]
-    mov bl, BYTE PTR [r8]     # chars[0]
-    cmp bl, BYTE PTR [r8 + 1] # chars[1]
+    mov r10b, BYTE PTR [r8]     # chars[0]
+    cmp r10b, BYTE PTR [r8 + 1] # chars[1]
     jne .Lcleanup
     
-    mov bl, BYTE PTR [r8 + 2] # chars[2]
-    cmp bl, BYTE PTR [r8 + 3] # chars[3]
+    mov r10b, BYTE PTR [r8 + 2] # chars[2]
+    cmp r10b, BYTE PTR [r8 + 3] # chars[3]
     jne .Lcleanup
     
-    mov bl, BYTE PTR [r8 + 4] # chars[4]
-    cmp bl, BYTE PTR [r8 + 5] # chars[5]
+    mov r10b, BYTE PTR [r8 + 4] # chars[4]
+    cmp r10b, BYTE PTR [r8 + 5] # chars[5]
     jne .Lcleanup
     
     # All pairs match, can shorten
@@ -71,25 +71,25 @@ optimize_hex_color_scan:
     pop rbp
     ret
 
-# Helper function: check if byte in bl is hex digit
+# Helper function: check if byte in r10b is hex digit
 # Returns 1 in al if hex digit, 0 otherwise
 .Lis_hex_digit:
-    # Check '0' <= bl <= '9'
-    cmp bl, '0'
+    # Check '0' <= r10b <= '9'
+    cmp r10b, '0'
     jb .Lnot_hex
-    cmp bl, '9'
+    cmp r10b, '9'
     jbe .Lis_hex
     
-    # Check 'A' <= bl <= 'F'
-    cmp bl, 'A'
+    # Check 'A' <= r10b <= 'F'
+    cmp r10b, 'A'
     jb .Lnot_hex
-    cmp bl, 'F'
+    cmp r10b, 'F'
     jbe .Lis_hex
     
-    # Check 'a' <= bl <= 'f'
-    cmp bl, 'a'
+    # Check 'a' <= r10b <= 'f'
+    cmp r10b, 'a'
     jb .Lnot_hex
-    cmp bl, 'f'
+    cmp r10b, 'f'
     jbe .Lis_hex
     
 .Lnot_hex:

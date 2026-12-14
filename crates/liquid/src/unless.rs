@@ -49,7 +49,7 @@ pub fn process_liquid_unless_tags(
 
     // Check if there are any unclosed unless tags
     if result.contains("{% unless") {
-        return Err(Error::Liquid("Missing {% endunless %} tag".to_string()));
+        return Err(Error("Missing {% endunless %} tag".to_string()));
     }
 
     Ok(result)
