@@ -1,69 +1,4 @@
-#[cfg(target_arch = "x86_64")]
-use core::arch::global_asm;
-
-#[cfg(target_arch = "x86_64")]
-global_asm!(include_str!("single_line_breaks_x86_64.s"));
-
-#[cfg(target_arch = "x86_64")]
-extern "C" {
-    fn count_newlines(input: *const u8, input_len: usize) -> usize;
-    fn single_line_breaks_scan(
-        input: *const u8,
-        input_len: usize,
-        output: *mut u8,
-        output_capacity: usize,
-    ) -> usize;
-}
-
-#[cfg(target_arch = "x86_64")]
-/// Converts single line breaks to HTML `<br />` tags - `x86_64` assembly optimized version.
-///
-/// # Arguments
-/// * `input` - The input string with single line breaks
-///
-/// # Returns
-/// * `String` - The HTML string with `<br />` tags
-pub fn single_line_breaks_to_html(input: &str) -> String {
-    if input.is_empty() {
-        return String::new();
-    }
-
-    let input_bytes = input.as_bytes();
-
-    // Count newlines to calculate output size needed
-    // Each '\n' becomes "<br />" (1 char -> 6 chars, so +5 per newline)
-    let newline_count = unsafe { count_newlines(input_bytes.as_ptr(), input_bytes.len()) };
-    let output_capacity = input_bytes.len() + newline_count * 5;
-
-    let mut output = vec![0u8; output_capacity];
-
-    let actual_len = unsafe {
-        single_line_breaks_scan(
-            input_bytes.as_ptr(),
-            input_bytes.len(),
-            output.as_mut_ptr(),
-            output_capacity,
-        )
-    };
-
-    if actual_len == usize::MAX {
-        // Fallback to Rust implementation if assembly failed
-        return input.replace('\n', "<br />");
-    }
-
-    output.truncate(actual_len);
-    // SAFETY: We only write valid ASCII characters in the assembly function
-    unsafe { String::from_utf8_unchecked(output) }
-}
-
-#[cfg(not(target_arch = "x86_64"))]
-/// Converts single line breaks to HTML `<br />` tags - pure Rust fallback version.
-///
-/// # Arguments
-/// * `input` - The input string with single line breaks
-///
-/// # Returns
-/// * `String` - The HTML string with `<br />` tags
+/// Converts line breaks to HTML `<br />` tags.
 pub fn single_line_breaks_to_html(input: &str) -> String {
     input.replace('\n', "<br />")
 }
@@ -71,6 +6,7 @@ pub fn single_line_breaks_to_html(input: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::fmt::Write;
 
     #[test]
     fn test_single_line_breaks_to_html() {
@@ -122,10 +58,8 @@ This is a new paragraph."#;
 
     #[test]
     fn test_single_line_breaks_large_input() {
-        // Test with larger input to ensure assembly handles it correctly
         let input = (0..1000).fold(String::new(), |mut acc, i| {
-            use std::fmt::Write;
-            write!(&mut acc, "Line {i}\n").unwrap();
+            writeln!(&mut acc, "Line {i}").unwrap();
             acc
         });
         let result = single_line_breaks_to_html(&input);

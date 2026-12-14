@@ -1,7 +1,7 @@
 use super::comments::CommentHandler;
 use super::hex_colors::optimize_hex_color;
 use super::strings::StringHandler;
-use super::whitespace::WhitespaceHandler;
+use super::whitespace::should_preserve_space;
 
 /// Minifies CSS by removing unnecessary whitespace while preserving functionality
 pub fn minify_css(css: &str) -> String {
@@ -50,7 +50,7 @@ pub fn minify_css(css: &str) -> String {
                 // Skip all whitespace - we'll add back only necessary spaces
                 let next_char = chars.peek().unwrap_or(&'\0');
 
-                if WhitespaceHandler::should_preserve_space(&result, *next_char) {
+                if should_preserve_space(&result, *next_char) {
                     result.push(' ');
                 }
             }
@@ -311,7 +311,7 @@ mod tests {
     }
 
     #[test]
-    fn test_assembly_integration() {
+    fn test_hex_color_minification() {
         // Test CSS with hex colors that should be optimized
         let test_css = "color: #999999; background: #aabbcc; border: #123456;";
         let minified = minify_css(test_css);
@@ -319,9 +319,6 @@ mod tests {
         // Expected: color:#999;background:#abc;border:#123456;
         let expected = "color:#999;background:#abc;border:#123456;";
 
-        assert_eq!(
-            minified, expected,
-            "Assembly-optimized hex color function should work correctly"
-        );
+        assert_eq!(minified, expected);
     }
 }

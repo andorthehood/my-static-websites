@@ -55,37 +55,11 @@ pub fn find_tag_block(
 /// Skips whitespace characters in a character iterator
 pub fn skip_whitespace(chars: &mut Peekable<Chars>) {
     while let Some(&c) = chars.peek() {
-        if !is_ascii_whitespace_char(c) {
+        if !c.is_whitespace() {
             break;
         }
         chars.next();
     }
-}
-
-/// Optimized check for ASCII whitespace characters
-#[cfg(target_arch = "x86_64")]
-fn is_ascii_whitespace_char(c: char) -> bool {
-    if !c.is_ascii() {
-        return c.is_whitespace(); // fallback for Unicode
-    }
-    let b = c as u8;
-    unsafe { is_ascii_whitespace_scan(b) != 0 }
-}
-
-#[cfg(not(target_arch = "x86_64"))]
-fn is_ascii_whitespace_char(c: char) -> bool {
-    c.is_whitespace()
-}
-
-#[cfg(target_arch = "x86_64")]
-use core::arch::global_asm;
-
-#[cfg(target_arch = "x86_64")]
-global_asm!(include_str!("is_ascii_whitespace_x86_64.s"));
-
-#[cfg(target_arch = "x86_64")]
-extern "C" {
-    fn is_ascii_whitespace_scan(byte: u8) -> u8;
 }
 
 /// Reads content until finding a closing liquid tag pattern
@@ -203,7 +177,7 @@ mod tests {
 
     #[test]
     fn test_skip_whitespace() {
-        let mut chars = "   hello".chars().peekable();
+        let mut chars = " \t\n\r\u{000c}\u{000b}\u{00a0}hello".chars().peekable();
         skip_whitespace(&mut chars);
         assert_eq!(chars.next(), Some('h'));
     }
