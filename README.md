@@ -25,6 +25,40 @@ It powers my real websites:
 - Parses `.json` files under `sites/<site>/data/` and exposes them to templates via `data.*` variables (e.g., `data.navigation.0.name`).
 - Partial Liquid support: `include`, `assign` (with `where` filter), `for` (with `limit`, `forloop` vars like `first`, `last`, `index`, `index0`, `length`), `if`, `unless`, and basic `{{ variable }}` replacement.
 
+## Workspace Architecture
+
+<pre>
+my-static-websites/
+├── <a href="./Cargo.toml">Cargo.toml</a> (Cargo workspace and lepkefing CLI package)
+├── <a href="./crates">crates/</a> (Asset pipeline and independent transformers)
+│   ├── <a href="./crates/asset-pipeline">asset-pipeline/</a> (Runs asset transformers in order)
+│   │   └── <a href="./crates/asset-pipeline/Cargo.toml">Cargo.toml</a> (Transformer registry and execution order)
+│   ├── <a href="./crates/css-minifier">css-minifier/</a> (CSS minification)
+│   ├── <a href="./crates/js-minifier">js-minifier/</a> (JavaScript minification)
+│   ├── <a href="./crates/scss">scss/</a> (SCSS imports and nesting)
+│   └── <a href="./crates/typescript">typescript/</a> (TypeScript to JavaScript conversion)
+├── <a href="./src">src/</a> (Generator and development tools)
+│   ├── <a href="./src/main.rs">main.rs</a> (CLI entry point)
+│   ├── <a href="./src/generate.rs">generate.rs</a> (Site build orchestration)
+│   ├── <a href="./src/cache.rs">cache.rs</a> (Persistent build cache)
+│   ├── <a href="./src/render_page.rs">render_page.rs</a> (Page rendering and routing JSON)
+│   ├── <a href="./src/minifier">minifier/</a> (HTML minification)
+│   ├── <a href="./src/parsers">parsers/</a> (Front matter and JSON parsing)
+│   ├── <a href="./src/template_processors">template_processors/</a> (Liquid rendering and Markdown conversion)
+│   ├── <a href="./src/server">server/</a> (Local development server)
+│   ├── <a href="./src/watch.rs">watch.rs</a> (Rebuilds when site files change)
+│   └── <a href="./src/snapshots">snapshots/</a> (Expected output for regression tests)
+├── <a href="./sites">sites/</a> (Site content, templates, and assets)
+│   ├── <a href="./sites/8f4e.com">8f4e.com/</a>
+│   ├── <a href="./sites/polgarand.org">polgarand.org/</a>
+│   ├── <a href="./sites/polgarhivatal.nl">polgarhivatal.nl/</a>
+│   └── <a href="./sites/test">test/</a> (Generator test site)
+├── <a href="./docs">docs/</a> (Repository and template documentation)
+├── <a href="./hooks">hooks/</a> (Git hooks)
+├── <a href="./skills">skills/</a> (Site maintenance workflows)
+└── <a href="./.github/workflows">.github/workflows/</a> (CI and site deployment)
+</pre>
+
 ## Requirements
 
 To run the website locally, make sure you have the following installed:
@@ -85,13 +119,15 @@ This starts a local development server to preview your generated site.
 
 Each site should be organized in the following structure under `./sites/<site_name>/`:
 
-```sites/
-└── your-site-name/
-    ├── posts/          # Blog posts (Markdown files)
-    ├── pages/          # Static pages (Markdown files)
-    ├── includes/       # Template includes (Liquid files)
-    ├── layouts/        # Page layouts (HTML templates)
-    └── style.css       # Site stylesheet
+```text
+sites/<site_name>/
+├── config.md    # Site configuration
+├── assets/      # Stylesheets, scripts, and other assets
+├── data/        # JSON data exposed to templates
+├── includes/    # Liquid partials
+├── layouts/     # Page layout templates
+├── pages/       # Markdown, HTML, and Liquid pages
+└── posts/       # Blog posts
 ```
 
 The generated output will be placed in the `./out/` directory.
