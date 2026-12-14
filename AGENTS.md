@@ -4,6 +4,7 @@
 
 - Support the formats and behavior needed to build the current sites in `sites/`. Preserve the output those sites rely on.
 - Use Rust's standard library and Cargo for the generator and its build tooling, with zero third-party runtime or build dependencies.
+- Peer modules must never depend on each other. Duplicate code, fixtures, or other files whenever sharing them would couple modules.
 - Keep each transformer in its own folder with its implementation and tests. Transformers receive inputs and return outputs through the shared pipeline interface.
 - Keep transformer imports and execution order in one registry file. Removing a transformer should require only deleting its folder and updating that file.
 - Let the pipeline manage caching and output writes. Invalidate cached output when its inputs or the ordered transforms that produced it change.
