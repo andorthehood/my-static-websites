@@ -10,14 +10,6 @@ pub const OUTPUT_EXTENSION: &str = "css";
 
 type ReportDependency<'a> = dyn FnMut(&Path, Option<(&Path, &[u8])>) + 'a;
 
-pub fn transform(
-    path: &Path,
-    _contents: &[u8],
-    report: &mut ReportDependency<'_>,
-) -> io::Result<Vec<u8>> {
-    scss_to_css_with_inline_imports(path, report).map(String::into_bytes)
-}
-
 /// Very primitive SCSS to CSS converter that only supports inlining of `@use` and `@import`.
 /// - Only local relative imports ("./" or "../") are supported.
 /// - Supports optional quotes and optional trailing semicolon.
@@ -25,15 +17,15 @@ pub fn transform(
 /// - Prevents infinite recursion by tracking visited absolute paths.
 /// - Does NOT process variables, mixins, etc.
 /// - Adds minimal support for flattening simple nested selectors like `.foo { .bar { ... } }` → `.foo .bar { ... }`.
-fn scss_to_css_with_inline_imports(
-    entry_path: &Path,
+pub fn transform(
+    path: &Path,
+    contents: &[u8],
     report: &mut ReportDependency<'_>,
-) -> io::Result<String> {
+) -> io::Result<Vec<u8>> {
     let mut visited: HashSet<PathBuf> = HashSet::new();
     let mut inlined = String::new();
-    imports::inline_scss_file(entry_path, &mut visited, &mut inlined, report)?;
-    let flattened = nesting::flatten_basic_nesting(&inlined);
-    Ok(flattened)
+    imports::inline_scss_file(path, Some(contents), &mut visited, &mut inlined, report)?;
+    Ok(nesting::flatten_basic_nesting(&inlined).into_bytes())
 }
 
 #[cfg(test)]
@@ -44,7 +36,8 @@ mod tests {
     fn test_convert_real_style_scss_contains_expected_rules() {
         let path = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../sites/polgarand.org/assets/style.scss");
-        let css = scss_to_css_with_inline_imports(&path, &mut |_, _| {}).expect("convert scss");
+        let contents = std::fs::read(&path).unwrap();
+        let css = String::from_utf8(transform(&path, &contents, &mut |_, _| {}).unwrap()).unwrap();
         assert!(css.contains("article img{display: block;width: 100%;}"));
         assert!(css.contains("p{margin: 0;"));
     }
@@ -65,7 +58,7 @@ mod tests {
             "h1 { font-weight: 700; }",
         )
         .unwrap();
-        std::fs::write(&path, input).unwrap();
+        std::fs::write(&path, ".obsolete { display: none; }").unwrap();
 
         let mut observed = Vec::new();
         let css = String::from_utf8(
@@ -82,8 +75,13 @@ mod tests {
         assert!(css.contains(".btn{color: red;}"));
         assert!(css.contains("h1{font-weight: 700;}"));
         assert!(css.contains("body{margin: 0;}"));
+        assert!(!css.contains(".obsolete"));
         assert!(!css.contains("@use"));
         assert!(!css.contains("@import"));
+        assert!(observed.contains(&(
+            path.clone(),
+            Some((path.canonicalize().unwrap(), input.to_vec()))
+        )));
         assert!(observed.iter().any(|(requested, file)| {
             requested.ends_with("partials/button.scss") && file.is_none()
         }));

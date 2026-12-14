@@ -11,6 +11,8 @@ mod process_renders;
 mod processor;
 mod remove;
 mod replace_variables;
+#[cfg(test)]
+mod tests;
 mod unless;
 mod utils;
 mod validation;
@@ -28,26 +30,7 @@ pub fn render(
     variables: &HashMap<String, String>,
     includes: Option<&HashMap<String, String>>,
 ) -> Result<String> {
-    render_with_transform(input, variables.clone(), includes, |content| content)
-}
-
-/// Renders a template and records the variable and collection lookups needed to reproduce it.
-pub fn render_with_dependencies(
-    input: &str,
-    variables: &HashMap<String, String>,
-    includes: Option<&HashMap<String, String>>,
-) -> Result<(String, Vec<Dependency>)> {
-    let (rendered, dependencies) = dependencies::track_reads(|| render(input, variables, includes));
-    Ok((rendered?, dependencies))
-}
-
-/// Transforms the expanded template between tag processing and variable substitution.
-pub fn render_with_transform(
-    input: &str,
-    mut variables: HashMap<String, String>,
-    includes: Option<&HashMap<String, String>>,
-    transform: impl FnOnce(String) -> String,
-) -> Result<String> {
+    let mut variables = variables.clone();
     let input = whitespace::process_liquid_whitespace_trim(input);
     let expanded = if let Some(includes) = includes {
         processor::process_liquid_tags_with_assigns(&input, includes, &mut variables)?
@@ -58,7 +41,16 @@ pub fn render_with_transform(
         _if::process_liquid_conditional_tags(&conditioned, &variables)?
     };
 
-    let transformed = transform(expanded);
-    let substituted = replace_template_variables(&transformed, &variables)?;
+    let substituted = replace_template_variables(&expanded, &variables)?;
     remove::remove_liquid_variables(&substituted)
+}
+
+/// Renders a template and records the variable and collection lookups needed to reproduce it.
+pub fn render_with_dependencies(
+    input: &str,
+    variables: &HashMap<String, String>,
+    includes: Option<&HashMap<String, String>>,
+) -> Result<(String, Vec<Dependency>)> {
+    let (rendered, dependencies) = dependencies::track_reads(|| render(input, variables, includes));
+    Ok((rendered?, dependencies))
 }
