@@ -10,7 +10,8 @@ edition = "2021"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-lepkefing-asset-pipeline = { path = "crates/asset-pipeline" }
+lepkefing-json-parser = { path = "crates/json-parser" }
+lepkefing-pipeline = { path = "crates/pipeline" }
 
 [dev-dependencies]
 insta = "1.36.1"

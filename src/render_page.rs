@@ -3,10 +3,10 @@ use crate::config::SiteConfig;
 use crate::error::Result;
 use crate::layout::{build_layout_path, insert_body_into_layout, load_layout};
 
-use crate::template_processors::markdown::markdown_to_html;
 use crate::template_processors::{process_template_tags, process_template_tags_cached};
 use crate::types::{TemplateIncludes, Variables};
 use crate::write::{write_html_to_file, write_json_to_file};
+use lepkefing_pipeline::transform_page;
 use std::path::Path;
 
 fn pathname_from_output(file_name: &str, site_name: &str, config: &SiteConfig) -> String {
@@ -86,7 +86,7 @@ pub fn render_page(
 
     // Process the body content first
     let processed_body = if is_markdown {
-        markdown_to_html(body)
+        transform_page("md", body).into_owned()
     } else {
         // For liquid files, process the template variables first
         if is_liquid {

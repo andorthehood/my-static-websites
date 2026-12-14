@@ -1,5 +1,5 @@
 use crate::cache::{fingerprint, write_if_changed, BuildCache};
-use lepkefing_asset_pipeline::transform_asset;
+use lepkefing_pipeline::transform_asset;
 use std::collections::hash_map::DefaultHasher;
 use std::fs;
 use std::hash::Hasher;

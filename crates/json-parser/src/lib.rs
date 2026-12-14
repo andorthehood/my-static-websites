@@ -1,3 +1,5 @@
+//! Parses JSON values used in site data files.
+
 use std::collections::HashMap;
 
 #[derive(Debug, Clone, PartialEq)]
@@ -9,21 +11,20 @@ pub enum JsonValue {
     Object(HashMap<String, JsonValue>),
 }
 
-pub struct JsonParser {
+struct JsonParser {
     chars: Vec<char>,
     pos: usize,
 }
 
-#[allow(dead_code)]
 impl JsonParser {
-    pub fn new(input: &str) -> Self {
+    fn new(input: &str) -> Self {
         Self {
             chars: input.chars().collect(),
             pos: 0,
         }
     }
 
-    pub fn parse(&mut self) -> Result<JsonValue, String> {
+    fn parse(&mut self) -> Result<JsonValue, String> {
         self.skip_whitespace();
         self.parse_value()
     }
@@ -249,6 +250,7 @@ impl JsonParser {
     }
 }
 
+/// Parses a value from the start of the input.
 pub fn parse_json(input: &str) -> Result<JsonValue, String> {
     let mut parser = JsonParser::new(input);
     parser.parse()

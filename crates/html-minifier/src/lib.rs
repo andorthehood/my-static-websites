@@ -1,3 +1,7 @@
+pub const INPUT_EXTENSION: &str = "html";
+
+pub use minify_html as transform;
+
 /// Represents the state of HTML parsing
 #[allow(clippy::struct_excessive_bools)]
 struct HtmlParseState {

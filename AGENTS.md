@@ -10,9 +10,9 @@
 - Let the pipeline manage caching and output writes. Invalidate cached output when its inputs or the ordered transforms that produced it change.
 
 ## Project Structure & Module Organization
-Source code lives in `src/`, split by responsibility (`minifier/`, `parsers/`, `server/`, etc.) and coordinated through `main.rs`. Static content for each site resides in `sites/<domain>/` following the `posts/`, `pages/`, `includes/`, and `layouts/` pattern; keep shared assets DRY across sites. Build artifacts land in `out/`, while coverage reports are written to `coverage/`. Git hooks are stored under `hooks/`; install them before contributing.
+Source code lives in `src/`, split by responsibility (`parsers/`, `server/`, `template_processors/`, etc.) and coordinated through `main.rs`. Static content for each site resides in `sites/<domain>/` following the `posts/`, `pages/`, `includes/`, and `layouts/` pattern; keep shared assets DRY across sites. Build artifacts land in `out/`, while coverage reports are written to `coverage/`. Git hooks are stored under `hooks/`; install them before contributing.
 
-Asset transformers are independent Cargo packages under `crates/`. Register and order them in `crates/asset-pipeline/Cargo.toml`.
+Asset and page transformers are independent Cargo packages under `crates/`. Register and order them in `crates/pipeline/Cargo.toml`.
 
 ## Build, Test, and Development Commands
 Use `cargo run -- generate <site>` to render a site once and `cargo run -- watch <site> [--ramdisk]` for incremental rebuilds. `cargo run -- serve` hosts the generated output locally. Make targets wrap common flows: `make generate SITE=example.com`, `make watch`, `make serve`, and `make install-hooks` to copy the pre-commit hook. Keep code tidy with `make format`, lint with `make lint` or `make lint-pedantic`, and measure coverage via `make coverage` (Tarpaulin HTML report in `coverage/`).
