@@ -13,10 +13,10 @@ trim_quotes_scan:
 .Llead_loop:
     cmp r8, 0
     je .Ltrail_check
-    mov bl, BYTE PTR [rdi + rax]
-    cmp bl, 0x22          # '"'
+    mov r9b, BYTE PTR [rdi + rax]
+    cmp r9b, 0x22          # '"'
     je .Linc_start
-    cmp bl, 0x27          # '\''
+    cmp r9b, 0x27          # '\''
     jne .Ltrail_check
 .Linc_start:
     inc rax
@@ -28,10 +28,10 @@ trim_quotes_scan:
 .Ltrail_loop:
     cmp r8, rax
     jbe .Lwrite_out
-    mov bl, BYTE PTR [rdi + r8 - 1]
-    cmp bl, 0x22
+    mov r9b, BYTE PTR [rdi + r8 - 1]
+    cmp r9b, 0x22
     je .Ldec_end
-    cmp bl, 0x27
+    cmp r9b, 0x27
     jne .Lwrite_out
 .Ldec_end:
     dec r8

@@ -17,7 +17,7 @@ pub fn remove_liquid_variables(input: &str) -> Result<String> {
     while let Some(current) = chars.next() {
         if current == '{' && chars.peek() == Some(&'{') {
             if in_variable {
-                return Err(Error::Liquid(
+                return Err(Error(
                     "Nested opening braces '{{' found inside a variable".to_string(),
                 ));
             }
@@ -38,7 +38,7 @@ pub fn remove_liquid_variables(input: &str) -> Result<String> {
     }
 
     if in_variable {
-        return Err(Error::Liquid("Unclosed Liquid variable".to_string()));
+        return Err(Error("Unclosed Liquid variable".to_string()));
     }
 
     Ok(result)
@@ -59,13 +59,10 @@ mod tests {
     fn test_remove_liquid_variables_with_error() {
         let template = "Lorem ipsum {{foo dolor {{ bar }} sit amet.";
         let err = remove_liquid_variables(template).unwrap_err();
-        assert!(matches!(err, Error::Liquid(_)));
-        if let Error::Liquid(msg) = err {
-            assert!(
-                msg.contains("Nested opening braces"),
-                "Error message should mention nested braces"
-            );
-        }
+        assert!(
+            err.to_string().contains("Nested opening braces"),
+            "Error message should mention nested braces"
+        );
     }
 
     #[test]
@@ -94,12 +91,9 @@ mod tests {
     fn test_unclosed_variable() {
         let template = "Hello {{user.name World";
         let err = remove_liquid_variables(template).unwrap_err();
-        assert!(matches!(err, Error::Liquid(_)));
-        if let Error::Liquid(msg) = err {
-            assert!(
-                msg.contains("Unclosed"),
-                "Error message should mention unclosed variable"
-            );
-        }
+        assert!(
+            err.to_string().contains("Unclosed"),
+            "Error message should mention unclosed variable"
+        );
     }
 }

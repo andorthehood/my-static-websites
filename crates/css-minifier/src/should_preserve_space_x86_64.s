@@ -5,7 +5,7 @@
 should_preserve_space_scan:
     # Args: rdi=last_char (only low 8 bits used), rsi=next_char (only low 8 bits used)
     mov al, dil               # move last_char to al
-    mov bl, sil               # move next_char to bl
+    mov r10b, sil               # move next_char to r10b
     
     # Check if last_char is null (empty string case)
     test al, al
@@ -25,22 +25,22 @@ should_preserve_space_scan:
     
 .Lcheck_next_alpha:
     # Check if next_char is alphabetic (a-z or A-Z)
-    cmp bl, 65                # 'A'
+    cmp r10b, 65                # 'A'
     jb .Lcheck_percent_digit
-    cmp bl, 90                # 'Z'
+    cmp r10b, 90                # 'Z'
     jbe .Lpreserve_space      # A-Z range
-    cmp bl, 97                # 'a'
+    cmp r10b, 97                # 'a'
     jb .Lcheck_percent_digit
-    cmp bl, 122               # 'z'
+    cmp r10b, 122               # 'z'
     jbe .Lpreserve_space      # a-z range
     
 .Lcheck_percent_digit:
     # Check for: last_char == '%' && next_char.is_ascii_digit()
     cmp al, 37                # '%'
     jne .Lcheck_alpha_digit_hash
-    cmp bl, 48                # '0'
+    cmp r10b, 48                # '0'
     jb .Lcheck_alpha_digit_hash
-    cmp bl, 57                # '9'
+    cmp r10b, 57                # '9'
     jbe .Lpreserve_space      # next_char is digit
     
 .Lcheck_alpha_digit_hash:
@@ -57,13 +57,13 @@ should_preserve_space_scan:
     
 .Lcheck_next_digit_or_hash:
     # Check if next_char is digit or '#'
-    cmp bl, 48                # '0'
+    cmp r10b, 48                # '0'
     jb .Lcheck_next_hash
-    cmp bl, 57                # '9'
+    cmp r10b, 57                # '9'
     jbe .Lpreserve_space      # next_char is digit
     
 .Lcheck_next_hash:
-    cmp bl, 35                # '#'
+    cmp r10b, 35                # '#'
     je .Lpreserve_space
     
 .Lcheck_units_alpha:
@@ -78,13 +78,13 @@ should_preserve_space_scan:
     
 .Lcheck_units_next_alpha:
     # Check if next_char is alphabetic
-    cmp bl, 65                # 'A'
+    cmp r10b, 65                # 'A'
     jb .Lcheck_paren
-    cmp bl, 90                # 'Z'
+    cmp r10b, 90                # 'Z'
     jbe .Lpreserve_space      # A-Z range
-    cmp bl, 97                # 'a'
+    cmp r10b, 97                # 'a'
     jb .Lcheck_paren
-    cmp bl, 122               # 'z'
+    cmp r10b, 122               # 'z'
     jbe .Lpreserve_space      # a-z range
     
 .Lcheck_paren:
@@ -92,27 +92,27 @@ should_preserve_space_scan:
     cmp al, 41                # ')'
     jne .Lcheck_comma_hash
     # Check if next_char is digit
-    cmp bl, 48                # '0'
+    cmp r10b, 48                # '0'
     jb .Lcheck_paren_alpha
-    cmp bl, 57                # '9'
+    cmp r10b, 57                # '9'
     jbe .Lpreserve_space      # next_char is digit
     
 .Lcheck_paren_alpha:
     # Check if next_char is alphabetic
-    cmp bl, 65                # 'A'
+    cmp r10b, 65                # 'A'
     jb .Lcheck_comma_hash
-    cmp bl, 90                # 'Z'
+    cmp r10b, 90                # 'Z'
     jbe .Lpreserve_space      # A-Z range
-    cmp bl, 97                # 'a'
+    cmp r10b, 97                # 'a'
     jb .Lcheck_comma_hash
-    cmp bl, 122               # 'z'
+    cmp r10b, 122               # 'z'
     jbe .Lpreserve_space      # a-z range
     
 .Lcheck_comma_hash:
     # Check for: last_char == ',' && next_char == '#'
     cmp al, 44                # ','
     jne .Lcheck_digit_hash
-    cmp bl, 35                # '#'
+    cmp r10b, 35                # '#'
     je .Lpreserve_space
     
 .Lcheck_digit_hash:
@@ -121,13 +121,13 @@ should_preserve_space_scan:
     jb .Lcheck_alnum_dot
     cmp al, 57                # '9'
     ja .Lcheck_alnum_dot
-    cmp bl, 35                # '#'
+    cmp r10b, 35                # '#'
     je .Lpreserve_space
     
 .Lcheck_alnum_dot:
     # Check for: (last_char.is_alphanumeric() || last_char == ']' || last_char == ')') && next_char == '.'
     # First check if next_char is '.'
-    cmp bl, 46                # '.'
+    cmp r10b, 46                # '.'
     jne .Lcheck_alpha_hash
     
     # Check if last_char is alphanumeric
@@ -153,7 +153,7 @@ should_preserve_space_scan:
     
 .Lcheck_alpha_hash:
     # Check for: last_char.is_alphabetic() && next_char == '#'
-    cmp bl, 35                # '#'
+    cmp r10b, 35                # '#'
     jne .Lcheck_before_minus
     cmp al, 65                # 'A'
     jb .Lcheck_before_minus
@@ -166,7 +166,7 @@ should_preserve_space_scan:
     
 .Lcheck_before_minus:
     # Check for: (various conditions) && next_char == '-'
-    cmp bl, 45                # '-'
+    cmp r10b, 45                # '-'
     jne .Lcheck_alnum_general
     
     # Check if last_char is digit
@@ -212,17 +212,17 @@ should_preserve_space_scan:
     
 .Lcheck_next_alnum:
     # Check if next_char is alphanumeric
-    cmp bl, 48                # '0'
+    cmp r10b, 48                # '0'
     jb .Lno_preserve_space
-    cmp bl, 57                # '9'
+    cmp r10b, 57                # '9'
     jbe .Lpreserve_space      # digit
-    cmp bl, 65                # 'A'
+    cmp r10b, 65                # 'A'
     jb .Lno_preserve_space
-    cmp bl, 90                # 'Z'
+    cmp r10b, 90                # 'Z'
     jbe .Lpreserve_space      # uppercase letter
-    cmp bl, 97                # 'a'
+    cmp r10b, 97                # 'a'
     jb .Lno_preserve_space
-    cmp bl, 122               # 'z'
+    cmp r10b, 122               # 'z'
     jbe .Lpreserve_space      # lowercase letter
     
 .Lno_preserve_space:

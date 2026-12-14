@@ -11,7 +11,7 @@ completed: null
 
 ## Problem Description
 
-`src/template_processors/liquid/for_loop.rs` currently contains loop tag scanning, loop expression parsing, parameter handling (e.g. limits), loop expansion, nested-loop handling, and tests in one file.
+`crates/liquid/src/for_loop.rs` currently contains loop tag scanning, loop expression parsing, parameter handling (e.g. limits), loop expansion, nested-loop handling, and tests in one file.
 
 ## Proposed Solution
 
@@ -23,7 +23,7 @@ Split into focused modules with one primary function per file and clear interfac
 - Scanner, expression parser, parameter parser, expander, and nested-loop handling.
 
 ### Step 2: Extract incrementally
-- Move code into `src/template_processors/liquid/for_loop/`.
+- Move code into `crates/liquid/src/for_loop/`.
 - Keep public API stable.
 
 ### Step 3: Test colocation
@@ -43,8 +43,8 @@ Split into focused modules with one primary function per file and clear interfac
 
 ## Affected Components
 
-- `src/template_processors/liquid/for_loop.rs`
-- `src/template_processors/liquid/mod.rs`
+- `crates/liquid/src/for_loop.rs`
+- `crates/liquid/src/lib.rs`
 
 ## Notes
 

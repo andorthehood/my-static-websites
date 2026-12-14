@@ -39,4 +39,10 @@ impl From<String> for Error {
     }
 }
 
+impl From<liquid::Error> for Error {
+    fn from(err: liquid::Error) -> Self {
+        Error::Liquid(err.to_string())
+    }
+}
+
 pub type Result<T> = std::result::Result<T, Error>;

@@ -1,8 +1,8 @@
-# lepkefing - Static Site Generator
+# my-static-websites
 
 **ALWAYS follow these instructions first. Only fall back to search or bash commands when you encounter unexpected information that does not match these instructions.**
 
-lepkefing is a zero-dependency static site generator written in Rust. It regenerates everything on each build (no caching) but remains fast due to Rust's performance. It powers real websites like polgarand.org, polgarhivatal.nl, and 8f4e.com deployed on Netlify.
+This Rust static site generator has zero third-party runtime dependencies. It caches asset transformations and Liquid renders across builds and powers polgarand.org, polgarhivatal.nl, and 8f4e.com.
 
 ## Working Effectively
 
@@ -75,7 +75,7 @@ cargo run -- watch <site_name> --ramdisk
 ### Advanced Development with tmux
 ```bash
 # Start split-screen development for polgarand.org (watch + serve)
-make lepkefing-dev
+make polgarand-dev
 
 # Start split-screen development for polgarhivatal.nl
 make polgarhivatal-dev
@@ -152,7 +152,7 @@ cargo run -- watch test &
 
 # Test RAM disk mode (Linux only)
 cargo run -- watch test --ramdisk &
-ls -la /dev/shm/ | grep lepkefing           # Should show lepkefing_out directory
+ls -ld /dev/shm/my-static-websites-out
 # Stop with Ctrl+C
 ```
 
@@ -162,10 +162,9 @@ ls -la /dev/shm/ | grep lepkefing           # Should show lepkefing_out director
 - `src/` - Rust source code
   - `src/main.rs` - CLI entry point and command handling
   - `src/generate.rs` - Main site generation orchestrator
-  - `src/template_processors/` - Liquid, Handlebars, Markdown processing
-  - `src/server/` - Development server implementation
+  - `src/template_processors/` - Page template composition and render cache
   - `src/watch.rs` - File watching with RAM disk support
-  - `src/minifier/` - HTML, CSS, JS minification
+- `crates/` - Independent transformers, parsers, and the development server
 - `sites/` - Site content directories
   - `sites/test/` - Test site for development and testing
   - `sites/polgarand.org/` - Production site example
@@ -226,7 +225,7 @@ The repository includes Docker support for containerized builds:
 
 ```bash
 # Build Docker image (runs tests and generates sites)
-docker build -t lepkefing .
+docker build -t my-static-websites .
 
 # Run with docker-compose
 docker-compose up

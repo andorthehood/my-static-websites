@@ -1,6 +1,6 @@
 # Pagination Layout Templates
 
-This feature adds support for configurable pagination layouts in the lepkefing static site generator. Instead of being limited to hardcoded HTML for pagination pages, sites can now define custom layouts that integrate with the existing template system.
+Each site can configure pagination layouts that use the same template system as other pages.
 
 ## Configuration
 

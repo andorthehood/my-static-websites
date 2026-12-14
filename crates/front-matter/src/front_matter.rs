@@ -9,7 +9,7 @@ fn trim_quotes(s: &str) -> String {
 }
 
 /// Parses the front matter of a document into a `HashMap`.
-pub fn parse_front_matter(front_matter: &str) -> HashMap<String, String> {
+pub(super) fn parse_front_matter(front_matter: &str) -> HashMap<String, String> {
     let mut map = HashMap::new();
 
     for line in front_matter.lines() {
@@ -25,7 +25,7 @@ pub fn parse_front_matter(front_matter: &str) -> HashMap<String, String> {
 }
 
 /// Extracts the YAML front matter from a Markdown string.
-pub fn extract_front_matter(markdown: &str) -> Option<&str> {
+pub(super) fn extract_front_matter(markdown: &str) -> Option<&str> {
     if let Some(start) = markdown.find("---") {
         if let Some(end) = markdown[start + 3..].find("---") {
             return Some(markdown[start + 3..start + 3 + end].trim());

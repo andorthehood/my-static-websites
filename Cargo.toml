@@ -3,15 +3,18 @@ members = ["crates/*"]
 resolver = "2"
 
 [package]
-name = "lepkefing"
+name = "my-static-websites"
 version = "0.1.0"
 edition = "2021"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-lepkefing-json-parser = { path = "crates/json-parser" }
-lepkefing-pipeline = { path = "crates/pipeline" }
+dev-server = { path = "crates/dev-server" }
+front-matter = { path = "crates/front-matter" }
+json-parser = { path = "crates/json-parser" }
+liquid = { path = "crates/liquid" }
+pipeline = { path = "crates/pipeline" }
 
 [dev-dependencies]
 insta = "1.36.1"

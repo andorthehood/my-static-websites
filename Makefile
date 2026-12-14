@@ -108,7 +108,7 @@ help:
 	@echo "  generate          - Generate the site"
 	@echo "  netlify           - Build the site for Netlify deployment"
 	@echo "  serve             - Start the development server"
-	@echo "  lepkefing-dev     - Start watch and serve in tmux split view"
+	@echo "  polgarand-dev     - Start watch and serve in tmux split view"
 	@echo "  polgarhivatal-dev - Start watch and serve in tmux split view"
 	@echo "  format            - Format the code"
 	@echo "  lint              - Lint the code"

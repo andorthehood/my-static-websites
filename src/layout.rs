@@ -4,7 +4,6 @@ use crate::error::Result;
 use std::fs;
 use std::path::Path;
 
-use crate::template_processors::liquid::replace_template_variables;
 use crate::template_processors::process_template_tags_cached;
 use crate::types::{TemplateIncludes, Variables};
 use std::collections::HashMap;
@@ -34,7 +33,7 @@ pub fn load_layout(file: &str) -> Result<String> {
 pub fn insert_body_into_layout(layout: &str, body: &str) -> Result<String> {
     let mut variables = HashMap::new();
     variables.insert("body".to_string(), body.to_string());
-    replace_template_variables(layout, &variables)
+    Ok(liquid::replace_template_variables(layout, &variables)?)
 }
 
 /// Loads and renders a pagination layout with the provided context variables.

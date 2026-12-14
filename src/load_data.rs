@@ -1,7 +1,7 @@
 use crate::config::SiteConfig;
 use crate::error::Result;
 use crate::types::Variables;
-use lepkefing_json_parser::{parse_json, JsonValue};
+use json_parser::{parse_json, JsonValue};
 use std::fs;
 use std::path::Path;
 

@@ -117,7 +117,7 @@ pub fn read_liquid_variable_content(chars: &mut Peekable<Chars>) -> Result<Strin
         content.push(c);
     }
 
-    Err(Error::Liquid("Unclosed variable in template".to_string()))
+    Err(Error("Unclosed variable in template".to_string()))
 }
 
 #[cfg(test)]
@@ -194,10 +194,7 @@ mod tests {
         let mut chars = "{{ unclosed".chars().peekable();
         assert!(detect_variable_start(&mut chars));
         let err = read_liquid_variable_content(&mut chars).unwrap_err();
-        match err {
-            crate::error::Error::Liquid(msg) => assert!(msg.contains("Unclosed")),
-            _ => panic!("unexpected error type"),
-        }
+        assert!(err.to_string().contains("Unclosed"));
     }
 
     #[test]

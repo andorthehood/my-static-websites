@@ -24,15 +24,15 @@ single_line_breaks_scan:
     jae .Ldone_ok             # reached end of input
     
     # Load current input byte
-    mov bl, BYTE PTR [rdi + rax]
+    mov r10b, BYTE PTR [rdi + rax]
     
-    cmp bl, 0x0A              # compare with '\n' (0x0A)
+    cmp r10b, 0x0A              # compare with '\n' (0x0A)
     je .Lreplace_newline
     
     # Regular character - just copy
     cmp r8, rcx
     jae .Lbuffer_too_small    # check output buffer capacity
-    mov BYTE PTR [rdx + r8], bl
+    mov BYTE PTR [rdx + r8], r10b
     inc r8
     inc rax
     jmp .Lloop
@@ -90,8 +90,8 @@ count_newlines:
     cmp rcx, rsi
     jae .Lcount_done
     
-    mov bl, BYTE PTR [rdi + rcx]
-    cmp bl, 0x0A              # '\n'
+    mov r10b, BYTE PTR [rdi + rcx]
+    cmp r10b, 0x0A              # '\n'
     jne .Lcount_next
     inc rax                   # increment count
     

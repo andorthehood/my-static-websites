@@ -1,5 +1,5 @@
 [package]
-name = "lepkefing-html-minifier"
+name = "html-minifier"
 version = "0.1.0"
 edition = "2021"
 publish = false

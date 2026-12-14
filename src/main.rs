@@ -13,7 +13,6 @@ mod write;
 // Template processing
 mod layout;
 mod load_includes;
-mod parsers;
 mod template_processors;
 
 // Generation and rendering
@@ -23,14 +22,13 @@ mod generate_pagination_pages;
 mod render_page;
 
 // Development tools
-mod server;
 mod watch;
 
 use config::SiteConfig;
+use dev_server::listen;
 use error::Result;
 use generate::generate;
-use server::listen;
-use std::env;
+use std::{env, path::Path};
 use watch::watch;
 
 fn print_usage() {
@@ -60,7 +58,9 @@ fn handle_command(args: &[&str]) -> Result<()> {
             std::process::exit(1);
         }
         ["serve", site_name] => {
-            listen(site_name, &config)?;
+            let address = format!("{}:{}", config.server_host, config.server_port);
+            let site_dir = Path::new(&config.output_dir).join(site_name);
+            listen(&address, &site_dir)?;
         }
         ["watch", site_name] => {
             watch(site_name, false, &config)?;

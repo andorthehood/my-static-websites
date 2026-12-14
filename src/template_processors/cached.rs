@@ -1,9 +1,9 @@
-use super::{liquid::track_reads, process_template_tags};
 use crate::{
     cache::{fingerprint, BuildCache},
     error::Result,
     types::{TemplateIncludes, Variables},
 };
+use liquid::Dependency;
 
 const NAMESPACE: &str = "liquid";
 
@@ -24,9 +24,14 @@ pub(crate) fn process_template_tags_cached(
         return Ok(output);
     }
 
-    let (result, selectors) =
-        track_reads(|| process_template_tags(input, variables, includes, None));
-    let output = result?;
+    let (output, dependencies) = liquid::render_with_dependencies(input, variables, includes)?;
+    let selectors: Vec<_> = dependencies
+        .into_iter()
+        .map(|dependency| match dependency {
+            Dependency::CollectionPrefix(prefix) => format!("+{prefix}"),
+            Dependency::Variable(name) => format!("={name}"),
+        })
+        .collect();
     if let Some(variables_fingerprint) = selected_variables_fingerprint(variables, &selectors) {
         let mut fields = vec![
             input_fingerprint.to_string(),

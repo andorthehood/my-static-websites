@@ -10,7 +10,7 @@
 - Let the pipeline manage caching and output writes. Invalidate cached output when its inputs or the ordered transforms that produced it change.
 
 ## Project Structure & Module Organization
-Source code lives in `src/`, split by responsibility (`parsers/`, `server/`, `template_processors/`, etc.) and coordinated through `main.rs`. Static content for each site resides in `sites/<domain>/` following the `posts/`, `pages/`, `includes/`, and `layouts/` pattern; keep shared assets DRY across sites. Build artifacts land in `out/`, while coverage reports are written to `coverage/`. Git hooks are stored under `hooks/`; install them before contributing.
+Generator source lives in `src/` and is coordinated through `main.rs`. Static content for each site resides in `sites/<domain>/` following the `posts/`, `pages/`, `includes/`, and `layouts/` pattern; keep shared assets DRY across sites. Build artifacts land in `out/`, while coverage reports are written to `coverage/`. Git hooks are stored under `hooks/`; install them before contributing.
 
 Asset and page transformers are independent Cargo packages under `crates/`. Register and order them in `crates/pipeline/Cargo.toml`.
 

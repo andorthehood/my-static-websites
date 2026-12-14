@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::OnceLock;
 
-const FORMAT_VERSION: &str = "lepkefing cache 1";
+const FORMAT_VERSION: &str = "static site cache 1";
 
 pub(crate) struct BuildCache {
     directory: PathBuf,
@@ -17,7 +17,7 @@ impl BuildCache {
     pub(crate) fn new(output_dir: &str, site_name: &str) -> Self {
         Self {
             directory: Path::new(output_dir)
-                .join(".lepkefing-cache")
+                .join(".static-site-cache")
                 .join(format!("{:016x}", fingerprint(site_name))),
         }
     }
@@ -98,7 +98,7 @@ pub(crate) fn write_if_changed(path: &Path, contents: &[u8]) -> io::Result<()> {
     fs::create_dir_all(directory)?;
     let (temporary, mut file) = loop {
         let id = NEXT_TEMP_ID.fetch_add(1, Ordering::Relaxed);
-        let temporary = directory.join(format!(".lepkefing-write-{}-{id}", std::process::id()));
+        let temporary = directory.join(format!(".static-site-write-{}-{id}", std::process::id()));
         match OpenOptions::new()
             .write(true)
             .create_new(true)

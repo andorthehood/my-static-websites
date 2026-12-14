@@ -8,8 +8,8 @@ find_byte_scan:
     test rsi, rsi
     je .Lfind_byte_not_found
 .Lfind_byte_loop:
-    mov bl, BYTE PTR [rdi + rax]
-    cmp bl, dl
+    mov r8b, BYTE PTR [rdi + rax]
+    cmp r8b, dl
     je .Lfind_byte_found
     inc rax
     cmp rax, rsi

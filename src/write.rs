@@ -1,5 +1,5 @@
 use crate::cache::write_if_changed;
-use lepkefing_pipeline::transform_page;
+use pipeline::transform_page;
 use std::io;
 use std::path::Path;
 

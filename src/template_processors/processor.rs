@@ -1,81 +1,42 @@
 use crate::error::Result;
-use crate::template_processors::liquid::{
-    process_liquid_assign_tags, process_liquid_conditional_tags, process_liquid_for_loops,
-    process_liquid_tags_with_assigns, process_liquid_unless_tags, process_liquid_whitespace_trim,
-    remove_liquid_variables, replace_template_variables,
-};
-use crate::types::{ContentItem, TemplateIncludes};
-use lepkefing_pipeline::transform_page;
-use std::collections::HashMap;
+use crate::types::{ContentItem, TemplateIncludes, Variables};
+use pipeline::transform_page;
 
-/// Processes template tags in a given input string with optional advanced features.
-///
-/// This unified function handles:
-/// - Liquid conditionals (always)
-/// - Liquid renders (when includes are provided)
-/// - Markdown to HTML conversion (when `content_item` with markdown `file_type` is provided)
-/// - Liquid variables (always)
-///
-/// # Arguments
-/// * `input` - The input string containing template tags
-/// * `variables` - Variables for template processing
-/// * `includes` - Optional liquid includes for {% render %} tags
-/// * `content_item` - Optional content metadata for markdown processing and additional variables
-///
-/// # Returns
-/// * `Result<String>` - The processed template or an error if processing fails
+/// Renders Liquid tags with optional content metadata and Markdown conversion.
 pub fn process_template_tags(
     input: &str,
-    variables: &HashMap<String, String>,
+    variables: &Variables,
     includes: Option<&TemplateIncludes>,
     content_item: Option<&ContentItem>,
 ) -> Result<String> {
-    let input = process_liquid_whitespace_trim(input);
-
-    // Create combined variables if content_item is provided
-    let mut combined_variables = if let Some(item) = content_item {
-        let mut combined = variables.clone();
-        combined.extend(item.clone());
-        combined
-    } else {
-        variables.clone()
+    let Some(content_item) = content_item else {
+        return Ok(liquid::render(input, variables, includes)?);
     };
 
-    let keys: Vec<String> = combined_variables.keys().cloned().collect();
+    let mut variables = variables.clone();
+    variables.extend(content_item.clone());
+    let is_markdown = content_item
+        .get("file_type")
+        .is_none_or(|file_type| file_type == "md");
 
-    // Step 1: Process liquid tags (conditionals, assign tags, for loops, and renders if provided)
-    let mut result = if let Some(includes) = includes {
-        // Process all liquid tags including assigns
-        process_liquid_tags_with_assigns(&input, &keys, includes, &mut combined_variables)?
-    } else {
-        // New order: assigns -> for loops -> unless -> if
-        let processed_assigns = process_liquid_assign_tags(&input, &mut combined_variables)?;
-        let processed_for_loops =
-            process_liquid_for_loops(&processed_assigns, &combined_variables)?;
-        let processed_unless =
-            process_liquid_unless_tags(&processed_for_loops, &combined_variables)?;
-
-        process_liquid_conditional_tags(&processed_unless, &combined_variables)?
-    };
-
-    // Step 2: Convert markdown to HTML if content_item indicates markdown
-    if let Some(item) = content_item {
-        let is_markdown = item.get("file_type").is_none_or(|ft| ft == "md");
-        if is_markdown {
-            result = transform_page("md", &result).into_owned();
-        }
-    }
-
-    // Step 3: Process liquid variables
-    result = replace_template_variables(&result, &combined_variables)?;
-    result = remove_liquid_variables(&result)?;
-
-    Ok(result)
+    Ok(liquid::render_with_transform(
+        input,
+        variables,
+        includes,
+        |content| {
+            if is_markdown {
+                transform_page("md", &content).into_owned()
+            } else {
+                content
+            }
+        },
+    )?)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::collections::HashMap;
 
     #[test]
     fn test_process_template_tags_simple() {

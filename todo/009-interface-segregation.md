@@ -58,7 +58,7 @@ Break down large interfaces into smaller, focused ones:
 - `src/traits.rs` - Add focused interface traits
 - `src/template_processors/` - Implement focused interfaces
 - `src/template_processors/processor.rs` - Refactor to use focused interfaces
-- `src/template_processors/liquid/` - Update to implement focused interfaces
+- `crates/liquid/src/` - Update to implement focused interfaces
 - `crates/markdown/` - Update to implement focused interfaces
 
 ## Risks & Considerations
