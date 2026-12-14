@@ -3,7 +3,6 @@
 
 mod cached;
 pub mod liquid;
-pub mod markdown;
 mod processor;
 
 pub(crate) use cached::process_template_tags_cached;

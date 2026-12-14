@@ -4,8 +4,8 @@ use crate::template_processors::liquid::{
     process_liquid_tags_with_assigns, process_liquid_unless_tags, process_liquid_whitespace_trim,
     remove_liquid_variables, replace_template_variables,
 };
-use crate::template_processors::markdown::markdown_to_html;
 use crate::types::{ContentItem, TemplateIncludes};
+use lepkefing_pipeline::transform_page;
 use std::collections::HashMap;
 
 /// Processes template tags in a given input string with optional advanced features.
@@ -62,7 +62,7 @@ pub fn process_template_tags(
     if let Some(item) = content_item {
         let is_markdown = item.get("file_type").is_none_or(|ft| ft == "md");
         if is_markdown {
-            result = markdown_to_html(&result);
+            result = transform_page("md", &result).into_owned();
         }
     }
 

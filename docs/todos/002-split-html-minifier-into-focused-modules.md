@@ -11,11 +11,11 @@ completed: null
 
 ## Problem Description
 
-`src/minifier/html.rs` currently combines parse state, comment stripping, tag parsing, string handling, whitespace rules, and top-level minification flow in one file. The file is harder to reason about and harder to extend safely.
+`crates/html-minifier/src/lib.rs` currently combines parse state, comment stripping, tag parsing, string handling, whitespace rules, and top-level minification flow in one file. The file is harder to reason about and harder to extend safely.
 
 ## Proposed Solution
 
-Refactor `src/minifier/html.rs` into focused modules with one primary function per file. Keep `minify_html` as the public entry point and preserve current behavior.
+Refactor `crates/html-minifier/src/lib.rs` into focused modules with one primary function per file. Keep `minify_html` as the public entry point and preserve current behavior.
 
 ## Implementation Plan
 
@@ -43,7 +43,7 @@ Refactor `src/minifier/html.rs` into focused modules with one primary function p
 
 ## Affected Components
 
-- `src/minifier/html.rs`
+- `crates/html-minifier/src/lib.rs`
 - `src/minifier/mod.rs`
 
 ## Notes

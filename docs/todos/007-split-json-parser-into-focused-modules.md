@@ -11,7 +11,7 @@ completed: null
 
 ## Problem Description
 
-`src/parsers/json.rs` is large and includes value dispatch, token-level parsing, parser cursor helpers, object/array parsing, and error handling in one file.
+`crates/json-parser/src/lib.rs` is large and includes value dispatch, token-level parsing, parser cursor helpers, object/array parsing, and error handling in one file.
 
 ## Proposed Solution
 
@@ -43,7 +43,7 @@ Split parser responsibilities into focused modules with one primary function per
 
 ## Affected Components
 
-- `src/parsers/json.rs`
+- `crates/json-parser/src/lib.rs`
 - `src/parsers/mod.rs`
 
 ## Notes

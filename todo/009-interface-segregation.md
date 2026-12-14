@@ -59,7 +59,7 @@ Break down large interfaces into smaller, focused ones:
 - `src/template_processors/` - Implement focused interfaces
 - `src/template_processors/processor.rs` - Refactor to use focused interfaces
 - `src/template_processors/liquid/` - Update to implement focused interfaces
-- `src/template_processors/markdown/` - Update to implement focused interfaces
+- `crates/markdown/` - Update to implement focused interfaces
 
 ## Risks & Considerations
 

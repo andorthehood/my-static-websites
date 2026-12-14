@@ -1,5 +1,5 @@
 use crate::cache::write_if_changed;
-use crate::minifier::html::minify_html;
+use lepkefing_pipeline::transform_page;
 use std::io;
 use std::path::Path;
 
@@ -8,7 +8,7 @@ pub fn write_html_to_file(path: &str, content: &str) -> io::Result<()> {
 
     // Check if this is an HTML file and minify if so
     if path.extension().and_then(|ext| ext.to_str()) == Some("html") {
-        write_if_changed(path, minify_html(content).as_bytes())
+        write_if_changed(path, transform_page("html", content).as_bytes())
     } else {
         write_if_changed(path, content.as_bytes())
     }

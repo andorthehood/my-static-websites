@@ -84,18 +84,9 @@ name = "lepkefing"
 version = "0.1.0"
 dependencies = [
  "insta",
- "lepkefing-asset-pipeline",
+ "lepkefing-json-parser",
+ "lepkefing-pipeline",
  "tempfile",
-]
-
-[[package]]
-name = "lepkefing-asset-pipeline"
-version = "0.1.0"
-dependencies = [
- "lepkefing-css-minifier",
- "lepkefing-js-minifier",
- "lepkefing-scss",
- "lepkefing-typescript",
 ]
 
 [[package]]
@@ -103,8 +94,32 @@ name = "lepkefing-css-minifier"
 version = "0.1.0"
 
 [[package]]
+name = "lepkefing-html-minifier"
+version = "0.1.0"
+
+[[package]]
 name = "lepkefing-js-minifier"
 version = "0.1.0"
+
+[[package]]
+name = "lepkefing-json-parser"
+version = "0.1.0"
+
+[[package]]
+name = "lepkefing-markdown"
+version = "0.1.0"
+
+[[package]]
+name = "lepkefing-pipeline"
+version = "0.1.0"
+dependencies = [
+ "lepkefing-css-minifier",
+ "lepkefing-html-minifier",
+ "lepkefing-js-minifier",
+ "lepkefing-markdown",
+ "lepkefing-scss",
+ "lepkefing-typescript",
+]
 
 [[package]]
 name = "lepkefing-scss"
