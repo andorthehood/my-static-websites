@@ -1,4 +1,5 @@
 use crate::{
+    cache::{write_if_changed, BuildCache},
     config::SiteConfig,
     error::Result,
     file_copier::copy_file_with_versioning,
@@ -14,6 +15,7 @@ use crate::{
 use std::{
     collections::HashMap,
     fs,
+    path::Path,
     time::{Instant, SystemTime, UNIX_EPOCH},
 };
 
@@ -303,6 +305,8 @@ fn copy_assets(site_name: &str, config: &SiteConfig) -> Result<HashMap<String, S
         "{}/{site_name}/{}",
         config.sites_base_dir, config.assets_subdir
     );
+    let output_assets = Path::new(&config.output_dir).join(site_name).join("assets");
+    let cache = BuildCache::new(&config.output_dir, site_name);
     let mut versioned_assets = HashMap::new();
 
     if let Ok(entries) = fs::read_dir(&assets_dir) {
@@ -314,10 +318,7 @@ fn copy_assets(site_name: &str, config: &SiteConfig) -> Result<HashMap<String, S
                     if file_name.starts_with('_') {
                         continue;
                     }
-                    let versioned_name = copy_file_with_versioning(
-                        &format!("{assets_dir}/{file_name}"),
-                        &format!("./{}/{site_name}/assets/", config.output_dir),
-                    )?;
+                    let versioned_name = copy_file_with_versioning(&path, &output_assets, &cache)?;
                     versioned_assets.insert(file_name.to_string(), versioned_name);
                 }
             }
@@ -332,7 +333,7 @@ fn copy_data(site_name: &str, config: &SiteConfig) -> Result<()> {
         "{}/{site_name}/{}",
         config.sites_base_dir, config.data_subdir
     );
-    let output_data_dir = format!("./{}/{site_name}/data", config.output_dir);
+    let output_data_dir = Path::new(&config.output_dir).join(site_name).join("data");
 
     if let Ok(entries) = fs::read_dir(&data_dir) {
         fs::create_dir_all(&output_data_dir)?;
@@ -340,10 +341,7 @@ fn copy_data(site_name: &str, config: &SiteConfig) -> Result<()> {
             if entry.file_type().map(|ft| ft.is_file()).unwrap_or(false) {
                 let path = entry.path();
                 if let Some(file_name) = path.file_name().and_then(|n| n.to_str()) {
-                    fs::copy(
-                        format!("{data_dir}/{file_name}"),
-                        format!("{output_data_dir}/{file_name}"),
-                    )?;
+                    write_if_changed(&output_data_dir.join(file_name), &fs::read(path)?)?;
                 }
             }
         }

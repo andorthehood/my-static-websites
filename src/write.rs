@@ -1,26 +1,17 @@
+use crate::cache::write_if_changed;
 use crate::minifier::html::minify_html;
-use std::fs::{self, File};
-use std::io::{self, Write};
+use std::io;
 use std::path::Path;
 
 pub fn write_html_to_file(path: &str, content: &str) -> io::Result<()> {
     let path = Path::new(path);
 
-    if let Some(dir) = path.parent() {
-        fs::create_dir_all(dir)?;
-    }
-
     // Check if this is an HTML file and minify if so
-    let final_content = if path.extension().and_then(|ext| ext.to_str()) == Some("html") {
-        minify_html(content)
+    if path.extension().and_then(|ext| ext.to_str()) == Some("html") {
+        write_if_changed(path, minify_html(content).as_bytes())
     } else {
-        content.to_string()
-    };
-
-    let mut file = File::create(path)?;
-    file.write_all(final_content.as_bytes())?;
-
-    Ok(())
+        write_if_changed(path, content.as_bytes())
+    }
 }
 
 pub fn write_json_to_file(
@@ -29,12 +20,6 @@ pub fn write_json_to_file(
     title: Option<&str>,
     css: Option<&str>,
 ) -> io::Result<()> {
-    let path = Path::new(path);
-
-    if let Some(dir) = path.parent() {
-        fs::create_dir_all(dir)?;
-    }
-
     // Escape JSON strings properly
     let escaped_content = escape_json_string(content);
     let escaped_title = title.map_or_else(|| "null".to_string(), escape_json_string);
@@ -54,10 +39,7 @@ pub fn write_json_to_file(
         escaped_css
     );
 
-    let mut file = File::create(path)?;
-    file.write_all(json_content.as_bytes())?;
-
-    Ok(())
+    write_if_changed(Path::new(path), json_content.as_bytes())
 }
 
 fn escape_json_string(s: &str) -> String {

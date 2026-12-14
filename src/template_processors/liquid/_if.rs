@@ -1,3 +1,4 @@
+use super::dependencies::lookup;
 use crate::error::{Error, Result};
 use std::collections::HashMap;
 use std::iter::Peekable;
@@ -209,9 +210,9 @@ fn evaluate_condition(condition: &str, variables: &HashMap<String, String>) -> b
     match condition.trim() {
         "true" => true,
         "false" | "nil" | "" => false,
-        variable_name => variables
-            .get(variable_name)
-            .is_some_and(|value| is_truthy_value(value)),
+        variable_name => {
+            lookup(variables, variable_name).is_some_and(|value| is_truthy_value(value))
+        }
     }
 }
 
@@ -234,8 +235,7 @@ fn resolve_condition_operand(operand: &str, variables: &HashMap<String, String>)
         return trimmed[1..trimmed.len() - 1].to_string();
     }
 
-    variables
-        .get(trimmed)
+    lookup(variables, trimmed)
         .cloned()
         .unwrap_or_else(|| trimmed.to_string())
 }

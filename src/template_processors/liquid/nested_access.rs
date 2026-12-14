@@ -1,3 +1,4 @@
+use super::dependencies::lookup;
 use std::collections::HashMap;
 
 /// Resolves a nested variable path from a flat `HashMap` structure.
@@ -14,7 +15,7 @@ use std::collections::HashMap;
 /// # Returns
 /// * `Option<String>` - The resolved value or None if not found
 pub fn resolve_nested_path(path: &str, variables: &HashMap<String, String>) -> Option<String> {
-    variables.get(path).cloned()
+    lookup(variables, path).cloned()
 }
 
 #[cfg(test)]

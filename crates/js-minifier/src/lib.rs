@@ -3,7 +3,13 @@ use std::{io, path::Path};
 pub const INPUT_EXTENSION: &str = "js";
 pub const OUTPUT_EXTENSION: &str = "js";
 
-pub fn transform(_path: &Path, contents: &[u8]) -> io::Result<Vec<u8>> {
+type ReportDependency<'a> = dyn FnMut(&Path, Option<(&Path, &[u8])>) + 'a;
+
+pub fn transform(
+    _path: &Path,
+    contents: &[u8],
+    _report: &mut ReportDependency<'_>,
+) -> io::Result<Vec<u8>> {
     Ok(minify_js(&String::from_utf8_lossy(contents)).into_bytes())
 }
 
@@ -314,7 +320,7 @@ mod tests {
     fn transform_minifies_js() {
         let contents = b"function   test(  ) {   // A comment\n    return   42;   }";
         assert_eq!(
-            transform(Path::new("script.js"), contents).unwrap(),
+            transform(Path::new("script.js"), contents, &mut |_, _| {}).unwrap(),
             b"function test(){return 42;}"
         );
     }

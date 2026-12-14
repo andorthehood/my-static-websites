@@ -4,6 +4,7 @@ mod error;
 mod types;
 
 // File operations
+mod cache;
 mod file_copier;
 mod file_readers;
 mod load_data;

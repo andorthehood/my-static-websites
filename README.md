@@ -72,6 +72,8 @@ This starts watching your site's directory for changes and automatically regener
 
 The `--ramdisk` flag enables storing generated files in RAM instead of on disk, which can help prevent SSD wear during development. This feature is only available on Linux systems and will automatically fall back to regular disk storage on other operating systems.
 
+Both `generate` and `watch` reuse cached asset transformations and Liquid renders. Cache records live in `out/.lepkefing-cache/` alongside the generated site directories. You can remove this directory to clear the cache.
+
 ### Start development server
 ```bash
 cargo run serve <site_name>

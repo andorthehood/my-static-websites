@@ -1,9 +1,10 @@
+use crate::cache::BuildCache;
 use crate::config::SiteConfig;
 use crate::error::Result;
 use crate::layout::{build_layout_path, insert_body_into_layout, load_layout};
 
 use crate::template_processors::markdown::markdown_to_html;
-use crate::template_processors::process_template_tags;
+use crate::template_processors::{process_template_tags, process_template_tags_cached};
 use crate::types::{TemplateIncludes, Variables};
 use crate::write::{write_html_to_file, write_json_to_file};
 use std::path::Path;
@@ -69,6 +70,15 @@ pub fn render_page(
         page_variables.insert("pathname".to_string(), pathname);
     }
     let variables = &page_variables;
+    let cache = variables
+        .get("site_name")
+        .map(|site_name| BuildCache::new(&config.output_dir, site_name));
+    let render = |phase: &str, input: &str, includes: Option<&TemplateIncludes>| match &cache {
+        Some(cache) => {
+            process_template_tags_cached(cache, (&file_name, phase), input, variables, includes)
+        }
+        None => process_template_tags(input, variables, includes, None),
+    };
 
     // Check if the content is markdown or HTML or liquid template
     let is_markdown = variables.get("file_type").is_none_or(|ft| ft == "md");
@@ -80,7 +90,7 @@ pub fn render_page(
     } else {
         // For liquid files, process the template variables first
         if is_liquid {
-            process_template_tags(body, variables, None, None)?
+            render("body", body, None)?
         } else {
             body.to_string()
         }
@@ -95,7 +105,7 @@ pub fn render_page(
             // Insert the content into the secondary layout
             let layout_with_content = insert_body_into_layout(&secondary_layout, &processed_body)?;
             // Process any template variables in the combined result
-            process_template_tags(&layout_with_content, variables, None, None)?
+            render("secondary-layout", &layout_with_content, None)?
         } else {
             eprintln!(
                 "⚠️  Warning: Layout '{secondary_layout_name}' specified in '{file_name}' was not found at '{layout_path}'"
@@ -127,7 +137,7 @@ pub fn render_page(
     let combined_content = insert_body_into_layout(&main_layout_content, &content_with_layout)?;
 
     // Process all template tags (liquid includes + conditionals + variables) in one go
-    let html = process_template_tags(&combined_content, variables, Some(includes), None)?;
+    let html = render("main-layout", &combined_content, Some(includes))?;
 
     write_html_to_file(&file_name, &html)?;
 
@@ -135,8 +145,7 @@ pub fn render_page(
     let json_file_name = format!("{directory}{slug}.json");
 
     // Process template tags on content_with_layout for JSON (without main layout)
-    let json_content =
-        process_template_tags(&content_with_layout, variables, Some(includes), None)?;
+    let json_content = render("json", &content_with_layout, Some(includes))?;
 
     // Extract title from variables (use original_title which is preserved before site title combination)
     let page_title = variables.get("original_title");
@@ -162,6 +171,7 @@ mod tests {
     use crate::config::SiteConfig;
     use std::collections::HashMap;
     use std::fs;
+    use std::time::{Duration, UNIX_EPOCH};
 
     fn read_file(path: &str) -> String {
         fs::read_to_string(path).expect("failed to read output")
@@ -256,6 +266,60 @@ mod tests {
         );
 
         assert!(result.is_err());
+    }
+
+    #[test]
+    fn cached_page_keeps_unchanged_files_and_recreates_missing_output() {
+        let output = tempfile::tempdir().unwrap();
+        let config = SiteConfig {
+            output_dir: output.path().to_str().unwrap().to_string(),
+            ..SiteConfig::default()
+        };
+        let directory = format!("{}/test/", config.output_dir);
+        let includes = TemplateIncludes::new();
+        let mut variables = Variables::from([
+            ("site_name".into(), "test".into()),
+            ("file_type".into(), "html".into()),
+            ("name".into(), "Alice".into()),
+        ]);
+        let render = |variables: &Variables| {
+            render_page(
+                "Hello {{ name }}",
+                &directory,
+                "cached",
+                "<main>{{body}}</main>",
+                &includes,
+                variables,
+                &config,
+            )
+            .unwrap();
+        };
+        let html = Path::new(&directory).join("cached.html");
+        let json = Path::new(&directory).join("cached.json");
+        let modified = UNIX_EPOCH + Duration::from_secs(60);
+
+        render(&variables);
+        for path in [&html, &json] {
+            fs::File::open(path)
+                .unwrap()
+                .set_times(fs::FileTimes::new().set_modified(modified))
+                .unwrap();
+        }
+
+        variables.insert("generated_date".into(), "1234".into());
+        render(&variables);
+        for path in [&html, &json] {
+            assert_eq!(fs::metadata(path).unwrap().modified().unwrap(), modified);
+        }
+
+        fs::remove_file(&json).unwrap();
+        render(&variables);
+        assert!(fs::read_to_string(&json).unwrap().contains("Hello Alice"));
+
+        variables.insert("name".into(), "Bob".into());
+        render(&variables);
+        assert!(fs::read_to_string(&html).unwrap().contains("Hello Bob"));
+        assert!(fs::read_to_string(&json).unwrap().contains("Hello Bob"));
     }
 
     #[test]

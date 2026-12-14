@@ -1,3 +1,4 @@
+use super::dependencies::with_local_variables;
 use super::parse_render_tag::parse_liquid_render_tag;
 use super::replace_variables::replace_template_variables;
 use crate::error::Result;
@@ -26,7 +27,8 @@ pub fn process_liquid_renders(input: &str, templates: &HashMap<String, String>) 
 
         if let Some((template_name, params)) = parse_liquid_render_tag(tag) {
             if let Some(template_content) = templates.get(&template_name) {
-                let processed_content = replace_template_variables(template_content, &params)?;
+                let processed_content =
+                    with_local_variables(|| replace_template_variables(template_content, &params))?;
                 result.replace_range(tag_start..tag_end, &processed_content);
 
                 start = tag_start + processed_content.len();

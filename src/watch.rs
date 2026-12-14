@@ -1,9 +1,10 @@
 use crate::config::SiteConfig;
 use crate::error::Result;
 use crate::generate::generate;
+use std::collections::HashMap;
 use std::fs;
 use std::io;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::thread;
 use std::time::{Duration, SystemTime};
 
@@ -44,31 +45,30 @@ fn setup_regular_output(config: &SiteConfig) -> Result<()> {
     Ok(())
 }
 
-fn get_latest_modification_time(dir: &Path) -> Result<SystemTime> {
-    if !dir.exists() {
-        return Ok(SystemTime::UNIX_EPOCH);
-    }
+type SiteSnapshot = HashMap<PathBuf, (SystemTime, u64)>;
 
-    let mut latest = SystemTime::UNIX_EPOCH;
+fn snapshot_directory(dir: &Path, snapshot: &mut SiteSnapshot) -> Result<()> {
+    if !dir.exists() {
+        return Ok(());
+    }
 
     for entry in fs::read_dir(dir)? {
         let entry = entry?;
         let metadata = entry.metadata()?;
-        let modified = metadata.modified()?;
-
-        if modified > latest {
-            latest = modified;
-        }
-
+        let path = entry.path();
+        snapshot.insert(path.clone(), (metadata.modified()?, metadata.len()));
         if metadata.is_dir() {
-            let sub_latest = get_latest_modification_time(&entry.path())?;
-            if sub_latest > latest {
-                latest = sub_latest;
-            }
+            snapshot_directory(&path, snapshot)?;
         }
     }
 
-    Ok(latest)
+    Ok(())
+}
+
+fn site_snapshot(dir: &Path) -> Result<SiteSnapshot> {
+    let mut snapshot = SiteSnapshot::new();
+    snapshot_directory(dir, &mut snapshot)?;
+    Ok(snapshot)
 }
 
 pub fn watch(site_name: &str, use_ramdisk: bool, config: &SiteConfig) -> Result<()> {
@@ -107,7 +107,8 @@ pub fn watch(site_name: &str, use_ramdisk: bool, config: &SiteConfig) -> Result<
         setup_regular_output(config)?;
     }
 
-    // Generate the site once initially
+    // Take the snapshot before building so edits made during the build are detected.
+    let mut previous = site_snapshot(site_dir)?;
     println!("\nGenerating initial site...");
     if let Err(e) = generate(site_name, config) {
         eprintln!("Error generating initial site: {e}");
@@ -117,19 +118,35 @@ pub fn watch(site_name: &str, use_ramdisk: bool, config: &SiteConfig) -> Result<
     println!("Press Ctrl+C to stop");
     println!("Monitoring site: {site_path}");
 
-    let mut last_modified = get_latest_modification_time(site_dir)?;
-
     loop {
-        let current_modified = get_latest_modification_time(site_dir)?;
-        if current_modified > last_modified {
+        let current = site_snapshot(site_dir)?;
+        if current != previous {
             println!("\nChanges detected, regenerating site...");
             if let Err(e) = generate(site_name, config) {
                 eprintln!("Error generating site: {e}");
             } else {
                 println!("Site regenerated successfully!");
             }
-            last_modified = current_modified;
+            previous = current;
         }
         thread::sleep(Duration::from_secs(1));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn snapshot_detects_file_removal() {
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("_partial.scss");
+        fs::write(&path, "body {}").unwrap();
+        let before = site_snapshot(directory.path()).unwrap();
+
+        fs::remove_file(path).unwrap();
+        let after = site_snapshot(directory.path()).unwrap();
+
+        assert_ne!(before, after);
     }
 }

@@ -56,6 +56,10 @@ fn generate_category_pagination_pages(
     config: &SiteConfig,
 ) -> Result<()> {
     let total_pages = posts.len().div_ceil(posts_per_page);
+    let output_directory = format!(
+        "{}/{site_name}/category/{category_slug}/",
+        config.output_dir
+    );
 
     for page_num in 1..=total_pages {
         let start = (page_num - 1) * posts_per_page;
@@ -131,36 +135,21 @@ fn generate_category_pagination_pages(
         );
 
         // Try to render using category pagination layout template first, then regular pagination layout
-        let body = if global_variables.contains_key("category_pagination_layout") {
-            match load_and_render_pagination_layout(
-                site_name,
-                global_variables.get("category_pagination_layout"),
-                &variables,
-                includes,
-                config,
-            )? {
-                Some(rendered_content) => rendered_content,
-                None => return Ok(()), // Skip if no category layout is configured
-            }
-        } else {
-            match load_and_render_pagination_layout(
-                site_name,
-                global_variables.get("pagination_layout"),
-                &variables,
-                includes,
-                config,
-            )? {
-                Some(rendered_content) => rendered_content,
-                None => return Ok(()), // Skip if no regular pagination layout is configured
-            }
+        let page_slug = format!("page{page_num}");
+        let layout_name = global_variables
+            .get("category_pagination_layout")
+            .or_else(|| global_variables.get("pagination_layout"));
+        let Some(body) = load_and_render_pagination_layout(
+            site_name,
+            &format!("{output_directory}{page_slug}"),
+            layout_name,
+            &variables,
+            includes,
+            config,
+        )?
+        else {
+            return Ok(());
         };
-
-        // Determine the output file name and path
-        let output_directory = format!(
-            "{}/{}/category/{}/",
-            config.output_dir, site_name, category_slug
-        );
-        let page_slug = format!("page{}", page_num);
 
         render_page(
             &body,
