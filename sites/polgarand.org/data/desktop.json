@@ -116,5 +116,10 @@
 		"href": "/flight-diary",
 		"icon": "FLIGHT.gif",
 		"label": "Flights"
+	},
+	{
+		"href": "/lists/quotes",
+		"icon": "textchat.gif",
+		"label": "Quotes"
 	}
 ]
