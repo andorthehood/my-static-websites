@@ -132,6 +132,10 @@ This starts a local development server to preview your generated site.
 
 Environment overrides use the `STATIC_SITE_` prefix. For example, `STATIC_SITE_OUTPUT_DIR` sets the output directory and `STATIC_SITE_SERVER_PORT` sets the development server port.
 
+### Deploy to Cloudflare Pages
+
+In GitHub Actions, open **Deploy polgarand.org** or **Deploy polgarhivatal.nl**. Click **Run workflow** and select `main`. Each workflow builds and verifies its site before deploying it.
+
 ## Site Structure
 
 Each site should be organized in the following structure under `./sites/<site_name>/`:
