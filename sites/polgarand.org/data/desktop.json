@@ -15,16 +15,6 @@
 		"label": "Berlin 2024.mov"
 	},
 	{
-		"href": "/category/spain/page1",
-		"icon": "image_old_jpeg.gif",
-		"label": "Spain"
-	},
-	{
-		"href": "/posts/2019-04-20-north-korea",
-		"icon": "image_old_jpeg.gif",
-		"label": "North Korea"
-	},
-	{
 		"href": "/links",
 		"icon": "channels.gif",
 		"label": "Links"
@@ -50,11 +40,6 @@
 		"label": "Bookshelf"
 	},
 	{
-		"href": "/page1",
-		"icon": "write_wordpad.gif",
-		"label": "Blog"
-	},
-	{
 		"href": "https://polgarhivatal.nl/",
 		"icon": "NEWPROF_102.gif",
 		"label": "Professional Website",
@@ -64,26 +49,6 @@
 		"href": "/tabs",
 		"icon": "Nerodeu_248.gif",
 		"label": "Tabs"
-	},
-	{
-		"href": "/category/east-asia/page1",
-		"icon": "directory_closed.gif",
-		"label": "East Asia"
-	},
-	{
-		"href": "/category/eastern-bloc/page1",
-		"icon": "directory_closed.gif",
-		"label": "Eastern Bloc"
-	},
-	{
-		"href": "/category/usa/page1",
-		"icon": "directory_closed.gif",
-		"label": "USA"
-	},
-	{
-		"href": "/category/music/page1",
-		"icon": "cd_audio_cd_a.gif",
-		"label": "Music"
 	},
 	{
 		"href": "https://github.com/andorthehood/my-static-websites",
