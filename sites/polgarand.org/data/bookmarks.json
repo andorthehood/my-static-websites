@@ -1,5 +1,34 @@
 [
     {
+        "url": "https://medium.com/design-bootcamp/comparing-visual-programming-to-textual-programming-for-hardware-projects-65a4e23b6102?postPublishedType=initial",
+        "favicon": "medium.com.png",
+        "title": "Redesigning programming enviroments for hardware projects",
+        "description": "An exploration of how visual programming could make hardware projects easier to understand and develop."
+    },
+    {
+        "url": "https://webkit.org/blog/18621/introducing-spatial-css-a-developer-preview/",
+        "favicon": "webkit.org.png",
+        "title": "Introducing spatial CSS: A developer preview",
+        "description": "WebKit previews spatial CSS in Safari on visionOS 27.3, using a shape-sorting puzzle to demonstrate how to arrange, move, and light 3D models."
+    },
+    {
+        "url": "https://declarative-dragging.github.io/",
+        "favicon": "declarative-dragging.github.io.png",
+        "title": "Declarative Dragging",
+        "description": "A research project and library that generate drag-and-drop interactions for diagrams from the states an application can move to."
+    },
+    {
+        "url": "https://vitalik.eth.limo/general/2026/10/31/digital_minimalism.html",
+        "title": "Digital minimalism",
+        "description": "Vitalik Buterin shares experiments in using digital tools more intentionally, from alternative social media clients to command-line tools."
+    },
+    {
+        "url": "https://openai.com/index/securing-our-frontier-model-training-environment/",
+        "favicon": "openai.com.png",
+        "title": "Securing our frontier model training environment",
+        "description": "OpenAI explains how we strengthened containment for frontier model training and evaluation, including offline environments and high-compute red-teaming."
+    },
+    {
         "url": "https://feelingof.com/",
         "favicon": "feelingof.com.png",
         "title": "Feeling of Computing",
