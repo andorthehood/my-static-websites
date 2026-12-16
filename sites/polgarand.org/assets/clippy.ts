@@ -31,9 +31,11 @@ const ai = [
         message.className = 'message';
         message.innerHTML = ai[i % ai.length];
         clippy.appendChild(message);
+        clippy.classList.add('speaking');
 
         setTimeout(function () {
             message.remove();
+            clippy.classList.remove('speaking');
         }, 1000 * 15);
 
         i++;
