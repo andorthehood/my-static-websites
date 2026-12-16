@@ -5,6 +5,16 @@
     "year": 1972
   },
   {
+    "quote": "Man is certainly stark mad; he cannot make a worm, and yet he will be making gods by dozens.",
+    "author": "Michel de Montaigne",
+    "year": 1595
+  },
+  {
+    "quote": "I was once assured by a fisherman that ‘fishes have no sense nor feeling’. I failed to find out how he had acquired this knowledge.",
+    "author": "Bertrand Russell",
+    "year": 1948
+  },
+  {
     "quote": "Der Vortheil des schlechten Gedächtnisses ist, dass man die selben guten Dinge mehrere Male zum Ersten Male geniesst.",
     "author": "Friedrich Nietzsche",
     "year": 1878
@@ -18,11 +28,6 @@
     "quote": "What we observe is not nature in itself but nature exposed to our method of questioning.",
     "author": "Werner Heisenberg",
     "year": 1958
-  },
-  {
-    "quote": "Das Talent gleicht dem Schützen, der ein Ziel trifft, welches die Uebrigen nicht erreichen können; das Genie dem, der eines trifft, bis zu welchem sie nicht ein Mal zu sehn vermögen.",
-    "author": "Arthur Schopenhauer",
-    "year": 1844
   },
   {
     "quote": "Once, men turned their thinking over to machines in the hope that this would set them free. But that only permitted other men with machines to enslave them.",
@@ -100,8 +105,8 @@
     "year": 1964
   },
   {
-    "quote": "Man is certainly stark mad; he cannot make a worm, and yet he will be making gods by dozens.",
-    "author": "Michel de Montaigne",
-    "year": 1595
+    "quote": "Instead of arguing continually over this point it is usual to have the polite convention that everyone thinks.",
+    "author": "Alan Turing",
+    "year": 1950
   }
 ]
