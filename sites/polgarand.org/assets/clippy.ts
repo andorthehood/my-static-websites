@@ -3,7 +3,6 @@ const ai = [
     "I use Arch, btw.",
     "Did you know that if the DVD logo ever hits a corner, it retraces its previous path in reverse?",
     "You're absolutely right to call that out; it touches on a deeper truth beneath the surface, and that's rare.",
-    "And honestly, that's not just accurate — it's perfect.",
     "The guy didn't kill himself.",
     "You are not a member of the sudoers file. This incident will be reported.",
 ];
@@ -34,7 +33,7 @@ const ai = [
         clippy.appendChild(message);
 
         setTimeout(function () {
-            message.remove(); 
+            message.remove();
         }, 1000 * 15);
 
         i++;
