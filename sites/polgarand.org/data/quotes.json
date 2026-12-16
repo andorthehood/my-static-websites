@@ -1,18 +1,13 @@
 [
   {
-    "quote": "Reality is that which, when you stop believing in it, doesn't go away.",
-    "author": "Philip K. Dick",
-    "year": 1972
-  },
-  {
     "quote": "L’homme est bien insensé : Il ne sçauroit forger un ciron, et forge des Dieux à douzaines.",
     "author": "Michel de Montaigne",
     "year": 1595
   },
   {
-    "quote": "… I was once assured by a fisherman that ‘fishes have no sense nor feeling’. I failed to find out how he had acquired this knowledge.",
-    "author": "Bertrand Russell",
-    "year": 1948
+    "quote": "It has, I believe, been often remarked, that a hen is only an egg’s way of making another egg.",
+    "author": "Samuel Butler",
+    "year": 1877
   },
   {
     "quote": "Der Vortheil des schlechten Gedächtnisses ist, dass man die selben guten Dinge mehrere Male zum Ersten Male geniesst.",
@@ -20,29 +15,14 @@
     "year": 1878
   },
   {
-    "quote": "God is the name of the blanket we throw over the mystery to give it shape.",
-    "author": "Barry Taylor (AC/DC's road manager)",
-    "year": 2019
+    "quote": "It is the spectator, and not life, that art really mirrors.",
+    "author": "Oscar Wilde",
+    "year": 1891
   },
   {
-    "quote": "… what we observe is not nature in itself but nature exposed to our method of questioning.",
-    "author": "Werner Heisenberg",
-    "year": 1958
-  },
-  {
-    "quote": "Once, men turned their thinking over to machines in the hope that this would set them free. But that only permitted other men with machines to enslave them.",
-    "author": "Frank Herbert",
-    "year": 1965
-  },
-  {
-    "quote": "Because we do not understand the brain very well we are constantly tempted to use the latest technology as a model for trying to understand it. In my childhood we were always assured that the brain was a telephone switchboard. ('What else could it be?') I was amused to see that Sherrington, the great British neuroscientist, thought that the brain worked like a telegraph system. Freud often compared the brain to hydraulic and electro-magnetic systems. Leibniz compared it to a mill, and I am told some of the ancient Greeks thought the brain functions like a catapult. At present, obviously, the metaphor is the digital computer.",
-    "author": "John R. Searle, Minds, Brains and Science, p. 44",
-    "year": 1984
-  },
-  {
-    "quote": "Whatever you now find weird, ugly, uncomfortable and nasty about a new medium will surely become its signature.",
-    "author": "Brian Eno",
-    "year": 1995
+    "quote": "We do not know enough about the unknown to know that it is unknowable.",
+    "author": "G. K. Chesterton",
+    "year": 1910
   },
   {
     "quote": "I have forced myself to contradict myself in order to avoid conforming to my own taste.",
@@ -50,19 +30,49 @@
     "year": 1945
   },
   {
+    "quote": "… I was once assured by a fisherman that ‘fishes have no sense nor feeling’. I failed to find out how he had acquired this knowledge.",
+    "author": "Bertrand Russell",
+    "year": 1948
+  },
+  {
+    "quote": "Instead of arguing continually over this point it is usual to have the polite convention that everyone thinks.",
+    "author": "Alan Turing",
+    "year": 1950
+  },
+  {
+    "quote": "Wenn ein Löwe sprechen könnte, wir könnten ihn nicht verstehen.",
+    "author": "Ludwig Wittgenstein",
+    "year": 1953
+  },
+  {
+    "quote": "… what we observe is not nature in itself but nature exposed to our method of questioning.",
+    "author": "Werner Heisenberg",
+    "year": 1958
+  },
+  {
+    "quote": "The world is given to me only once, not one existing and one perceived. Subject and object are only one.",
+    "author": "Erwin Schrödinger",
+    "year": 1958
+  },
+  {
+    "quote": "Nature uses only the longest threads to weave her patterns, so each small piece of her fabric reveals the organization of the entire tapestry.",
+    "author": "Richard Feynman",
+    "year": 1964
+  },
+  {
+    "quote": "Once, men turned their thinking over to machines in the hope that this would set them free. But that only permitted other men with machines to enslave them.",
+    "author": "Frank Herbert",
+    "year": 1965
+  },
+  {
     "quote": "… I photograph to find out what something will look like photographed.",
     "author": "Garry Winogrand",
     "year": 1970
   },
   {
-    "quote": "I usually work in a direction until I know how to do it, then I stop.",
-    "author": "Robert Rauschenberg",
-    "year": 2000
-  },
-  {
-    "quote": "It has, I believe, been often remarked, that a hen is only an egg’s way of making another egg.",
-    "author": "Samuel Butler",
-    "year": 1877
+    "quote": "Reality is that which, when you stop believing in it, doesn't go away.",
+    "author": "Philip K. Dick",
+    "year": 1972
   },
   {
     "quote": "I never have taken a picture I’ve intended. They’re always better or worse.",
@@ -80,14 +90,9 @@
     "year": 1980
   },
   {
-    "quote": "Wenn ein Löwe sprechen könnte, wir könnten ihn nicht verstehen.",
-    "author": "Ludwig Wittgenstein",
-    "year": 1953
-  },
-  {
-    "quote": "It is the spectator, and not life, that art really mirrors.",
-    "author": "Oscar Wilde",
-    "year": 1891
+    "quote": "Because we do not understand the brain very well we are constantly tempted to use the latest technology as a model for trying to understand it. In my childhood we were always assured that the brain was a telephone switchboard. ('What else could it be?') I was amused to see that Sherrington, the great British neuroscientist, thought that the brain worked like a telegraph system. Freud often compared the brain to hydraulic and electro-magnetic systems. Leibniz compared it to a mill, and I am told some of the ancient Greeks thought the brain functions like a catapult. At present, obviously, the metaphor is the digital computer.",
+    "author": "John R. Searle, Minds, Brains and Science, p. 44",
+    "year": 1984
   },
   {
     "quote": "I used to think I couldn’t lose anyone if I photographed them enough. … In fact, they show me how much I’ve lost.",
@@ -95,24 +100,24 @@
     "year": 1990
   },
   {
-    "quote": "We do not know enough about the unknown to know that it is unknowable.",
-    "author": "G. K. Chesterton",
-    "year": 1910
+    "quote": "Whatever you now find weird, ugly, uncomfortable and nasty about a new medium will surely become its signature.",
+    "author": "Brian Eno",
+    "year": 1995
   },
   {
-    "quote": "Nature uses only the longest threads to weave her patterns, so each small piece of her fabric reveals the organization of the entire tapestry.",
-    "author": "Richard Feynman",
-    "year": 1964
-  },
-  {
-    "quote": "Instead of arguing continually over this point it is usual to have the polite convention that everyone thinks.",
-    "author": "Alan Turing",
-    "year": 1950
+    "quote": "I usually work in a direction until I know how to do it, then I stop.",
+    "author": "Robert Rauschenberg",
+    "year": 2000
   },
   {
     "quote": "… there can be no general shortcut to history; to find how it plays out, one effectively just has to live through it…",
     "author": "Stephen Wolfram",
     "year": 2018
+  },
+  {
+    "quote": "God is the name of the blanket we throw over the mystery to give it shape.",
+    "author": "Barry Taylor (AC/DC's road manager)",
+    "year": 2019
   },
   {
     "quote": "… we could ‘perceive the whole of the future in one gulp’ and we wouldn’t need a notion of time at all.",
@@ -123,10 +128,5 @@
     "quote": "So in a sense the very notion that we can usefully talk about objective reality is a consequence of there being many similar observers.",
     "author": "Stephen Wolfram",
     "year": 2026
-  },
-  {
-    "quote": "The world is given to me only once, not one existing and one perceived. Subject and object are only one.",
-    "author": "Erwin Schrödinger",
-    "year": 1958
   }
 ]
