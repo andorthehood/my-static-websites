@@ -24,13 +24,11 @@ pre {
 }
 
 .big {
-	font-family: "Ark Pixel 16px Mono", "Ark Pixel 16px Mono Fallback", monospace;
-	font-size: 32px;
+	font-size: 36px;
 }
 
 .big-2 {
-	font-family: "Ark Pixel 16px Mono", "Ark Pixel 16px Mono Fallback", monospace;
-	font-size: 64px;
+	font-size: 60px;
 }
 
 .center {
@@ -93,6 +91,10 @@ h2 {
 	margin: 0;
 	padding: 0 0 20px 0;
 	font-size: 24px;
+}
+
+h3 {
+	font-size: inherit;
 }
 
 .container {
