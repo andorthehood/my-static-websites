@@ -120,7 +120,12 @@
 
             .icon {
                 align-self: center;
+                filter: grayscale(1);
             }
+        }
+
+        .button:hover .icon {
+            filter: none;
         }
 
         .button:active {
