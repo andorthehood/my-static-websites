@@ -8,14 +8,14 @@
     {
         "url": "https://linkedin.com/in/andorstaffed",
         "favicon": "linkedin.com.png",
-        "title": "Andor Polgár - Principal Software Engineer",
+        "title": "Andor Polgár - Byborg Enterprises | LinkedIn",
         "description": "I'm a software engineer with 15+ years of experience in web development. I've led architectural and transformation efforts across multiple teams and companies within a holding structure.",
         "display_url": "http://linkedin.com/in/andorstaffed"
     },
     {
         "url": "https://github.com/andorthehood",
         "favicon": "github.com.png",
-        "title": "andorthehood (Andor Polgár)",
+        "title": "andorthehood (Andor Polgár) · GitHub",
         "description": "Principal Engineer @DoclerLabs. andorthehood has 70 repositories available. Follow their code on GitHub.",
         "display_url": "http://github.com/andorthehood"
     },
@@ -27,18 +27,42 @@
         "display_url": "https://bandcamp.com/andorpaid"
     },
     {
+        "url": "https://soundcloud.com/andortone",
+        "favicon": "soundcloud.com.png",
+        "title": "Andor Polgár",
+        "description": "Listen to tracks and recordings by Andor Polgár."
+    },
+    {
+        "url": "https://huggingface.co/andorfitting",
+        "favicon": "huggingface.co.png",
+        "title": "andorfitting (Andor Polgar)",
+        "description": "User profile of Andor Polgar on Hugging Face"
+    },
+    {
+        "url": "https://g.dev/andorconstruction",
+        "favicon": "developers.google.com.png",
+        "title": "Google Developer Program",
+        "description": "Public profile of Andor Polgár in the Google Developer Program."
+    },
+    {
         "url": "https://goodreads.com/andorliningeverything",
         "favicon": "goodreads.com.png",
-        "title": "Andor Polgár - Amsterdam, Netherlands (270 books) | Goodreads",
+        "title": "Andor Polgár (andorliningeverything) - Amsterdam, Netherlands (372 books)",
         "description": "Andor Polgár has 270 books on Goodreads, and is currently reading The Year of Living Biblically: One Man's Humble Quest to Follow the Bible as Literally ...",
         "display_url": "http://goodreads.com/andorliningeverything"
     },
     {
         "url": "https://instagram.com/andortheinfluence",
         "favicon": "instagram.com.png",
-        "title": "Andor Polgár (@andortheinfluence) · Instagram",
+        "title": "Andor Plgr (@andortheinfluence) • Instagram photos and videos",
         "description": "2,179 Followers, 755 Following, 155 Posts - Andor Polg&#xe1;r (&#064;andortheinfluence) on Instagram",
         "display_url": "http://instagram.com/andortheinfluence"
+    },
+    {
+        "url": "https://www.facebook.com/andorthewrongimpression",
+        "favicon": "www.facebook.com.png",
+        "title": "Andor Plgr",
+        "description": "Connect with Andor Plgr on Facebook."
     },
     {
         "url": "https://www.youtube.com/c/Polg%C3%A1rAndor",
@@ -57,21 +81,21 @@
     {
         "url": "https://www.flickr.com/photos/hngrhorace/",
         "favicon": "www.flickr.com.png",
-        "title": "Andor Polgár",
+        "title": "Andor Polgár | Flickr",
         "description": "Explore Andor Polgár's 255 photos on Flickr!",
         "display_url": "http://flickr.com/photos/hngrhorace"
     },
     {
         "url": "https://filmfreeway.com/AndorPolgar",
         "favicon": "filmfreeway.com.png",
-        "title": "Andor Polgár",
+        "title": "Andor Polgár - FilmFreeway",
         "description": "Filmography. Director (1 Credit). A Flor de Piel 2022. Experimental, Short",
         "display_url": "http://filmfreeway.com/AndorPolgar"
     },
     {
         "url": "https://my.flightradar24.com/hngrhorace",
         "favicon": "my.flightradar24.com.png",
-        "title": "Andor Polgár (@hngrhorace) · myFlightradar24",
+        "title": "hngrhorace | myFlightradar24",
         "description": "Andor Polgár's flight log and flying statistics."
     },
     {
@@ -97,7 +121,7 @@
     {
         "url": "https://stackoverflow.com/users/824796/andor-polgar",
         "favicon": "stackoverflow.com.png",
-        "title": "Andor Polgar · Stack Overflow",
+        "title": "User Andor Polgar - Stack Overflow",
         "description": "Programming questions and answers on JavaScript, TypeScript, React, and WebAssembly."
     }
 ]
