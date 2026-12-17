@@ -20,7 +20,20 @@
 }
 
 .google li {
-    padding: 0 0 20px 0;
+    padding-bottom: 20px;
+}
+
+.google .favicon {
+    width: 32px;
+    height: 32px;
+    margin: 0 10px 0 0;
+    vertical-align: middle;
+    float: left;
+}
+
+.google .title {
+    display: block;
+    padding-bottom: 10px;
 }
 
 .google strong {
@@ -32,6 +45,7 @@
     color: #0000ff;
     text-decoration: underline;
     display: block;
+    padding-top: 5px;
 }
 
 .google .description {
