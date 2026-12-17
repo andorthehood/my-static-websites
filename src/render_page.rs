@@ -205,7 +205,7 @@ mod tests {
 
         let out_path = format!("{directory}{slug}.html");
         let content = read_file(&out_path);
-        assert_eq!(content, "[MAIN]Hello BODY[/MAIN]");
+        assert_eq!(content, "[MAIN] Hello BODY [/MAIN]");
     }
 
     #[test]

@@ -118,7 +118,7 @@ fn handle_tags(ch: char, state: &mut HtmlParseState, result: &mut String) -> boo
             state.collecting_tag_name = false;
             true
         }
-        _ if state.collecting_tag_name && !ch.is_whitespace() && ch != '>' => {
+        _ if state.collecting_tag_name && !is_html_whitespace(ch) && ch != '>' => {
             if ch.is_alphabetic() || ch == '/' {
                 state.tag_name.push(ch);
             } else {
@@ -152,9 +152,8 @@ fn handle_tag_strings(
     false
 }
 
-/// Checks if a character is content (text, emoji, unicode, etc.)
-fn is_content_char(c: char) -> bool {
-    c.is_alphanumeric() || c.len_utf8() > 1 || c.is_alphabetic()
+fn is_html_whitespace(ch: char) -> bool {
+    matches!(ch, ' ' | '\t' | '\n' | '\r' | '\x0c')
 }
 
 /// Handles whitespace minification outside of tags
@@ -165,40 +164,16 @@ fn handle_content_whitespace(
 ) -> bool {
     if !state.in_tag && !state.is_in_special_content() {
         // Skip consecutive whitespace
-        while chars.peek().is_some_and(|c| c.is_whitespace()) {
+        while chars.peek().is_some_and(|&ch| is_html_whitespace(ch)) {
             chars.next();
         }
 
-        let next_char = chars.peek().unwrap_or(&'\0');
-
-        if !result.is_empty() {
-            let last_char = result.chars().last().unwrap_or('\0');
-
-            let should_preserve_space =
-                // Preserve space between adjacent content chunks: `foo bar`.
-                (is_content_char(last_char) && is_content_char(*next_char))
-                // Preserve space before a tag after text: `foo <em>bar</em>`.
-                || (is_content_char(last_char) && *next_char == '<')
-                // Preserve space after a closing tag before text: `</em> bar`.
-                || (last_char == '>' && is_content_char(*next_char))
-                // Preserve sentence spacing after punctuation.
-                || (matches!(last_char, ',' | '.' | ';' | ':' | '!' | '?')
-                    && is_content_char(*next_char))
-                // Preserve space before a dash after punctuation: `word? - suffix`.
-                || (matches!(last_char, ',' | '.' | ';' | ':' | '!' | '?')
-                    && *next_char == '-')
-                // Preserve space before an opening inline quote: `word "quote"`.
-                || (is_content_char(last_char) && matches!(*next_char, '"' | '\''))
-                // Preserve space after a closing inline quote: `"quote" word`.
-                || (matches!(last_char, '"' | '\'') && is_content_char(*next_char))
-                // Preserve space before parentheses or dash in prose: `word (x)` / `word - x`.
-                || (is_content_char(last_char) && matches!(*next_char, '(' | ')' | '-'))
-                // Preserve space after parentheses or dash in prose.
-                || (matches!(last_char, '(' | ')' | '-') && is_content_char(*next_char));
-
-            if should_preserve_space {
-                result.push(' ');
-            }
+        // Text may start or end with punctuation, symbols, or a character reference.
+        if !matches!(
+            (result.chars().next_back(), chars.peek().copied()),
+            (None | Some(' '), _) | (_, None) | (Some('>'), Some('<'))
+        ) {
+            result.push(' ');
         }
         return true;
     }
@@ -220,7 +195,10 @@ fn handle_tag_whitespace(
             let last_char = result.chars().last().unwrap_or('\0');
 
             // Preserve single space between attributes
-            if !last_char.is_whitespace() && !next_char.is_whitespace() && *next_char != '>' {
+            if !is_html_whitespace(last_char)
+                && !is_html_whitespace(*next_char)
+                && *next_char != '>'
+            {
                 result.push(' ');
             }
         }
@@ -263,7 +241,7 @@ pub fn minify_html(html: &str) -> String {
         }
 
         // Handle whitespace
-        if ch.is_whitespace() {
+        if is_html_whitespace(ch) {
             if handle_content_whitespace(&mut chars, &state, &mut result) {
                 prev_char = ch;
                 continue;
@@ -529,6 +507,38 @@ body { margin: 0; }
         assert!(result.contains("Question? - Site"));
         assert!(!result.contains("Question?- Site"));
         assert!(!result.contains("Question? -Site"));
+    }
+
+    #[test]
+    fn preserves_prose_spacing_around_symbols_and_tags() {
+        for (input, expected) in [
+            (
+                "<p>Principal Engineer  \t@DoclerLabs.</p>",
+                "<p>Principal Engineer @DoclerLabs.</p>",
+            ),
+            (
+                "<p><strong>Andor Polgár</strong> - Principal Software Engineer</p>",
+                "<p><strong>Andor Polgár</strong> - Principal Software Engineer</p>",
+            ),
+            (
+                "<p>Posts - <strong>Andor Polgár</strong> (&#064;andortheinfluence)</p>",
+                "<p>Posts - <strong>Andor Polgár</strong> (&#064;andortheinfluence)</p>",
+            ),
+            (
+                "<p>Role:  -  @DoclerLabs | Staff-level engineer</p>",
+                "<p>Role: - @DoclerLabs | Staff-level engineer</p>",
+            ),
+            (
+                "<p>Alpha &ndash; Beta — Gamma -- Delta</p>",
+                "<p>Alpha &ndash; Beta — Gamma -- Delta</p>",
+            ),
+            (
+                "<p>Principal Engineer\u{a0}@DoclerLabs</p>",
+                "<p>Principal Engineer\u{a0}@DoclerLabs</p>",
+            ),
+        ] {
+            assert_eq!(minify_html(input), expected, "input: {input}");
+        }
     }
 
     #[test]
