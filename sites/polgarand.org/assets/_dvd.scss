@@ -19,3 +19,9 @@
 		display: none;
 	}
 }
+
+@media (prefers-reduced-motion: reduce) {
+	#dvd-logo {
+		visibility: hidden !important;
+	}
+}

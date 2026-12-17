@@ -15,3 +15,9 @@
 		display: none;
 	}
 }
+
+@media (prefers-reduced-motion: reduce) {
+	#templeos-elephant {
+		visibility: hidden !important;
+	}
+}

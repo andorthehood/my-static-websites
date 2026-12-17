@@ -13,3 +13,9 @@
 		display: none;
 	}
 }
+
+@media (prefers-reduced-motion: reduce) {
+	#amiga-boing-ball {
+		visibility: hidden !important;
+	}
+}
