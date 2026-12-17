@@ -41,11 +41,6 @@
 		"target": "_blank"
 	},
 	{
-		"href": "/tabs",
-		"icon": "Nerodeu_248.gif",
-		"label": "Tabs"
-	},
-	{
 		"href": "https://github.com/andorthehood/my-static-websites",
 		"icon": "CAT.gif",
 		"label": "GitHub",
