@@ -1,5 +1,10 @@
 [
     {
+        "url": "https://blog.khinsen.net/posts/2026/12/07/faustian-bargains.html",
+        "title": "Dependencies as Faustian bargains",
+        "description": "Konrad Hinsen argues that software dependencies give their maintainers power over developers and users, and explores how standards and shared governance can help."
+    },
+    {
         "url": "https://medium.com/design-bootcamp/comparing-visual-programming-to-textual-programming-for-hardware-projects-65a4e23b6102?postPublishedType=initial",
         "favicon": "medium.com.png",
         "title": "Redesigning programming enviroments for hardware projects",
