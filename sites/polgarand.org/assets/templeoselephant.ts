@@ -9,21 +9,29 @@
     let x = Math.max(0, window.innerWidth - elephantWidth);
     let y = Math.max(0, window.innerHeight - elephantHeight);
     let verticalVelocity = getBounceVelocity(y);
+    let previousX = x;
+    let previousY = y;
+    let previousDirection = direction;
 
     function getBounceVelocity(floor) {
         const availableBounceHeight = Math.min(bounceHeight, floor);
         return -Math.sqrt(2 * gravity * availableBounceHeight);
     }
 
-    function updateElephantPosition() {
-        const facing = direction === -1 ? 1 : -1;
-        elephant.style.transform = `translate3d(${x}px, ${y}px, 0) scaleX(${facing})`;
+    function updateElephantPosition(progress) {
+        const renderX = previousX + (x - previousX) * progress;
+        const renderY = previousY + (y - previousY) * progress;
+        const facing = previousDirection === -1 ? 1 : -1;
+        elephant.style.transform = `translate3d(${renderX}px, ${renderY}px, 0) scaleX(${facing})`;
         elephant.style.visibility = "visible";
     }
 
-    function animate() {
+    function stepElephant() {
         const maxX = Math.max(0, window.innerWidth - elephantWidth);
         const floor = Math.max(0, window.innerHeight - elephantHeight);
+        previousX = x;
+        previousY = y;
+        previousDirection = direction;
 
         if (maxX === 0) {
             x = 0;
@@ -48,9 +56,6 @@
                 verticalVelocity = getBounceVelocity(floor);
             }
         }
-
-        updateElephantPosition();
-        requestAnimationFrame(animate);
     }
 
     window.addEventListener("resize", function () {
@@ -58,9 +63,11 @@
         const floor = Math.max(0, window.innerHeight - elephantHeight);
         x = Math.min(x, maxX);
         y = Math.max(0, Math.min(y, floor));
-        updateElephantPosition();
+        previousX = x;
+        previousY = y;
+        previousDirection = direction;
+        updateElephantPosition(0);
     });
 
-    updateElephantPosition();
-    animate();
+    animateDesktopSprite(stepElephant, updateElephantPosition);
 })();

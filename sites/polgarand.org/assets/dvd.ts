@@ -7,7 +7,9 @@
     let dx = 2;
     let dy = 1.5;
     let frameCount = 0;
-    const TARGET_FRAMES = 3600 * 1.5; // 1.5 minutes at 60fps
+    const TARGET_FRAMES = 5400; // 3 minutes at 30 simulation steps per second
+    let previousX = x;
+    let previousY = y;
 
     function traceBackFromBottomLeftCorner(targetFrames) {
         const maxX = window.innerWidth - logoWidth;
@@ -74,14 +76,18 @@
         return null;
     }
 
-    function updateLogoPosition() {
-        dvdLogo.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    function updateLogoPosition(progress) {
+        const renderX = previousX + (x - previousX) * progress;
+        const renderY = previousY + (y - previousY) * progress;
+        dvdLogo.style.transform = `translate3d(${renderX}px, ${renderY}px, 0)`;
         dvdLogo.style.visibility = 'visible';
     }
 
-    function animate() {
+    function stepLogo() {
         const maxX = window.innerWidth - logoWidth;
         const maxY = window.innerHeight - logoHeight;
+        previousX = x;
+        previousY = y;
 
         x += dx;
         y += dy;
@@ -103,13 +109,9 @@
             dy = -dy;
             y = Math.max(0, Math.min(y, maxY));
         }
-
-        updateLogoPosition();
-
-        requestAnimationFrame(animate);
     }
 
-    // Find and set starting position for 1-minute bottom-left corner hit
+    // Find the starting position by tracing back from the bottom-left corner.
     const optimalStart = traceBackFromBottomLeftCorner(TARGET_FRAMES);
     if (optimalStart) {
         x = optimalStart.x;
@@ -117,13 +119,9 @@
         dx = optimalStart.dx;
         dy = optimalStart.dy;
         frameCount = 0; // Reset frame counter
-
-        // Update logo position immediately
-        updateLogoPosition();
     }
 
-
-    animate();
+    animateDesktopSprite(stepLogo, updateLogoPosition);
 
     window.addEventListener('resize', function () {
         logoWidth = dvdLogo.offsetWidth;
@@ -132,6 +130,8 @@
         const maxY = window.innerHeight - logoHeight;
         x = Math.min(x, maxX);
         y = Math.min(y, maxY);
-        updateLogoPosition();
+        previousX = x;
+        previousY = y;
+        updateLogoPosition(0);
     });
 })();

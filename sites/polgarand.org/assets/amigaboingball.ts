@@ -11,14 +11,20 @@ const targetY = window.innerHeight - ballHeight;
 const maxFall = targetY - y;
 let viewportWidth = window.innerWidth;
 let viewportHeight = window.innerHeight;
+let previousX = x;
+let previousY = y;
 
-function updateBallPosition() {
-  ball.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+function updateBallPosition(progress) {
+  const renderX = previousX + (x - previousX) * progress;
+  const renderY = previousY + (y - previousY) * progress;
+  ball.style.transform = `translate3d(${renderX}px, ${renderY}px, 0)`;
   ball.style.visibility = "visible";
 }
 
-function animate() {
+function stepBall() {
   const floor = viewportHeight - ballHeight;
+  previousX = x;
+  previousY = y;
 
   x += horizontalVelocity;
   verticalVelocity += gravity;
@@ -34,10 +40,6 @@ function animate() {
   if (x <= 0 || x + ballWidth >= viewportWidth) {
     horizontalVelocity *= -1;
   }
-
-  updateBallPosition();
-
-  requestAnimationFrame(animate);
 }
 
 window.addEventListener("resize", function () {
@@ -45,7 +47,9 @@ window.addEventListener("resize", function () {
   viewportHeight = window.innerHeight;
   x = Math.min(x, viewportWidth - ballWidth);
   y = Math.min(y, viewportHeight - ballHeight);
-  updateBallPosition();
+  previousX = x;
+  previousY = y;
+  updateBallPosition(0);
 });
 
-animate();
+animateDesktopSprite(stepBall, updateBallPosition);
