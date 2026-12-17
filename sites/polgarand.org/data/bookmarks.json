@@ -1047,12 +1047,6 @@
         "description": "Ioana Vreme Moser is a transmedia narrator and a sound artist engaged with hardware electronics, and DIY experimentation."
     },
     {
-        "url": "https://www.bernadinism.com/",
-        "favicon": "www.bernadinism.com.png",
-        "title": "Home – Bernadinism - Bernadinism",
-        "description": "I AM A ONE MAN SUBCULTURE"
-    },
-    {
         "url": "https://cheatsheetseries.owasp.org/",
         "favicon": "cheatsheetseries.owasp.org.png",
         "title": "Introduction - OWASP Cheat Sheet Series",
@@ -1105,12 +1099,6 @@
         "favicon": "devdocs.io.png",
         "title": "DevDocs API Documentation",
         "description": "Fast, offline, and free documentation browser for developers. Search 100+ docs in one web app: HTML, CSS, JavaScript, PHP, Ruby, Python, Go, C, C++"
-    },
-    {
-        "url": "https://girls.c64.org/",
-        "favicon": "girls.c64.org.png",
-        "title": "Girls.c64.org",
-        "description": "Preserving the sexy side of the Commodore 64"
     },
     {
         "url": "https://github.com/tholman/ascii-morph",
