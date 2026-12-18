@@ -1,5 +1,11 @@
 [
     {
+        "url": "https://bastardica.mitpit.com/",
+        "favicon": "bastardica.mitpit.com.png",
+        "title": "Bastardica",
+        "description": "A browser-based font foundry for mixing glyphs from different fonts, stretching and squishing them, and exporting custom fonts."
+    },
+    {
         "url": "https://blog.khinsen.net/posts/2026/12/07/faustian-bargains.html",
         "title": "Dependencies as Faustian bargains",
         "description": "Konrad Hinsen argues that software dependencies give their maintainers power over developers and users, and explores how standards and shared governance can help."
