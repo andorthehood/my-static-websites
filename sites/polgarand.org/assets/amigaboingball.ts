@@ -52,4 +52,4 @@ window.addEventListener("resize", function () {
   updateBallPosition(0);
 });
 
-animateDesktopSprite(stepBall, updateBallPosition);
+animateDesktopSprite(stepBall, updateBallPosition, 45);

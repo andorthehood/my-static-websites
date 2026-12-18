@@ -1,6 +1,4 @@
-function animateDesktopSprite(step, render) {
-    // Play the original 60 Hz simulation at half speed.
-    const stepsPerSecond = 30;
+function animateDesktopSprite(step, render, stepsPerSecond = 30) {
     let startTime;
     let elapsed = 0;
     let completedSteps = 0;

@@ -7,7 +7,7 @@
     let dx = 2;
     let dy = 1.5;
     let frameCount = 0;
-    const TARGET_FRAMES = 5400; // 3 minutes at 30 simulation steps per second
+    const TARGET_FRAMES = 5400; // 90 seconds at 60 simulation steps per second
     let previousX = x;
     let previousY = y;
 
@@ -121,7 +121,7 @@
         frameCount = 0; // Reset frame counter
     }
 
-    animateDesktopSprite(stepLogo, updateLogoPosition);
+    animateDesktopSprite(stepLogo, updateLogoPosition, 60);
 
     window.addEventListener('resize', function () {
         logoWidth = dvdLogo.offsetWidth;
