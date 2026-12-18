@@ -1,7 +1,7 @@
 [
     {
         "url": "https://bastardica.mitpit.com/",
-        "favicon": "bastardica.mitpit.com.png",
+        "favicon": "bastardica.mitpit.com.png?v=1",
         "title": "Bastardica",
         "description": "A browser-based font foundry for mixing glyphs from different fonts, stretching and squishing them, and exporting custom fonts."
     },
