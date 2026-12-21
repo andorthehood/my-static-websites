@@ -2,6 +2,7 @@
 layout: post
 title: 'Cooltiger in Echobox Radio'
 date: 2022-09-03T23:24+0100
+cover: 'https://cdn.polgarand.org/images/20220916_2_echobox_ma_hp5_1600_ttartisan11.jpg'
 location: 'Amsterdam, Netherlands'
 emojis: '🎹'
 film: 'Ilford HP5+ pushed 2 stops'

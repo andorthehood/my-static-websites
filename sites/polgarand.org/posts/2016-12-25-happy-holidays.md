@@ -2,6 +2,7 @@
 layout: post
 title: 'Christmas in Hollywood'
 date: 2016-12-25T22:52:39-0800
+cover: 'https://cdn.polgarand.org/images/20161224_DSC_0250_christmas_la.jpg'
 location: 'Los Angeles, California'
 
 category: 'usa'

@@ -2,6 +2,7 @@
 layout: post
 title: 'Ventspils International Radio Astronomy Center'
 date: 2017-09-03T22:10+0100
+cover: 'https://cdn.polgarand.org/images/20170903_DSC02192_irbene.jpg'
 location: 'Irbene, Latvia'
 category: 'eastern-bloc'
 ---

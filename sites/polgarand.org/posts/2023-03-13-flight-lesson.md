@@ -2,6 +2,7 @@
 layout: post
 title: 'Flight lesson'
 date: 2023-03-13T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20230305_13_vliegles_ma_gold200_zm21.jpg'
 location: 'Hilversum, Netherlands'
 film: 'Kodak Gold 200'
 lens: 'ZEISS ZM Biogon T* 21mm f/2.8 ZM'

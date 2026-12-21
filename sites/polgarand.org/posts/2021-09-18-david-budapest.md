@@ -2,6 +2,7 @@
 layout: post
 title: 'David'
 date: 2021-09-19T22:56+0100
+cover: 'https://cdn.polgarand.org/images/20210919_22_david_m8_portra800_8200i.jpg'
 location: 'Budapest, Hungary'
 emojis: '🔞'
 ---

@@ -2,6 +2,7 @@
 layout: post
 title: 'Hoover Dam'
 date: 2023-12-31T23:50+0100
+cover: 'https://cdn.polgarand.org/images/20231231_179_us_roadtrip_hoover_dam_ma_35zm_ultramax400_tla140.jpg'
 location: 'Nevada'
 film: 'Kodak Ultramax 400'
 lens: 'ZEISS ZM Biogon T* 35mm f/2'

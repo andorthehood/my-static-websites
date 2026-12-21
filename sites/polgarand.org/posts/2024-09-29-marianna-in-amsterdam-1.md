@@ -2,6 +2,7 @@
 layout: post
 title: 'Marianna in De Pijp'
 date: 2024-09-29T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20240929_3_marianna_ma_zm35_gold200_tla140.jpg'
 location: 'Amsterdam, Netherlands'
 emojis: ''
 film: 'Kodak Gold 200'

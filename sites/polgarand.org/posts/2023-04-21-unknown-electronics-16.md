@@ -2,6 +2,7 @@
 layout: post
 title: 'Unknown Electronics 16'
 date: 2023-04-21T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20230421_14_ue16_ma_xp2_zm21_tla140.jpg'
 location: 'Amsterdam, Netherlands'
 emojis: '🎹'
 film: 'Ilford XP2 400'

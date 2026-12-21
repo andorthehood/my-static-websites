@@ -2,6 +2,7 @@
 layout: post
 title: 'Sick Ducks and Ju'
 date: 2022-04-12T22:44+0100
+cover: 'https://cdn.polgarand.org/images/20220412_17_ju_femke_m6_hp5_id11_1600-6.jpg'
 location: 'Zandvoort, Netherlands'
 emojis: '🔞🔞'
 unlisted: true

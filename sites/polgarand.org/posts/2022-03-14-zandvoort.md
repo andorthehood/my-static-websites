@@ -2,6 +2,7 @@
 layout: post
 title: 'Zandvoort'
 date: 2022-03-14T23:05+0100
+cover: 'https://cdn.polgarand.org/images/20220314_1_zandvoort_jan_l35af_proimage100.jpg'
 location: 'Zandvoort, Netherlands'
 emojis: '🚗'
 film: 'Kodak Pro Image 100'

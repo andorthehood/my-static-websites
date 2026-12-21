@@ -2,6 +2,7 @@
 layout: post
 title: "Judit, Budapest"
 date: 2019-09-17T20:19+0100
+cover: 'https://cdn.polgarand.org/images/20190920_18_judit_tmax3200.jpg'
 location: "Budapest, Hungary"
 emojis: "🔞⭐"
 unlisted: true

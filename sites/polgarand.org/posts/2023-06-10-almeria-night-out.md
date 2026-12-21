@@ -2,6 +2,7 @@
 layout: post
 title: 'A night out in Almeria'
 date: 2023-06-10T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20220610_1932_andalusia_ultramax400_ma_zm21_tla140.jpg'
 location: 'Almeria, Spain'
 emojis: ''
 film: 'Kodak Ultramax 400'

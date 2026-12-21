@@ -2,6 +2,7 @@
 layout: post
 title: 'Overnight train to Vienna'
 date: 2021-09-03T23:23+0100
+cover: 'https://cdn.polgarand.org/images/20210903_8_eniko_rollei_portra800_8200i.jpg'
 location: 'Amsterdam, Netherlands'
 emojis: ''
 

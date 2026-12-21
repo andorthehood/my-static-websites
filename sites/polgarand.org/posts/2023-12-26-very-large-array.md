@@ -2,6 +2,7 @@
 layout: post
 title: 'Very Large Array'
 date: 2023-12-26T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20231226_102_us_roadtrip_vla_ma_35zm_ultramax400_tla140.jpg'
 location: 'New Mexico'
 film: 'Kodak Ultramax 400'
 lens: 'ZEISS ZM Biogon T* 35mm f/2'

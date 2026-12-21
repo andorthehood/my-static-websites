@@ -2,6 +2,7 @@
 layout: post
 title: 'Pixel in Greece'
 date: 2025-06-12T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20250612_30_greece_rollei35classic_ultramax400.jpg'
 location: 'Greece'
 emojis: ''
 film: 'Ultramax 400'

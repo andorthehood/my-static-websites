@@ -2,6 +2,7 @@
 layout: post
 title: 'Ju and Diego'
 date: 2021-08-07T17:07+0100
+cover: 'https://cdn.polgarand.org/images/20210807_1_goma_m8_portra800_8200i.jpg'
 location: 'Zandvoort, Netherlands'
 emojis: '🔞'
 unlisted: true

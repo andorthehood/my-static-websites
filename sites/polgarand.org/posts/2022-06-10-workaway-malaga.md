@@ -2,6 +2,7 @@
 layout: post
 title: 'Workaway in Spain'
 date: 2022-06-10T23:24+0100
+cover: 'https://cdn.polgarand.org/images/20220529_1_torremolinos_portra160_ma.jpg'
 location: 'Malaga, Spain'
 film: 'Kodak Portra 160 and Kodak Gold 200'
 lens: 'ZEISS ZM Biogon T* 35mm f/2 ZM'

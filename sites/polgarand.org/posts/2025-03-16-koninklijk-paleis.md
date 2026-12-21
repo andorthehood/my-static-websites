@@ -2,6 +2,7 @@
 layout: post
 title: 'Kroonluchters van het Koninklijk Paleis'
 date: 2025-03-16T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20250316_4_paleis_ma_ultramax400_brightinstar28.jpg'
 location: 'Amsterdam, Netherlands'
 emojis: ''
 film: 'Kodak Ultramax 400'

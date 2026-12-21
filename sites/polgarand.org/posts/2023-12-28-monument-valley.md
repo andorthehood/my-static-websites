@@ -2,6 +2,7 @@
 layout: post
 title: 'Monument Valley'
 date: 2023-12-27T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20231228_141_us_roadtrip_monument_walley_ma_35zm_ultramax400_tla140.jpg'
 location: 'Monument Valley, Arizona'
 film: 'Kodak Ultramax 400'
 lens: 'ZEISS ZM Biogon T* 35mm f/2'

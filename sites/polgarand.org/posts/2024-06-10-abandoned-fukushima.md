@@ -2,6 +2,7 @@
 layout: post
 title: 'Abandoned Fukushima'
 date: 2024-06-10T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20240610_148_fukushima_ma_brightinstar28_fuji400.jpg'
 location: 'Fukushima, Japan'
 emojis: ''
 film: 'Fuji 400'

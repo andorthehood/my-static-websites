@@ -2,6 +2,7 @@
 layout: post
 title: 'Szilvi in Budapest'
 date: 2022-12-17T23:05+0100
+cover: 'https://cdn.polgarand.org/images/20221217_39_szilvi_proimage_100_ma.jpg'
 location: 'Budapest, Hungary'
 film: 'Kodak Gold 200 and Kodak Pro Image 100'
 lens: 'ZEISS ZM Biogon T* 35mm f/2 ZM'

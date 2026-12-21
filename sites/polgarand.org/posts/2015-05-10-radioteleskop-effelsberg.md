@@ -2,6 +2,7 @@
 layout: post
 title: 'Radioteleskop Effelsberg'
 date: 2015-05-20T23:10:39-0100
+cover: 'https://cdn.polgarand.org/images/20150510_IMG_2281_effelsberg.jpg'
 location: 'Effelsberg, Germany'
 ---
 

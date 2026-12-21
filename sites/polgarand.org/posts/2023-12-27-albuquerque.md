@@ -2,6 +2,7 @@
 layout: post
 title: 'Albuquerque'
 date: 2023-12-27T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20231226_93_us_roadtrip_new_mexico_ma_35zm_ultramax400_tla140.jpg'
 location: 'Albuquerque, New Mexico'
 film: 'Kodak Ultramax 400'
 lens: 'ZEISS ZM Biogon T* 35mm f/2'

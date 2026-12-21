@@ -2,6 +2,7 @@
 layout: post
 title: 'Field Day London'
 date: 2023-08-19T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20230819_12_fieldday_lomoapparat_superia400.jpg'
 location: 'London, England'
 emojis: ''
 film: 'Fuji Superia 400'

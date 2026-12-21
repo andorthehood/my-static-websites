@@ -2,6 +2,7 @@
 layout: post
 title: 'Cortijo el Tembleque'
 date: 2023-06-06T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20220613_55_andalusia_ultramax400_ma_zm35.jpg'
 location: 'Gador, Spain'
 emojis: '🔞'
 unlisted: true

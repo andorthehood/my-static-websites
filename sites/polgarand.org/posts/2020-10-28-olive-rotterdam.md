@@ -2,6 +2,7 @@
 layout: post
 title: 'Olive in Rotterdam'
 date: 2020-10-28T22:36+0100
+cover: 'https://cdn.polgarand.org/images/20201027_31_maya_rotterdam_portra800_m6_8200i_fujihunt.jpg'
 location: 'Rotterdam, Netherlands'
 emojis: '🔞'
 unlisted: true

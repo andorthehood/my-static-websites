@@ -2,6 +2,7 @@
 layout: post
 title: 'Дом паметник на БКП, България'
 date: 2023-02-22T23:05+0100
+cover: 'https://cdn.polgarand.org/images/20230222_1_buzludzha_ma_fujixtra400_zm35.jpg'
 location: 'Buzludzha, Bulgaria'
 film: 'Fujifilm Superia X-Tra 400'
 lens: 'ZEISS ZM Biogon T* 21mm f/2.8 ZM'

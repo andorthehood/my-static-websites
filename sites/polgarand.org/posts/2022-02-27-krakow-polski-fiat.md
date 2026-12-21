@@ -2,6 +2,7 @@
 layout: post
 title: 'Kraków with a Polski Fiat'
 date: 2022-02-27T23:05+0100
+cover: 'https://cdn.polgarand.org/images/20220306_ANE_3711_krakow_porta800_leicam6_zeiss35mm.jpg'
 location: 'Krakow, Poland'
 emojis: '🚗'
 film: 'Kodak Portra 800'

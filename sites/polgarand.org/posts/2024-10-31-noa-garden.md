@@ -2,6 +2,7 @@
 layout: post
 title: 'Noa in the orange garden'
 date: 2024-10-31T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20241031_77_spain_ma_zm35_gold200.jpg'
 location: 'Almeria, Spain'
 emojis: '🔞'
 unlisted: true

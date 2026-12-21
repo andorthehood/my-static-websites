@@ -2,6 +2,7 @@
 layout: post
 title: 'Berlin'
 date: 2024-10-20T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20241019_19_berlin_ma_brightinstar28_gold200_tla140.jpg'
 location: 'Berlin, Germany'
 emojis: '🔞'
 film: 'Kodak Gold 200'

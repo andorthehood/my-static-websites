@@ -2,6 +2,7 @@
 layout: post
 title: 'Modular on the spot'
 date: 2016-10-20T22:52:39-0700
+cover: 'https://cdn.polgarand.org/images/20161021_DSC_9323_mots.jpg'
 location: 'Los Angeles, California'
 emojis: '🎹'
 category: 'usa'

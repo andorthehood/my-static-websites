@@ -2,6 +2,7 @@
 layout: post
 title: 'България road trip'
 date: 2023-02-22T23:05+0100
+cover: 'https://cdn.polgarand.org/images/20230222_2_bulgaria_ma_fujixtra400_zm21.jpg'
 location: 'Bulgaria'
 film: 'Fujifilm Superia X-Tra 400 and Kodak Gold 200'
 lens: 'ZEISS ZM Biogon T* 21mm f/2.8 ZM and ZEISS ZM Biogon T* 35mm f/2 ZM'

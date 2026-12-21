@@ -2,6 +2,7 @@
 layout: post
 title: 'Silvy for Noalucia Knitwear'
 date: 2023-11-25T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20231125_30_silvy_ma_35zm_21zm_gold200_tla140.jpg'
 location: 'Zandvoort, Netherlands'
 emojis: '🔞'
 film: 'Kodak Gold 200'

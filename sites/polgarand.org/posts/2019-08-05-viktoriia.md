@@ -2,6 +2,7 @@
 layout: post
 title: 'Viktoriia Aliko (Hilary C)'
 date: 2019-08-05T23:23+0100
+cover: 'https://cdn.polgarand.org/images/20190805_viktoria_4_portra800.jpg'
 location: 'Haarlem, Netherlands'
 emojis: '🔞'
 unlisted: true

@@ -2,6 +2,7 @@
 layout: post
 title: 'Jan & Nick'
 date: 2019-08-30T20:02+0100
+cover: 'https://cdn.polgarand.org/images/20190830_38_jan_nick_g2_portra400.jpg'
 location: 'Netherlands'
 emojis: ''
 

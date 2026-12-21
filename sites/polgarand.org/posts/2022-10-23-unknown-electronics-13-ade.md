@@ -2,6 +2,7 @@
 layout: post
 title: 'Unknown Electronics 13 ADE Edition'
 date: 2022-10-23T23:05+0100
+cover: 'https://cdn.polgarand.org/images/20221023_10_ue13.jpg'
 location: 'OT301, Amsterdam, Netherlands'
 lens: 'Sigma 50mm f/1.4 DG HSM ART'
 camera: 'Nikon D780'

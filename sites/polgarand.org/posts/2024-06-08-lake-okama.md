@@ -2,6 +2,7 @@
 layout: post
 title: 'Okama Crater Lake'
 date: 2024-06-08T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20240608_101_okama_ma_brightinstar28_ultramax400.jpg'
 location: 'Mount Zaō, Japan'
 emojis: ''
 film: 'Kodak Ultramax 400'

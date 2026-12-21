@@ -2,6 +2,7 @@
 layout: post
 title: 'Underwater photos with Noa'
 date: 2023-06-15T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20220615_13_andalusia_ultramax400_ma_zm35.jpg'
 location: 'Andalusia, Spain'
 emojis: '🔞'
 unlisted: true

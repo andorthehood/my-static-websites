@@ -2,6 +2,7 @@
 layout: post
 title: 'Shibari with Maya and Asimira'
 date: 2020-12-02T22:36+0100
+cover: 'https://cdn.polgarand.org/images/20201202_shibari_15_m6_portra800.jpg'
 location: 'Rotterdam, Netherlands'
 emojis: '🔞'
 category: 'shibari'

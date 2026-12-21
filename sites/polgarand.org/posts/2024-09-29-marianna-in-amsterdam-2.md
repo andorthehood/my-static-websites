@@ -2,6 +2,7 @@
 layout: post
 title: 'Marianna in O&apos;Donnell&apos;s'
 date: 2024-09-29T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20240929_40_marianna_ma_zm35_portra800_tla140.jpg'
 location: 'Amsterdam, Netherlands'
 emojis: ''
 film: 'Kodak Portra 800, Kodak Ultramax 400'

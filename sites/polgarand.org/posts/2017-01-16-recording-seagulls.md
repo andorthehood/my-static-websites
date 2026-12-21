@@ -2,6 +2,7 @@
 layout: post
 title: 'Recording seagulls on the beach of Long Beach'
 date: 2017-01-16T22:52:39-0800
+cover: 'https://cdn.polgarand.org/images/20170116_DSC_0724_longbeach.jpg'
 location: 'Long Beach, California'
 
 category: 'usa'

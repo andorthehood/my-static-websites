@@ -2,6 +2,7 @@
 layout: post
 title: 'Luxembourg'
 date: 2022-06-26T23:24+0100
+cover: 'https://cdn.polgarand.org/images/20220626_2_luxembourg_portra800_ma.jpg'
 location: 'Luxembourg, Luxembourg'
 emojis: ''
 film: 'Kodak Portra 800'

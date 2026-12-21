@@ -2,6 +2,7 @@
 layout: post
 title: 'Cooltiger & Oneven'
 date: 2022-09-10T23:24+0100
+cover: 'https://cdn.polgarand.org/images/20220910_1_gammawerk_hp5_400_rollei35.jpg'
 location: 'Amsterdam, Netherlands'
 emojis: '🎹'
 film: 'Ilford HP5+'

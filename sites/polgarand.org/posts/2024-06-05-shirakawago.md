@@ -2,6 +2,7 @@
 layout: post
 title: 'Shirakawa-go'
 date: 2024-06-05T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20240605_46_shirakawago_ma_brightinstar28_superia400.jpg'
 location: 'Shirakawa-go, Japan'
 emojis: ''
 film: 'Fujifilm Superia 400'

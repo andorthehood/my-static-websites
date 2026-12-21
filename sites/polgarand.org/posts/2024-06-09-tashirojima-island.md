@@ -2,6 +2,7 @@
 layout: post
 title: 'Tashirojima Island'
 date: 2024-06-09T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20240609_119_tashirojima_ma_brightinstar28_ultramax400.jpg'
 location: 'Tashirojima, Japan'
 emojis: ''
 film: 'Kodak Ultramax 400'

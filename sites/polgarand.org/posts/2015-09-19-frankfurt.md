@@ -2,6 +2,7 @@
 layout: post
 title: 'Frankfurt'
 date: 2015-09-19T22:52:39-0100
+cover: 'https://cdn.polgarand.org/images/20150919_IMG_5459_frankfurt.jpg'
 location: 'Frankfurt, Germany'
 ---
 

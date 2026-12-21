@@ -2,6 +2,7 @@
 layout: post
 title: 'Luxembourg, Luxembourg'
 date: 2019-11-24T21:40+0100
+cover: 'https://cdn.polgarand.org/images/20200110_luxembourg_1_portra160_rollei.jpg'
 location: 'Luxembourg, Luxembourg'
 
 ---

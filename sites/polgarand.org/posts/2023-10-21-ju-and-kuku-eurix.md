@@ -2,6 +2,7 @@
 layout: post
 title: 'Kuku tied by Ju'
 date: 2023-10-21T23:53+0100
+cover: 'https://cdn.polgarand.org/images/20231021_26_ju_kuku_ma_35zm_portra800.jpg'
 location: 'Berlin, Germany'
 emojis: '🪢'
 film: 'Kodak Portra 800, Ilford XP2 400'

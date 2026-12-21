@@ -1,6 +1,7 @@
 ---
 title: 'Ju and Elyisan: First Communion'
 date: 2021-10-09T21:35+0100
+cover: 'https://cdn.polgarand.org/images/20220308_DSC_7269_elyisan_julia_terp.jpg'
 location: 'The Hague, Netherlands'
 emojis: '⛪'
 

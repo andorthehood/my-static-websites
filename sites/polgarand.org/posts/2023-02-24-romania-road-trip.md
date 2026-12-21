@@ -2,6 +2,7 @@
 layout: post
 title: 'România road trip'
 date: 2023-02-24T23:05+0100
+cover: 'https://cdn.polgarand.org/images/20230224_10_bucharest_ma_fujixtra400_zm21.jpg'
 location: 'Romania'
 film: 'Fujifilm Superia X-Tra 400 and Kodak Gold 200'
 lens: 'ZEISS ZM Biogon T* 35mm f/2 ZM'
