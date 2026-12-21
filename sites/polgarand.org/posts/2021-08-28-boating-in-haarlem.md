@@ -2,7 +2,7 @@
 layout: post
 title: 'Boating in Haarlem'
 date: 2021-08-28T23:17+0100
-cover: 'https://cdn.polgarand.org/images/20210828_11_haarlem_boat_rollei35_ektar100_8200i.jpg'
+cover: '20210828_11_haarlem_boat_rollei35_ektar100_8200i'
 category: 'photos'
 location: 'Haarlem, Netherlands'
 emojis: ''

@@ -2,7 +2,7 @@
 layout: post
 title: 'Pixel in Greece'
 date: 2025-06-12T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20250612_30_greece_rollei35classic_ultramax400.jpg'
+cover: '20250612_30_greece_rollei35classic_ultramax400'
 category: 'photos'
 location: 'Greece'
 emojis: ''

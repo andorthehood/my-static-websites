@@ -2,7 +2,7 @@
 layout: post
 title: 'With Marcelo in Berlin'
 date: 2022-05-14T23:24+0100
-cover: 'https://cdn.polgarand.org/images/20220515_17_berlin_marcelo_portra400_ma.jpg'
+cover: '20220515_17_berlin_marcelo_portra400_ma'
 category: 'photos'
 location: 'Berlin, Germany'
 emojis: '💃'

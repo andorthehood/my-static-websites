@@ -2,7 +2,7 @@
 layout: post
 title: 'Shibari with Maya and Asimira 2'
 date: 2021-05-28T20:04+0100
-cover: 'https://cdn.polgarand.org/images/20210528_DSC_1706_shibari_maya_asimira.jpg'
+cover: '20210528_DSC_1706_shibari_maya_asimira'
 location: 'Zandvoort, Netherlands'
 emojis: '🔞'
 category: 'photos'

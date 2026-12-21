@@ -2,7 +2,7 @@
 layout: post
 title: 'Silvy in Zandvoort'
 date: 2022-11-04T23:05+0100
-cover: 'https://cdn.polgarand.org/images/20221104_14_silvy_zand_gold200_ma.jpg'
+cover: '20221104_14_silvy_zand_gold200_ma'
 category: 'photos'
 location: 'Zandvoort, Netherlands'
 film: 'Kodak Gold 200 and Kodak Portra 800'

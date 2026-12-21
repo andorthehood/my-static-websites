@@ -2,7 +2,7 @@
 layout: post
 title: 'Double Exposure Shibari'
 date: 2024-06-25T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20240625_24_sd_dolf_ma_35zm_xp2.jpg'
+cover: '20240625_24_sd_dolf_ma_35zm_xp2'
 location: 'Arnhem, The Netherlands'
 emojis: '🔞🪢'
 film: 'Ilford XP2'

@@ -2,7 +2,7 @@
 layout: post
 title: 'Scotland Roadrtip'
 date: 2022-04-15T23:05+0100
-cover: 'https://cdn.polgarand.org/images/20220415_1_scotland_portra800_ma.jpg'
+cover: '20220415_1_scotland_portra800_ma'
 category: 'photos'
 location: 'Scotland'
 film: 'Kodak Portra 800'

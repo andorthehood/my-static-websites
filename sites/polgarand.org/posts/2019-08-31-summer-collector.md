@@ -2,7 +2,7 @@
 layout: post
 title: '2019 Summer (collector)'
 date: 2019-08-30T17:08+0100
-cover: 'https://cdn.polgarand.org/images/2019_5_summer_contaxg2_zp45mmf2.jpg'
+cover: '2019_5_summer_contaxg2_zp45mmf2'
 category: 'photos'
 location: 'Netherlands'
 emojis: ''

@@ -2,7 +2,7 @@
 layout: post
 title: 'Santa Monica'
 date: 2024-01-02T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20240102_218_us_roadtrip_santa_monica_ma_35zm_ultramax400_tla140.jpg'
+cover: '20240102_218_us_roadtrip_santa_monica_ma_35zm_ultramax400_tla140'
 location: 'Santa Monica, California'
 film: 'Kodak Ultramax 400'
 lens: 'ZEISS ZM Biogon T* 35mm f/2'

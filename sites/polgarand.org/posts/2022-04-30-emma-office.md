@@ -2,7 +2,7 @@
 layout: post
 title: 'A day with Emma in her office'
 date: 2022-04-30T23:05+0100
-cover: 'https://cdn.polgarand.org/images/20220430_4_emma_portra800_ma.jpg'
+cover: '20220430_4_emma_portra800_ma'
 category: 'photos'
 location: 'Lopik, Netherlands'
 emojis: '🔞🏢'

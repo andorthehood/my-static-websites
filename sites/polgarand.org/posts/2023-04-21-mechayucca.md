@@ -2,7 +2,7 @@
 layout: post
 title: '@mechayucca'
 date: 2023-04-21T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20230421_4_ue16_ma_xp2_zm21_tla140.jpg'
+cover: '20230421_4_ue16_ma_xp2_zm21_tla140'
 category: 'photos'
 location: 'Amsterdam, Netherlands'
 emojis: ''

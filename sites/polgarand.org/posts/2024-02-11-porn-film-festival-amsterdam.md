@@ -2,7 +2,7 @@
 layout: post
 title: 'Porn Film Festival Amsterdam'
 date: 2024-02-11T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20240211_2_pff_amsterdam_ma_35zm_ultramax400_tla140.jpg'
+cover: '20240211_2_pff_amsterdam_ma_35zm_ultramax400_tla140'
 category: 'photos'
 location: 'Amsterdam, Netherlands'
 emojis: ''

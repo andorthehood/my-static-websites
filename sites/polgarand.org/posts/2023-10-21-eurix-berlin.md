@@ -2,7 +2,7 @@
 layout: post
 title: 'Random photos from Berlin'
 date: 2023-10-21T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20231021_10_eurix_ma_35zm_portra800.jpg'
+cover: '20231021_10_eurix_ma_35zm_portra800'
 category: 'photos'
 location: 'Berlin, Germany'
 film: 'Kodak Portra 800'

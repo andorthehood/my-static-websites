@@ -2,7 +2,7 @@
 layout: post
 title: 'Eszter & Endre'
 date: 2016-10-02T23:40:00-0700
-cover: 'https://cdn.polgarand.org/images/20161002_DSC_7482_eszti_endre.jpg'
+cover: '20161002_DSC_7482_eszti_endre'
 location: 'Los Angeles, California'
 emojis: '👰‍♀️🤵‍♂️'
 

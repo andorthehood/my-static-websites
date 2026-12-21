@@ -2,7 +2,7 @@
 layout: post
 title: 'Marianna in O&apos;Donnell&apos;s'
 date: 2024-09-29T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20240929_56_marianna_ma_zm21_portra800_tla140.jpg'
+cover: '20240929_56_marianna_ma_zm21_portra800_tla140'
 category: 'photos'
 location: 'Amsterdam, Netherlands'
 emojis: ''

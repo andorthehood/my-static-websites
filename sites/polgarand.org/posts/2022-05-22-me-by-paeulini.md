@@ -2,7 +2,7 @@
 layout: post
 title: 'Me photographed by Paeulini'
 date: 2022-05-22T23:24+0100
-cover: 'https://cdn.polgarand.org/images/20220522_285_paeulini_andor.jpg'
+cover: '20220522_285_paeulini_andor'
 category: 'photos'
 location: 'Montville, France'
 

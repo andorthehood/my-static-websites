@@ -2,7 +2,7 @@
 layout: post
 title: 'Unknown Electronics 18'
 date: 2024-01-27T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20240127_16_ua18_35zm_xp2_400_tla140.jpg'
+cover: '20240127_16_ua18_35zm_xp2_400_tla140'
 location: 'Amsterdam, Netherlands'
 emojis: '🎹'
 film: 'Ilford XP2'

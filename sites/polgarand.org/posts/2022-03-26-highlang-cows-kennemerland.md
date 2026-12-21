@@ -2,7 +2,7 @@
 layout: post
 title: 'The highland cows of Kennemerland Nationalpark'
 date: 2022-04-15T22:58+0100
-cover: 'https://cdn.polgarand.org/images/20220326_12_zandvoort_portra800_m2.jpg'
+cover: '20220326_12_zandvoort_portra800_m2'
 category: 'photos'
 location: 'Zandvoort, Netherlands'
 film: 'Kodak Portra 800'

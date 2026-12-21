@@ -2,7 +2,7 @@
 layout: post
 title: 'Dori & Peti'
 date: 2019-10-04T23:51+0100
-cover: 'https://cdn.polgarand.org/images/20191004_37_dora_peter_35ti_ektar.jpg'
+cover: '20191004_37_dora_peter_35ti_ektar'
 category: 'photos'
 location: 'Szomod, Hungary'
 emojis: '👰‍♀️🤵‍♂️'

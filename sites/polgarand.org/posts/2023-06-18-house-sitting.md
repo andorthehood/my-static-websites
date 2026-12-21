@@ -2,7 +2,7 @@
 layout: post
 title: 'House sitting'
 date: 2023-06-18T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20230618_9_housesitting_lomoapparat_lomography400.jpg'
+cover: '20230618_9_housesitting_lomoapparat_lomography400'
 category: 'photos'
 location: 'Zandvoort, Netherlands'
 emojis: ''

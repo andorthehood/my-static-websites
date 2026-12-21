@@ -2,7 +2,7 @@
 layout: post
 title: 'Venus Berlin'
 date: 2023-10-28T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20231028_13_venus_berlin_ma_35zm_gold200_tla140.jpg'
+cover: '20231028_13_venus_berlin_ma_35zm_gold200_tla140'
 category: 'photos'
 location: 'Berlin, Germany'
 emojis: '🔞'

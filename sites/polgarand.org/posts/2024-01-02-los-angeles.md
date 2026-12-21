@@ -2,7 +2,7 @@
 layout: post
 title: 'Los Angeles'
 date: 2024-01-02T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20240102_210_us_roadtrip_los_angeles_ma_35zm_ultramax400_tla140.jpg'
+cover: '20240102_210_us_roadtrip_los_angeles_ma_35zm_ultramax400_tla140'
 location: 'Los Angeles, California'
 film: 'Kodak Ultramax 400'
 lens: 'ZEISS ZM Biogon T* 35mm f/2'

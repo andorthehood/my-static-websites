@@ -2,7 +2,7 @@
 layout: post
 title: 'Halloween in Hungary'
 date: 2021-11-01T23:52+0100
-cover: 'https://cdn.polgarand.org/images/20211101_11_mad_rollei32_portra800_8200i.jpg'
+cover: '20211101_11_mad_rollei32_portra800_8200i'
 category: 'photos'
 location: 'Mád, Hungary & Budapest, Hungary'
 emojis: ''

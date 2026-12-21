@@ -2,7 +2,7 @@
 layout: post
 title: 'Shibu Onsen'
 date: 2024-06-06T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20240606_67_shibu_onsen_ma_brightinstar28_superia400.jpg'
+cover: '20240606_67_shibu_onsen_ma_brightinstar28_superia400'
 location: 'Yamanouchi, Japan'
 emojis: ''
 film: 'Fujifilm Superia 400'

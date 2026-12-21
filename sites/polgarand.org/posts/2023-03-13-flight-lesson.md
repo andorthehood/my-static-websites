@@ -2,7 +2,7 @@
 layout: post
 title: 'Flight lesson'
 date: 2023-03-13T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20230305_13_vliegles_ma_gold200_zm21.jpg'
+cover: '20230305_13_vliegles_ma_gold200_zm21'
 category: 'photos'
 location: 'Hilversum, Netherlands'
 film: 'Kodak Gold 200'

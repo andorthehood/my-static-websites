@@ -2,7 +2,7 @@
 layout: post
 title: 'Grismalva tied by Asimira'
 date: 2023-10-25T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20231025_104_grismalva_ma_35zm_portra800.jpg'
+cover: '20231025_104_grismalva_ma_35zm_portra800'
 location: 'Berlin, Germany'
 emojis: '🪢'
 film: 'Kodak Gold 200, Fuji Superia 400'

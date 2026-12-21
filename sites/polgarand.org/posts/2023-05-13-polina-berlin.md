@@ -2,7 +2,7 @@
 layout: post
 title: 'Polina in Berlin'
 date: 2023-05-13T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20230513_41_polina_ma_lomography800_zm35.jpg'
+cover: '20230513_41_polina_ma_lomography800_zm35'
 category: 'photos'
 location: 'Berlin, Germany'
 emojis: '🔞'

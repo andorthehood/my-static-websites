@@ -2,7 +2,7 @@
 layout: post
 title: 'Hollywood'
 date: 2023-12-21T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20231221_5_us_roadtrip_hollywood_ma_35zm_ultramax400_tla140.jpg'
+cover: '20231221_5_us_roadtrip_hollywood_ma_35zm_ultramax400_tla140'
 location: 'Hollywood, California'
 film: 'Kodak Ultramax 400'
 lens: 'ZEISS ZM Biogon T* 35mm f/2'

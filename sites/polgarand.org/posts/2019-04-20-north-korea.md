@@ -2,7 +2,7 @@
 layout: post
 title: 'Pyongyang, North Korea'
 date: 2019-04-20T22:11+0100
-cover: 'https://cdn.polgarand.org/images/20190414_1_nort-korea.jpg'
+cover: '20190414_1_nort-korea'
 location: 'Pyongyang, North Korea'
 emojis: '⭐⭐'
 

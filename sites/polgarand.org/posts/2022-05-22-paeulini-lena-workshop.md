@@ -2,7 +2,7 @@
 layout: post
 title: 'Film photography summer camp in Normandy'
 date: 2022-05-22T23:24+0100
-cover: 'https://cdn.polgarand.org/images/20220522_47_montville_portra800_ma.jpg'
+cover: '20220522_47_montville_portra800_ma'
 category: 'photos'
 location: 'Montville, France'
 film: 'Kodak Portra 800 and Kodak Portra 400'

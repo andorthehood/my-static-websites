@@ -1,0 +1,44 @@
+name: Generate polgarand.org cover thumbnails
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: polgarand-cover-thumbnails
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    name: Generate and upload cover thumbnails
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Require main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "Cover thumbnails must be generated from main. Selected ref is $GITHUB_REF."
+          exit 1
+
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Install image processing dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/polgarand-covers"
+          "$RUNNER_TEMP/polgarand-covers/bin/python" -m pip install -r sites/polgarand.org/scripts/requirements.txt
+
+      - name: Generate and upload covers to R2
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+        run: |
+          "$RUNNER_TEMP/polgarand-covers/bin/python" sites/polgarand.org/scripts/generate_covers.py

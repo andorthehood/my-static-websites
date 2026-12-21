@@ -2,7 +2,7 @@
 layout: post
 title: 'Film bath with Silvy'
 date: 2023-05-01T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20230501_62_silvy_ma_ultramax400_zm35_tla140.jpg'
+cover: '20230501_62_silvy_ma_ultramax400_zm35_tla140'
 category: 'photos'
 location: 'Zandvoort, Netherlands'
 emojis: ''

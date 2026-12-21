@@ -2,7 +2,7 @@
 layout: post
 title: 'Setherian in his studio'
 date: 2023-05-13T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20230513_40_setherian_ma_portra800_zm35.jpg'
+cover: '20230513_40_setherian_ma_portra800_zm35'
 location: 'Berlin, Germany'
 emojis: '🎹'
 film: 'Ilford XP2 and Kodak Portra 800'

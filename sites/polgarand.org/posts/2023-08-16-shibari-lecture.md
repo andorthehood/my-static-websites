@@ -2,7 +2,7 @@
 layout: post
 title: 'Shibari lecture'
 date: 2023-08-16T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20230816_3_shibari_ma_xp2_zm35_zm21_tla140.jpg'
+cover: '20230816_3_shibari_ma_xp2_zm35_zm21_tla140'
 location: 'Arnhem, The Netherlands'
 emojis: '🪢'
 film: 'Ilford XP2'

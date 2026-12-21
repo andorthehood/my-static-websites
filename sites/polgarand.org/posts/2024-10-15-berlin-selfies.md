@@ -2,7 +2,7 @@
 layout: post
 title: 'Selfies from Berlin'
 date: 2024-10-15T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20241015_54_berlin_ma_zm35_portra800.jpg'
+cover: '20241015_54_berlin_ma_zm35_portra800'
 category: 'photos'
 location: 'Berlin, Germany'
 film: 'Kodak Portra 800'

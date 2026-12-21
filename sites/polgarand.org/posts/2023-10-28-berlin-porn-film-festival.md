@@ -2,7 +2,7 @@
 layout: post
 title: 'Berlin Porn Film Festival'
 date: 2023-10-28T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20231028_11_berlin_pff_ma_35zm_portra800.jpg'
+cover: '20231028_11_berlin_pff_ma_35zm_portra800'
 category: 'photos'
 location: 'Berlin, Germany'
 emojis: ''

@@ -2,7 +2,7 @@
 layout: post
 title: 'With Livi and Zsoca in Budapest'
 date: 2023-09-23T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20230923_103_zse_livia_ma_35zm_ultramax400_tla140.jpg'
+cover: '20230923_103_zse_livia_ma_35zm_ultramax400_tla140'
 category: 'photos'
 location: 'Budapest, Hungary'
 film: 'Kodak Ultramax 400 and Kodak ProImage 100'

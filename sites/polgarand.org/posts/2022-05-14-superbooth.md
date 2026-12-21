@@ -2,7 +2,7 @@
 layout: post
 title: 'Superbooth'
 date: 2022-05-14T23:24+0100
-cover: 'https://cdn.polgarand.org/images/20220514_2_superbooth_portra800_ma.jpg'
+cover: '20220514_2_superbooth_portra800_ma'
 location: 'Berlin, Germany'
 emojis: '🎹'
 film: 'Kodak Portra 800'

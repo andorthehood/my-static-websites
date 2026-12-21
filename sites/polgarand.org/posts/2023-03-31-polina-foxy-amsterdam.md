@@ -2,7 +2,7 @@
 layout: post
 title: 'With Polina and Foxy in Amsterdam'
 date: 2023-03-31T22:58+0100
-cover: 'https://cdn.polgarand.org/images/20230331_12_foxy_polina_ma_gold200_zm35_tla140.jpg'
+cover: '20230331_12_foxy_polina_ma_gold200_zm35_tla140'
 category: 'photos'
 location: 'Amsterdam, Netherlands'
 emojis: '🔞👯'

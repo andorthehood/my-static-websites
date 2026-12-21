@@ -2,7 +2,7 @@
 layout: post
 title: 'Emma and Manya'
 date: 2022-10-23T23:47+0100
-cover: 'https://cdn.polgarand.org/images/20221023_1_emma_manya_portra800_ma.jpg'
+cover: '20221023_1_emma_manya_portra800_ma'
 category: 'photos'
 location: 'Lopik, Netherlands'
 emojis: '🔞👯'

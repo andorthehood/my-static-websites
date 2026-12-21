@@ -2,7 +2,7 @@
 layout: post
 title: 'Bandai-Asahi National Park'
 date: 2024-06-07T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20240607_80_goshikinuma_ma_brightinstar28_superia400.jpg'
+cover: '20240607_80_goshikinuma_ma_brightinstar28_superia400'
 location: 'Bandai-Asahi National Park, Japan'
 emojis: ''
 film: 'Fujifilm Superia 400'
