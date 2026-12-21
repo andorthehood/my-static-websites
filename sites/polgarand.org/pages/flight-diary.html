@@ -24,7 +24,7 @@ css: 'flight-diary.scss'
                 <td>{{flight.from.name}}</td>
                 <td>{{flight.to.name}}</td>
                 <td>{{flight.aircraft.name}}</td>
-                <td>{{flight.aircraft.registration}}</td>
+                <td>{% if flight.aircraft.registration %}<a href="https://www.jetphotos.com/registration/{{flight.aircraft.registration}}" target="_blank">{{flight.aircraft.registration}}</a>{% endif %}</td>
             </tr>
             {% endfor %}
         </table>
