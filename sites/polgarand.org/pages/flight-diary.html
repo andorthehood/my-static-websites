@@ -21,8 +21,8 @@ css: 'flight-diary.scss'
             <tr>
                 <th>{{ forloop.index }}</th>
                 <td>{{flight.date}}</td>
-                <td>{{flight.from.name}}</td>
-                <td>{{flight.to.name}}</td>
+                <td>{% if flight.from.countryCode %}<img src="https://cdn.polgarand.org/flags/15x10/{{flight.from.countryCode}}.gif" class="country-flag pixelated-2x" width="15" height="10" alt="{{flight.from.countryCode}} flag"> {% endif %}{{flight.from.name}}</td>
+                <td>{% if flight.to.countryCode %}<img src="https://cdn.polgarand.org/flags/15x10/{{flight.to.countryCode}}.gif" class="country-flag pixelated-2x" width="15" height="10" alt="{{flight.to.countryCode}} flag"> {% endif %}{{flight.to.name}}</td>
                 <td>{{flight.aircraft.name}}</td>
                 <td>{% if flight.aircraft.registration %}<a href="https://www.jetphotos.com/registration/{{flight.aircraft.registration}}" target="_blank">{{flight.aircraft.registration}}</a>{% endif %}</td>
             </tr>
