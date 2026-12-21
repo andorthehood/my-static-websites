@@ -35,6 +35,14 @@ pre {
 	text-align: center;
 }
 
+.grid {
+	--grid-columns: 2;
+	--grid-gap: 10px;
+	display: grid;
+	grid-template-columns: repeat(var(--grid-columns), 1fr);
+	gap: var(--grid-gap);
+}
+
 pre {
 	overflow: hidden;
 }

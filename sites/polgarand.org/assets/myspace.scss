@@ -100,9 +100,8 @@
 }
 
 .ourspace .bio-table-body {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3px;
+    --grid-columns: 1;
+    --grid-gap: 3px;
     padding: 3px;
 }
 
@@ -118,9 +117,7 @@
 }
 
 .ourspace .contact-table-body {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3px;
+    --grid-gap: 3px;
     padding: 3px;
 }
 

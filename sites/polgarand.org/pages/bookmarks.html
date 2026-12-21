@@ -7,7 +7,7 @@ css: 'bookmarks.scss'
 ---
 <div class="bookmarks">
     <p>This is a curated list of links I want to come back to. Most of them have something to do with computer science, creative coding, or retro computing. Last updated on December 17, 2026</p>
-    <ul>
+    <ul class="grid">
         {% for bookmark in data.bookmarks %}
         <li>
             <span class="title"><img

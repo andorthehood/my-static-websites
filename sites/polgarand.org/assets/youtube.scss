@@ -1,9 +1,7 @@
 .youtube {
 
     ul {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
+        --grid-columns: 3;
         list-style: none;
     }
 
@@ -34,12 +32,12 @@
 
 @media (max-width: 900px) {
     .youtube ul {
-        grid-template-columns: repeat(2, 1fr);
+        --grid-columns: 2;
     }
 }
 
 @media (max-width: 500px) {
     .youtube ul {
-        grid-template-columns: repeat(1, 1fr);
+        --grid-columns: 1;
     }
 }

@@ -2,9 +2,6 @@
     ul {
         list-style: none;
         padding: 0;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
     }
 
     li {
@@ -36,6 +33,6 @@
 
 @media (max-width: 800px) {
     .bookmarks ul {
-        grid-template-columns: repeat(1, 1fr);
+        --grid-columns: 1;
     }
 }
