@@ -3,6 +3,7 @@ layout: post
 title: 'Giethoorn'
 date: 2025-04-27T23:53+0100
 cover: 'https://cdn.polgarand.org/images/20250427_7_giethoorn_rollei35classic_phoenix200.jpg'
+category: 'photos'
 location: 'Giethoorn, Netherlands'
 emojis: ''
 film: 'Harman Phoenix 200'

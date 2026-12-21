@@ -3,6 +3,7 @@ layout: post
 title: 'Shaving Ju'
 date: 2022-01-15T22:23+0100
 cover: 'https://cdn.polgarand.org/images/20220216_ANE_3550_julia_leo_400trix_1600_m6.jpg'
+category: 'photos'
 location: 'Rotterdam, Netherlands'
 emojis: '🔞'
 unlisted: true

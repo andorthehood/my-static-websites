@@ -3,6 +3,7 @@ layout: post
 title: 'Lomochrome Purple with Hann'
 date: 2022-05-21T23:24+0100
 cover: 'https://cdn.polgarand.org/images/20220521_3005732-R1-05_ma_lomopurple_400.jpg'
+category: 'photos'
 location: 'Montville, France'
 film: 'Lomography Lomochrome Purple 100-400 shot on 400'
 lens: 'ZEISS ZM Biogon T* 35mm f/2 ZM'

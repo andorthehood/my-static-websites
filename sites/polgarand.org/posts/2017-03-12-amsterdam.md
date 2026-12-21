@@ -3,6 +3,7 @@ layout: post
 title: 'Amsterdam'
 date: 2017-03-12T20:30:39-0800
 cover: 'https://cdn.polgarand.org/images/20170312_DSC_2032_amsterdam.jpg'
+category: 'photos'
 location: 'Amsterdam, Netherlands'
 
 ---

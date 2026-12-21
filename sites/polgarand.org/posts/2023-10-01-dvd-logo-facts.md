@@ -2,6 +2,7 @@
 layout: post
 title: 'Fun facts about the DVD logo screensaver'
 date: 2023-10-01T23:53+0100
+unlisted: true
 location: 'Zandvoort, Netherlands'
 ---
 

@@ -3,6 +3,7 @@ layout: post
 title: 'Kermis in Beverwijk'
 date: 2021-09-19T20:34+0100
 cover: 'https://cdn.polgarand.org/images/20210919_13_beverwijk_kermis_m6_cinestill800t_push1_8200i.jpg'
+category: 'photos'
 location: 'Beverwijk, Netherlands'
 emojis: ''
 

@@ -10,7 +10,7 @@ lens: 'ZEISS ZM Biogon T* 35mm f/2'
 camera: 'Leica M-A (Typ 127)'
 scan: 'scanned from negative with a Plustek 8200i, edited in Lightroom'
 flash: 'Contax TLA 140'
-category: 'shibari'
+category: 'photos'
 people: 
     - '@grismalva'
     - '@asimira_iliac'

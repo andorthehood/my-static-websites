@@ -3,6 +3,7 @@ layout: post
 title: 'Brussels Porn Film Festival'
 date: 2023-05-07T23:53+0100
 cover: 'https://cdn.polgarand.org/images/20230506_9_brusselspff_ma_portra800_zm35.jpg'
+category: 'photos'
 location: 'Brussels, Belgium'
 emojis: '🔞'
 film: 'Kodak Portra 800'

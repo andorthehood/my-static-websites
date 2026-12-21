@@ -2,9 +2,9 @@
 layout: post
 title: 'Pattern//Select | PS008 Cascade Effects | Release'
 date: 2018-11-25T22:02+0100
+unlisted: true
 location: 'Leipzig, Germany'
 emojis: '🎹'
-category: 'music'
 ---
 
 {% render vimeo.liquid id:"314563100?h=edfa311ecf" %}

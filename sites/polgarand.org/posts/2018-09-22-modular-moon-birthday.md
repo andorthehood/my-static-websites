@@ -5,7 +5,7 @@ date: 2018-09-22T23:03+0100
 cover: 'https://cdn.polgarand.org/images/20180922_DSC06900_modular_moon.jpg'
 location: 'Amsterdam, Netherlands'
 emojis: '🎹'
-category: 'music'
+category: 'photos'
 ---
 
 {% render candystore.liquid file:"20180922_DSC06900_modular_moon" title:"Marta Smilga" %}

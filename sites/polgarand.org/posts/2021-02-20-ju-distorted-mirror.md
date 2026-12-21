@@ -3,6 +3,7 @@ layout: post
 title: 'Ju and the distorted mirror'
 date: 2021-02-20T23:23+0100
 cover: 'https://cdn.polgarand.org/images/20210220_12_julia_trix400_+1_m6_8200i_d76.jpg'
+category: 'photos'
 location: 'Zandvoort, Netherlands'
 emojis: '🔞⭐'
 unlisted: true

@@ -76,5 +76,10 @@
 		"href": "/lists/quotes",
 		"icon": "textchat.gif",
 		"label": "Quotes"
+	},
+	{
+		"href": "/category/photos/page1",
+		"icon": "camera.gif",
+		"label": "Photos"
 	}
 ]

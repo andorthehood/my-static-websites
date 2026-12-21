@@ -2,7 +2,8 @@
 layout: post
 title: 'Marianna in O&apos;Donnell&apos;s'
 date: 2024-09-29T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20240929_40_marianna_ma_zm35_portra800_tla140.jpg'
+cover: 'https://cdn.polgarand.org/images/20240929_56_marianna_ma_zm21_portra800_tla140.jpg'
+category: 'photos'
 location: 'Amsterdam, Netherlands'
 emojis: ''
 film: 'Kodak Portra 800, Kodak Ultramax 400'
@@ -13,7 +14,6 @@ scan: 'scanned from negative with a Plustek 8200i, edited in Lightroom'
 
 ---
 
-{% render candystore.liquid file:"20240929_40_marianna_ma_zm35_portra800_tla140" title:"" %}
 {% render candystore.liquid file:"20240929_49_marianna_ma_zm21_portra800_tla140" title:"" %}
 {% render candystore.liquid file:"20240929_50_marianna_ma_zm21_portra800_tla140" title:"" %}
 {% render candystore.liquid file:"20240929_56_marianna_ma_zm21_portra800_tla140" title:"" %}

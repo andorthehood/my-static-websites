@@ -3,7 +3,6 @@ layout: post
 title: "Interrupted Falling Dream"
 date: 2026-03-08T23:53+0100
 location: 'Sopron, Hungary'
-category: 'dreamjournal'
 unlisted: true
 ---
 

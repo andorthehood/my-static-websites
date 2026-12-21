@@ -3,6 +3,7 @@ layout: post
 title: 'Partyville'
 date: 2022-05-21T23:24+0100
 cover: 'https://cdn.polgarand.org/images/20220522_140_montville_portra400_ma.jpg'
+category: 'photos'
 location: 'Montville, France'
 film: 'Kodak Portra 800 and Kodak Portra 400'
 lens: 'ZEISS ZM Biogon T* 35mm f/2 ZM'

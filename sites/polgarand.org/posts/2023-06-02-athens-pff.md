@@ -3,6 +3,7 @@ layout: post
 title: 'Athens Porn Film Festival'
 date: 2023-06-02T23:53+0100
 cover: 'https://cdn.polgarand.org/images/20220602_4_athenspff_gold200_ma_zm35.jpg'
+category: 'photos'
 location: 'Athens, Greece'
 emojis: '🔞'
 film: 'Kodak Gold 200'

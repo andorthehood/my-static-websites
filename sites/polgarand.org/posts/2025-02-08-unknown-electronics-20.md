@@ -2,7 +2,7 @@
 layout: post
 title: 'Unknown Electronics 20'
 date: 2025-02-08T23:53+0100
-cover: 'https://cdn.polgarand.org/images/20250208_3_ue20_ma_xp2_zm21_tla140.jpg'
+cover: 'https://cdn.polgarand.org/images/20250208_22_ue20_ma_xp2_zm21_tla140.jpg'
 location: 'Amsterdam, Netherlands'
 emojis: ''
 film: 'Ilford XP2 Super 400'
@@ -11,7 +11,7 @@ camera: 'Leica M-A (Typ 127)'
 flash: 'Contax TLA 140'
 scan: 'scanned from negative with a Plustek 8200i, edited in Lightroom'
 
-category: 'music'
+category: 'photos'
 ---
 
 {% render candystore.liquid file:"20250208_3_ue20_ma_xp2_zm21_tla140" title:"" %}

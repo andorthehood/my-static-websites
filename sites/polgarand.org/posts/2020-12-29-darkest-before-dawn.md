@@ -2,9 +2,9 @@
 layout: post
 title: 'Darkest Before Dawn'
 date: 2020-12-29T22:52:39-0100
+unlisted: true
 location: 'Zandvoort, Netherlands'
 emojis: '🎹'
-category: 'music'
 ---
 
 {% render youtube.liquid id:"plaEM_Z4D2k" %}

@@ -3,6 +3,7 @@ layout: post
 title: 'Scotland Roadrtip'
 date: 2022-04-15T23:05+0100
 cover: 'https://cdn.polgarand.org/images/20220415_1_scotland_portra800_ma.jpg'
+category: 'photos'
 location: 'Scotland'
 film: 'Kodak Portra 800'
 lens: 'ZEISS ZM Biogon T* 35mm f/2 ZM'

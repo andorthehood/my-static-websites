@@ -9,7 +9,7 @@ lens: 'ZEISS ZM Biogon T* 35mm f/2 ZM'
 camera: 'Leica M-A (Typ 127)'
 
 scan: 'scanned from negative with a Plustek 8200i, edited in Lightroom'
-category: 'eastern-bloc'
+category: 'photos'
 ---
 
 {% render candystore.liquid file:"20230224_10_bucharest_ma_fujixtra400_zm21" title:"Romania" %}

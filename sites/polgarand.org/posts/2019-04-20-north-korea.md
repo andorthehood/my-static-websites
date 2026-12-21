@@ -6,7 +6,7 @@ cover: 'https://cdn.polgarand.org/images/20190414_1_nort-korea.jpg'
 location: 'Pyongyang, North Korea'
 emojis: '⭐⭐'
 
-category: 'east-asia'
+category: 'photos'
 ---
 
 {% render candystore.liquid file:"20190414_1_nort-korea" title:"" %}

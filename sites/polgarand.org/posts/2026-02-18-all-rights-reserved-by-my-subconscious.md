@@ -3,7 +3,6 @@ layout: post
 title: "All Rights Reserved by My Subconscious"
 date: 2026-02-18T23:53+0100
 location: 'Zandvoort, Netherlands'
-category: 'dreamjournal'
 unlisted: true
 ---
 

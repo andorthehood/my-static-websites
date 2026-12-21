@@ -3,6 +3,7 @@ layout: post
 title: 'Sick Ducks (film)'
 date: 2022-01-30T23:15+0100
 cover: 'https://cdn.polgarand.org/images/20220130_1_femke_portra800_m6_8200i.jpg'
+category: 'photos'
 location: 'Zandvoort, Netherlands'
 emojis: '🔞'
 film: 'Kodak Portra 800'

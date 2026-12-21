@@ -5,7 +5,7 @@ date: 2016-12-25T22:52:39-0800
 cover: 'https://cdn.polgarand.org/images/20161224_DSC_0250_christmas_la.jpg'
 location: 'Los Angeles, California'
 
-category: 'usa'
+category: 'photos'
 ---
 
 We brought our christmas tree up the roof of our apartment and took some selfies.

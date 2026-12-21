@@ -2,11 +2,11 @@
 layout: post
 title: 'In die große Stadt hinein (Berlin Video)'
 date: 2024-10-20T23:53+0100
+unlisted: true
 location: 'Berlin, Germany'
 emojis: '🎥'
 lens: 'Canon Zoom Lens 5.8-17.4mm 1:2.8-4.9'
 camera: 'Canon IXUS 75'
-category: 'video'
 ---
 
 {% render youtube.liquid id:"yaYOiga_8Ps?si=gEeysJW4UjKhBdzE" %}

@@ -2,9 +2,9 @@
 layout: post
 title: 'Petra Eros & Andor Polgar: Kinect + Modular'
 date: 2018-12-29T15:32+0100
+unlisted: true
 location: 'The Hague, Netherlands'
 emojis: '🎹'
-category: 'music'
 ---
 
 {% render vimeo.liquid id:"307361064?h=2383414100" %}

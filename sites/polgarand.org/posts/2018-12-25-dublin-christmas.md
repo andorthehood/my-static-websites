@@ -3,6 +3,7 @@ layout: post
 title: 'Christmas in Dublin'
 date: 2018-12-25T13:29+0100
 cover: 'https://cdn.polgarand.org/images/20181225_P1000609_dublin.jpg'
+category: 'photos'
 location: 'Dublin, Ireland'
 
 ---

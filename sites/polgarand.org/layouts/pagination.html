@@ -1,11 +1,14 @@
-{% for post in page_posts %}
-<article>
-    <h2><a href="/posts/{{post.slug}}">{{post.title}}</a></h2>
-    {% if post.content %}
-        {{post.content}}
+<ul class="photos grid">
+    {% for post in page_posts %}
+    {% if post.cover %}
+    <li>
+        <a href="/posts/{{ post.slug }}">
+            <img src="{{ post.cover }}" alt="{{ post.title }}" loading="lazy" />
+        </a>
+    </li>
     {% endif %}
-</article>
-{% endfor %}
+    {% endfor %}
+</ul>
 
 <ul class="pagination">
     {% if has_previous %}

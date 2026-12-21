@@ -3,6 +3,7 @@ layout: post
 title: 'Sick Ducks and Ju in Vienna'
 date: 2023-04-16T23:53+0100
 cover: 'https://cdn.polgarand.org/images/20230416_81_pffvienna_ma_superia400_zm35_tla140.jpg'
+category: 'photos'
 location: 'Vienna, Austria'
 emojis: '🔞'
 film: 'Fujifilm Superia 400, Ilford XP2 400 and Kodak Portra 800'

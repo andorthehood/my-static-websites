@@ -5,7 +5,7 @@ date: 2016-09-17T22:52:39-0700
 cover: 'https://cdn.polgarand.org/images/20160917_DSC_7104_marinadelrey.jpg'
 location: 'Marina del Rey, California'
 
-category: 'usa'
+category: 'photos'
 ---
 
 {% render candystore.liquid file:"20160917_DSC_7104_marinadelrey" title:"" %}

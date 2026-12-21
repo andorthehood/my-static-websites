@@ -5,7 +5,7 @@ date: 2021-05-28T20:04+0100
 cover: 'https://cdn.polgarand.org/images/20210528_DSC_1706_shibari_maya_asimira.jpg'
 location: 'Zandvoort, Netherlands'
 emojis: '🔞'
-category: 'shibari'
+category: 'photos'
 ---
 
 {% render candystore.liquid file:"20210528_DSC_1706_shibari_maya_asimira" title:"Maya" %}

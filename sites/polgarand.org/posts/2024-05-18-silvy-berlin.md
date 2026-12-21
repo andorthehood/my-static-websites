@@ -3,6 +3,7 @@ layout: post
 title: 'Silvy in Berlin'
 date: 2024-05-18T23:53+0100
 cover: 'https://cdn.polgarand.org/images/20240518_10_silvy_ma_zm35_cinestill800t.jpg'
+category: 'photos'
 location: 'Berlin, Germany'
 emojis: ''
 film: 'Kodak Ultramax 400, Cinestill 800T'

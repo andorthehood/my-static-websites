@@ -6,7 +6,7 @@ cover: 'https://cdn.polgarand.org/images/20161002_DSC_7482_eszti_endre.jpg'
 location: 'Los Angeles, California'
 emojis: '👰‍♀️🤵‍♂️'
 
-category: 'usa'
+category: 'photos'
 ---
 
 {% render candystore.liquid file:"20161002_DSC_7482_eszti_endre" title:"Eszter & Endre" %}

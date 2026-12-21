@@ -3,6 +3,7 @@ layout: post
 title: 'Boating in Berlin'
 date: 2022-05-15T23:24+0100
 cover: 'https://cdn.polgarand.org/images/20220515_12_berlin_boating_portra400_ma.jpg'
+category: 'photos'
 location: 'Berlin, Germany'
 film: 'Kodak Portra 400'
 lens: 'ZEISS ZM Biogon T* 35mm f/2 ZM'

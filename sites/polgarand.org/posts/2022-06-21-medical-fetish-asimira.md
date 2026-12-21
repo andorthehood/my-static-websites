@@ -3,6 +3,7 @@ layout: post
 title: 'Medical fetish photoshoot with Asimira'
 date: 2022-06-21T23:24+0100
 cover: 'https://cdn.polgarand.org/images/20220621_5_asimira_portra800_ma.jpg'
+category: 'photos'
 location: 'Zandvoort, Netherlands'
 emojis: '🔞💉'
 film: 'Kodak Portra 800'

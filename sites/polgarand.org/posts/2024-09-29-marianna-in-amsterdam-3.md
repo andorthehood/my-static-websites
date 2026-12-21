@@ -3,6 +3,7 @@ layout: post
 title: 'Marianna in Leidseplein'
 date: 2024-09-29T23:53+0100
 cover: 'https://cdn.polgarand.org/images/20240929_78_marianna_ma_zm35_ultramax400_tla140.jpg'
+category: 'photos'
 location: 'Amsterdam, Netherlands'
 emojis: ''
 film: 'Kodak Ultramax 400'

@@ -3,6 +3,7 @@ layout: post
 title: 'With Silvy in Amsterdam'
 date: 2022-11-03T22:58+0100
 cover: 'https://cdn.polgarand.org/images/20221103_17_silvy_ams_portra800_ma.jpg'
+category: 'photos'
 location: 'Amsterdam, Netherlands'
 emojis: '🚲'
 film: 'Kodak Portra 800'
