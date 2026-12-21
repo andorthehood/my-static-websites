@@ -16,6 +16,7 @@ document.getElementById('button-reload').addEventListener('click', function () {
 });
 
 const pageCache = new Map();
+let navigationId = 0;
 const loadingImages = [170, 169, 168, 167].map(number => {
 	const image = new Image();
 	image.alt = 'Loading...';
@@ -33,35 +34,66 @@ function resetUiState() {
 	document.body.classList.remove('closed');
 }
 
+function randomLoadingImage() {
+	return loadingImages[Math.floor(Math.random() * loadingImages.length)];
+}
+
 function showLoadingState() {
 	const content = document.querySelector('.content');
 	if (content) {
-		const image = loadingImages[Math.floor(Math.random() * loadingImages.length)];
-		content.replaceChildren(image);
+		content.replaceChildren(randomLoadingImage());
 	}
 }
 
-function loadAndReplaceContent(json, fetchUrl?: string) {
+function showPostImageLoadingStates() {
+	if (!window.location.pathname.startsWith('/posts/')) return;
+
+	document.querySelectorAll<HTMLImageElement>('.content article img:not(.loading-image)').forEach(image => {
+		if (image.complete || image.parentElement.classList.contains('post-image-loading')) return;
+
+		const container = document.createElement('span');
+		container.className = 'post-image-loading';
+		const loader = randomLoadingImage().cloneNode(true) as HTMLImageElement;
+		loader.alt = 'Loading photo...';
+		image.before(container);
+		container.append(image, loader);
+
+		const finishLoading = () => {
+			image.removeEventListener('load', finishLoading);
+			image.removeEventListener('error', finishLoading);
+			container.replaceWith(image);
+		};
+		image.addEventListener('load', finishLoading);
+		image.addEventListener('error', finishLoading);
+		if (image.complete) finishLoading();
+	});
+}
+
+async function loadContent(json, fetchUrl?: string) {
 	// Check cache first
 	if (pageCache.has(json)) {
-		const data = pageCache.get(json);
-		replaceContent(data);
-		return;
+		return pageCache.get(json);
 	}
 
-	fetch(fetchUrl || json)
-		.then(response => response.json())
-		.then(data => {
-			// Cache the response
-			pageCache.set(json, data);
-			replaceContent(data);
-		});
+	const response = await fetch(fetchUrl || json);
+	const data = await response.json();
+	pageCache.set(json, data);
+	return data;
 }
 
-function navigateToJson(json, fetchUrl?: string) {
+async function navigateToJson(json, fetchUrl?: string) {
+	const currentNavigation = ++navigationId;
 	resetUiState();
 	showLoadingState();
-	loadAndReplaceContent(json, fetchUrl);
+	// Give users at least a second to enjoy the cool loading animation.
+	const minimumLoadingTime = new Promise(resolve => setTimeout(resolve, 1000));
+	const data = await loadContent(json, fetchUrl);
+	if (currentNavigation !== navigationId) return;
+
+	await Promise.all([handleStyleTags(data), minimumLoadingTime]);
+	if (currentNavigation === navigationId) {
+		replaceContent(data);
+	}
 }
 
 function handleStyleTags(data): Promise<void> {
@@ -88,11 +120,9 @@ function handleStyleTags(data): Promise<void> {
 
 function replaceContent(data) {
 	const content = document.querySelector('.content');
-	handleStyleTags(data)
-		.then(() => {
-			content.innerHTML = data.content;
-			registerLinkHandlers();
-		});
+	content.innerHTML = data.content;
+	showPostImageLoadingStates();
+	registerLinkHandlers();
 }
 
 function handleLinkClick(event) {
@@ -136,5 +166,6 @@ function registerLinkHandlers() {
 		navigateToJson(json, location.origin + json);
 	});
 
+	showPostImageLoadingStates();
 	registerLinkHandlers();
 })();

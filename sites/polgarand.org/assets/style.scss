@@ -89,6 +89,25 @@ article img {
 	width: 100%;
 }
 
+.post-image-loading {
+	display: grid;
+	place-items: center;
+}
+
+.post-image-loading > img {
+	grid-area: 1 / 1;
+}
+
+.post-image-loading > img:first-child {
+	min-height: 120px;
+	visibility: hidden;
+}
+
+.post-image-loading > .loading-image {
+	width: auto;
+	pointer-events: none;
+}
+
 p {
 	margin: 0;
 	padding: 0 0 20px 0;
