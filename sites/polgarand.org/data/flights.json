@@ -23,7 +23,7 @@
     "aircraft": {
       "name": "Boeing 737-800",
       "icao": "B738",
-      "registration": ""
+      "registration": "PH-HXO"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -55,7 +55,7 @@
     "aircraft": {
       "name": "Boeing 737-800",
       "icao": "B738",
-      "registration": ""
+      "registration": "PH-HZW"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -181,9 +181,9 @@
       "icao": "RYR"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Boeing 737-800",
+      "icao": "B738",
+      "registration": "EI-DPH"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -213,9 +213,9 @@
       "icao": "USA"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "ATR 72-600",
+      "icao": "AT76",
+      "registration": "UK72605"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -247,7 +247,7 @@
     "aircraft": {
       "name": "Airbus A320",
       "icao": "A320",
-      "registration": ""
+      "registration": "UK-32016"
     },
     "seatNumber": "23F",
     "seatType": "1",
@@ -343,7 +343,7 @@
     "aircraft": {
       "name": "Boeing 737-800",
       "icao": "B738",
-      "registration": ""
+      "registration": "PH-BXV"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -373,9 +373,9 @@
       "icao": "AUA"
     },
     "aircraft": {
-      "name": "Airbus A320",
-      "icao": "A320",
-      "registration": ""
+      "name": "Embraer ERJ-195",
+      "icao": "E195",
+      "registration": "OE-LWF"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -437,9 +437,9 @@
       "icao": "PGT"
     },
     "aircraft": {
-      "name": "Airbus A321-200",
-      "icao": "A321",
-      "registration": ""
+      "name": "Airbus A321neo",
+      "icao": "A21N",
+      "registration": "TC-RDO"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -469,9 +469,9 @@
       "icao": "PGT"
     },
     "aircraft": {
-      "name": "Airbus A321-200",
-      "icao": "A321",
-      "registration": ""
+      "name": "Airbus A321neo",
+      "icao": "A21N",
+      "registration": "TC-RFR"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -533,9 +533,9 @@
       "icao": "TRA"
     },
     "aircraft": {
-      "name": "Boeing 737-800",
-      "icao": "B738",
-      "registration": ""
+      "name": "Airbus A321neo",
+      "icao": "A21N",
+      "registration": "PH-YHA"
     },
     "seatNumber": "24E",
     "seatType": "2",
@@ -597,9 +597,9 @@
       "icao": "KLM"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Boeing 737-800",
+      "icao": "B738",
+      "registration": "PH-BGC"
     },
     "seatNumber": "5A",
     "seatType": "1",
@@ -885,9 +885,9 @@
       "icao": "EZY"
     },
     "aircraft": {
-      "name": "Airbus A319",
-      "icao": "A319",
-      "registration": ""
+      "name": "Airbus A320neo",
+      "icao": "A20N",
+      "registration": "G-UZHP"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -917,9 +917,9 @@
       "icao": "EZY"
     },
     "aircraft": {
-      "name": "Airbus A320-200",
-      "icao": "A320",
-      "registration": ""
+      "name": "Airbus A321neo",
+      "icao": "A21N",
+      "registration": "G-UZMF"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -949,9 +949,9 @@
       "icao": "VLG"
     },
     "aircraft": {
-      "name": "Airbus A320-200",
-      "icao": "A320",
-      "registration": ""
+      "name": "Airbus A320neo",
+      "icao": "A20N",
+      "registration": "EC-NCU"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -1015,7 +1015,7 @@
     "aircraft": {
       "name": "Boeing 737-800",
       "icao": "B738",
-      "registration": ""
+      "registration": "PH-BGB"
     },
     "seatNumber": "3F",
     "seatType": "1",
@@ -1269,9 +1269,9 @@
       "icao": "EZY"
     },
     "aircraft": {
-      "name": "Airbus A320-200",
-      "icao": "A320",
-      "registration": ""
+      "name": "Airbus A319-100",
+      "icao": "A319",
+      "registration": "OE-LQT"
     },
     "seatNumber": "",
     "seatType": "1",
@@ -1559,7 +1559,7 @@
     "aircraft": {
       "name": "Airbus A320-200",
       "icao": "A320",
-      "registration": ""
+      "registration": "OE-LBO"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -1591,7 +1591,7 @@
     "aircraft": {
       "name": "Airbus A320-200",
       "icao": "A320",
-      "registration": ""
+      "registration": "OE-LBY"
     },
     "seatNumber": "2C",
     "seatType": "3",
@@ -1687,7 +1687,7 @@
     "aircraft": {
       "name": "Airbus A320-200",
       "icao": "A320",
-      "registration": ""
+      "registration": "EC-MNZ"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -1717,9 +1717,9 @@
       "icao": "VLG"
     },
     "aircraft": {
-      "name": "Airbus A320-200",
-      "icao": "A320",
-      "registration": ""
+      "name": "Airbus A320neo",
+      "icao": "A20N",
+      "registration": "EC-NAV"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -1781,9 +1781,9 @@
       "icao": "KLM"
     },
     "aircraft": {
-      "name": "Airbus A350-1000",
-      "icao": "A35K",
-      "registration": ""
+      "name": "Boeing 787-9",
+      "icao": "B789",
+      "registration": "G-VBEL"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -1813,9 +1813,9 @@
       "icao": "KLM"
     },
     "aircraft": {
-      "name": "Airbus A350-1000",
-      "icao": "A35K",
-      "registration": ""
+      "name": "Boeing 787-9",
+      "icao": "B789",
+      "registration": "G-VBZZ"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -1909,9 +1909,9 @@
       "icao": "TRA"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Boeing 737-800",
+      "icao": "B738",
+      "registration": "PH-HZX"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -1941,9 +1941,9 @@
       "icao": ""
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Boeing 737-800",
+      "icao": "B738",
+      "registration": "PH-HZL"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -2039,7 +2039,7 @@
     "aircraft": {
       "name": "Boeing 737-800",
       "icao": "B738",
-      "registration": ""
+      "registration": "PH-BXY"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -2069,9 +2069,9 @@
       "icao": "KLM"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Embraer 175",
+      "icao": "E75L",
+      "registration": "PH-EXP"
     },
     "seatNumber": "7F",
     "seatType": "1",
@@ -2133,8 +2133,8 @@
       "icao": ""
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
+      "name": "Reims-Cessna F172N Skyhawk",
+      "icao": "C172",
       "registration": "PH-GYS"
     },
     "seatNumber": "",
@@ -2229,9 +2229,9 @@
       "icao": "KLM"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Boeing 737-800",
+      "icao": "B738",
+      "registration": "PH-BXC"
     },
     "seatNumber": "3A",
     "seatType": "1",
@@ -2293,9 +2293,9 @@
       "icao": "KLM"
     },
     "aircraft": {
-      "name": "Boeing 737-800",
-      "icao": "B738",
-      "registration": ""
+      "name": "Boeing 737-900",
+      "icao": "B739",
+      "registration": "PH-BXR"
     },
     "seatNumber": "02A",
     "seatType": "1",
@@ -2325,9 +2325,9 @@
       "icao": "TRA"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Boeing 737-800",
+      "icao": "B738",
+      "registration": "PH-HXN"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -2357,9 +2357,9 @@
       "icao": "TRA"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Boeing 737-800",
+      "icao": "B738",
+      "registration": "PH-HZE"
     },
     "seatNumber": "20A",
     "seatType": "1",
@@ -2677,9 +2677,9 @@
       "icao": "LOT"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Embraer 175",
+      "icao": "E75S",
+      "registration": "SP-LII"
     },
     "seatNumber": "17B",
     "seatType": "2",
@@ -2743,7 +2743,7 @@
     "aircraft": {
       "name": "Boeing 737-800",
       "icao": "B738",
-      "registration": ""
+      "registration": "PH-BGB"
     },
     "seatNumber": "4B",
     "seatType": "2",
@@ -2773,9 +2773,9 @@
       "icao": "EZY"
     },
     "aircraft": {
-      "name": "Airbus A320-200",
-      "icao": "A320",
-      "registration": ""
+      "name": "Airbus A319-100",
+      "icao": "A319",
+      "registration": "OE-LQM"
     },
     "seatNumber": "4A",
     "seatType": "1",
@@ -2869,9 +2869,9 @@
       "icao": "EZY"
     },
     "aircraft": {
-      "name": "Airbus A319neo",
-      "icao": "A19N",
-      "registration": ""
+      "name": "Airbus A320-200",
+      "icao": "A320",
+      "registration": "OE-ICT"
     },
     "seatNumber": "5A",
     "seatType": "1",
@@ -3189,9 +3189,9 @@
       "icao": "SWU"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Bombardier CS100",
+      "icao": "BCS1",
+      "registration": "HB-JBA"
     },
     "seatNumber": "",
     "seatType": "1",
@@ -3221,9 +3221,9 @@
       "icao": "SWU"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Bombardier CS300",
+      "icao": "BCS3",
+      "registration": "HB-JCB"
     },
     "seatNumber": "",
     "seatType": "1",
@@ -3415,7 +3415,7 @@
     "aircraft": {
       "name": "Boeing 777-300ER",
       "icao": "B77W",
-      "registration": ""
+      "registration": "A6-ETN"
     },
     "seatNumber": "42K",
     "seatType": "1",
@@ -4311,7 +4311,7 @@
     "aircraft": {
       "name": "Airbus A330-300",
       "icao": "A333",
-      "registration": ""
+      "registration": "HB-JHM"
     },
     "seatNumber": "",
     "seatType": "1",
@@ -4501,8 +4501,8 @@
       "icao": "DLH"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
+      "name": "Bombardier CRJ-900",
+      "icao": "CRJ9",
       "registration": "D-ACNG"
     },
     "seatNumber": "23F",
@@ -4565,9 +4565,9 @@
       "icao": "KLM"
     },
     "aircraft": {
-      "name": "Boeing 737-800",
-      "icao": "B738",
-      "registration": ""
+      "name": "Boeing 737-700",
+      "icao": "B737",
+      "registration": "PH-BGW"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -4629,8 +4629,8 @@
       "icao": "EZY"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
+      "name": "Airbus A319-100",
+      "icao": "A319",
       "registration": "OE-LKK"
     },
     "seatNumber": "2A",
@@ -4661,9 +4661,9 @@
       "icao": "DLH"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Airbus A380-800",
+      "icao": "A388",
+      "registration": "D-AIMM"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -4695,7 +4695,7 @@
     "aircraft": {
       "name": "Airbus A320-200",
       "icao": "A320",
-      "registration": ""
+      "registration": "G-EUUI"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -4725,9 +4725,9 @@
       "icao": "ANZ"
     },
     "aircraft": {
-      "name": "Boeing 777-300",
-      "icao": "B773",
-      "registration": ""
+      "name": "Boeing 777-300ER",
+      "icao": "B77W",
+      "registration": "ZK-OKN"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -4757,9 +4757,9 @@
       "icao": "ANZ"
     },
     "aircraft": {
-      "name": "Boeing 777-300",
-      "icao": "B773",
-      "registration": ""
+      "name": "Boeing 777-300ER",
+      "icao": "B77W",
+      "registration": "ZK-OKN"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -4791,7 +4791,7 @@
     "aircraft": {
       "name": "Airbus A320-200",
       "icao": "A320",
-      "registration": ""
+      "registration": "G-EUUF"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -4853,9 +4853,9 @@
       "icao": "AUA"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Fokker 100",
+      "icao": "F100",
+      "registration": "OE-LVE"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -4885,9 +4885,9 @@
       "icao": "AUA"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Airbus A321-200",
+      "icao": "A321",
+      "registration": "OE-LBE"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -4917,9 +4917,9 @@
       "icao": "BAW"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Airbus A319",
+      "icao": "A319",
+      "registration": "G-EUPM"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -4951,7 +4951,7 @@
     "aircraft": {
       "name": "Boeing 777-300ER",
       "icao": "B77W",
-      "registration": ""
+      "registration": "N720AN"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -4981,9 +4981,9 @@
       "icao": "VRD"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Airbus A320-200",
+      "icao": "A320",
+      "registration": "N849VA"
     },
     "seatNumber": "18B",
     "seatType": "2",
@@ -5013,9 +5013,9 @@
       "icao": "VRD"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Airbus A320-200",
+      "icao": "A320",
+      "registration": "N638VA"
     },
     "seatNumber": "21C",
     "seatType": "3",
@@ -5077,9 +5077,9 @@
       "icao": "IBE"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Airbus A320-200",
+      "icao": "A320",
+      "registration": "EC-JFG"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -5175,7 +5175,7 @@
     "aircraft": {
       "name": "Boeing 737-800",
       "icao": "B738",
-      "registration": ""
+      "registration": "PH-BGB"
     },
     "seatNumber": "",
     "seatType": "0",
@@ -5205,9 +5205,9 @@
       "icao": "EZY"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Airbus A319",
+      "icao": "A319",
+      "registration": "G-EZAZ"
     },
     "seatNumber": "22A",
     "seatType": "1",
@@ -5237,9 +5237,9 @@
       "icao": "EZY"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Airbus A319",
+      "icao": "A319",
+      "registration": "G-EZFK"
     },
     "seatNumber": "20A",
     "seatType": "1",
@@ -5717,8 +5717,8 @@
       "icao": "EZY"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
+      "name": "Airbus A320-200",
+      "icao": "A320",
       "registration": "G-EZUO"
     },
     "seatNumber": "2F",
@@ -6165,9 +6165,9 @@
       "icao": "EZY"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Airbus A320-200",
+      "icao": "A320",
+      "registration": "G-EZOM"
     },
     "seatNumber": "23A",
     "seatType": "1",
@@ -6199,7 +6199,7 @@
     "aircraft": {
       "name": "Boeing 737-800",
       "icao": "B738",
-      "registration": ""
+      "registration": "PH-BXM"
     },
     "seatNumber": "24F",
     "seatType": "1",
@@ -6357,8 +6357,8 @@
       "icao": "DLH"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
+      "name": "Embraer ERJ-190",
+      "icao": "E190",
       "registration": ""
     },
     "seatNumber": "",
@@ -6423,7 +6423,7 @@
     "aircraft": {
       "name": "Bombardier CRJ-900",
       "icao": "CRJ9",
-      "registration": ""
+      "registration": "D-ACND"
     },
     "seatNumber": "",
     "seatType": "1",
@@ -6453,8 +6453,8 @@
       "icao": "DLH"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
+      "name": "Airbus A320-200",
+      "icao": "A320",
       "registration": ""
     },
     "seatNumber": "",
@@ -6581,9 +6581,9 @@
       "icao": "DLH"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Boeing 747-8",
+      "icao": "B748",
+      "registration": "D-ABYQ"
     },
     "seatNumber": "",
     "seatType": "1",
@@ -6615,7 +6615,7 @@
     "aircraft": {
       "name": "Bombardier CRJ-900",
       "icao": "CRJ9",
-      "registration": ""
+      "registration": "D-ACNB"
     },
     "seatNumber": "",
     "seatType": "1",
@@ -6837,9 +6837,9 @@
       "icao": "DLH"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
-      "registration": ""
+      "name": "Airbus A380-800",
+      "icao": "A388",
+      "registration": "D-AIMH"
     },
     "seatNumber": "",
     "seatType": "2",
@@ -7063,7 +7063,7 @@
     "aircraft": {
       "name": "Boeing 737-800",
       "icao": "B738",
-      "registration": ""
+      "registration": "EI-EBM"
     },
     "seatNumber": "",
     "seatType": "1",
@@ -7159,7 +7159,7 @@
     "aircraft": {
       "name": "Airbus A320-200",
       "icao": "A320",
-      "registration": ""
+      "registration": "HB-JLP"
     },
     "seatNumber": "",
     "seatType": "1",
@@ -7191,7 +7191,7 @@
     "aircraft": {
       "name": "Airbus A321",
       "icao": "A321",
-      "registration": ""
+      "registration": "HB-IOL"
     },
     "seatNumber": "",
     "seatType": "1",
@@ -7221,9 +7221,9 @@
       "icao": "SWR"
     },
     "aircraft": {
-      "name": "Airbus A321-200",
+      "name": "Airbus A321-100",
       "icao": "A321",
-      "registration": ""
+      "registration": "HB-IOD"
     },
     "seatNumber": "",
     "seatType": "1",
@@ -7255,7 +7255,7 @@
     "aircraft": {
       "name": "BAE Systems Avro RJ100",
       "icao": "RJ1H",
-      "registration": ""
+      "registration": "HB-IYT"
     },
     "seatNumber": "",
     "seatType": "1",
@@ -7287,7 +7287,7 @@
     "aircraft": {
       "name": "BAE Systems Avro RJ100",
       "icao": "RJ1H",
-      "registration": ""
+      "registration": "HB-IXO"
     },
     "seatNumber": "",
     "seatType": "1",
@@ -7317,8 +7317,8 @@
       "icao": "SWR"
     },
     "aircraft": {
-      "name": "",
-      "icao": "",
+      "name": "Airbus A319",
+      "icao": "A319",
       "registration": ""
     },
     "seatNumber": "",
@@ -7349,9 +7349,9 @@
       "icao": "SWR"
     },
     "aircraft": {
-      "name": "Embraer ERJ-190",
-      "icao": "E190",
-      "registration": ""
+      "name": "Airbus A320-200",
+      "icao": "A320",
+      "registration": "HB-IJQ"
     },
     "seatNumber": "",
     "seatType": "1",
@@ -7383,7 +7383,7 @@
     "aircraft": {
       "name": "BAE Systems Avro RJ100",
       "icao": "RJ1H",
-      "registration": ""
+      "registration": "HB-IYU"
     },
     "seatNumber": "",
     "seatType": "1",
