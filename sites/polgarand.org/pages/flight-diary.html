@@ -16,6 +16,7 @@ css: 'flight-diary.scss'
                 <th>To</th>
                 <th>Aircraft</th>
                 <th>Registration</th>
+                <th>Seat</th>
             </tr>
             {% for flight in data.flights %}
             <tr>
@@ -25,6 +26,7 @@ css: 'flight-diary.scss'
                 <td>{% if flight.to.countryCode %}<img src="https://cdn.polgarand.org/flags/15x10/{{flight.to.countryCode}}.gif" class="country-flag pixelated-2x" width="15" height="10" alt="{{flight.to.countryCode}} flag"> {% endif %}{{flight.to.name}}</td>
                 <td>{{flight.aircraft.name}}</td>
                 <td>{% if flight.aircraft.registration %}<a href="https://www.jetphotos.com/registration/{{flight.aircraft.registration}}" target="_blank">{{flight.aircraft.registration}}</a>{% endif %}</td>
+                <td>{{flight.seatNumber}}</td>
             </tr>
             {% endfor %}
         </table>
