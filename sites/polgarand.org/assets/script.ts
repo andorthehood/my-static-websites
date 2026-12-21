@@ -84,9 +84,13 @@ async function loadContent(json, fetchUrl?: string) {
 async function navigateToJson(json, fetchUrl?: string) {
 	const currentNavigation = ++navigationId;
 	resetUiState();
-	showLoadingState();
-	// Give users at least a second to enjoy the cool loading animation.
-	const minimumLoadingTime = new Promise(resolve => setTimeout(resolve, 1000));
+	const isCached = pageCache.has(json);
+	let minimumLoadingTime = Promise.resolve();
+	if (!isCached) {
+		showLoadingState();
+		// Give users at least a second to enjoy the cool loading animation.
+		minimumLoadingTime = new Promise<void>(resolve => setTimeout(resolve, 1000));
+	}
 	const data = await loadContent(json, fetchUrl);
 	if (currentNavigation !== navigationId) return;
 
