@@ -7,8 +7,13 @@ location: 'Zandvoort, Netherlands'
 
 <p>Sometimes I like to quote people more accomplished than I am, if only to show that it's not just me.</p>
 
-<ul>
+<ul class="list-with-icon quotes-list">
     {% for quote in data.quotes %}
-        <li>“{{ quote.quote }}“<br />― {{ quote.author }} ({{ quote.year }})</li>
+        <li>
+            <a href="{{ quote.portrait_source }}" title="{{ quote.portrait_credit }}" target="_blank">
+                <img src="https://cdn.polgarand.org/portraits/48x48/{{ quote.portrait }}" alt="Portrait source for {{ quote.author }}" width="48" height="48" class="pixelated-2x" loading="lazy" />
+            </a>
+            “{{ quote.quote }}”<br />― {{ quote.author }} ({{ quote.year }})
+        </li>
     {% endfor %}
 </ul>

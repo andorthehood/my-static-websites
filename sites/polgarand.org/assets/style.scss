@@ -230,8 +230,13 @@ h3 {
 	background-color: #cc9;
 }
 
-.pixelated {
+.pixelated,
+.pixelated-2x {
 	image-rendering: pixelated;
+}
+
+.pixelated-2x {
+	zoom: 2;
 }
 
 .list-with-icon {
@@ -245,5 +250,12 @@ h3 {
 	li {
 		position: relative;
 		padding: 0 0 20px 84px;
+	}
+}
+
+.list-with-icon.quotes-list {
+	li {
+		min-height: 96px;
+		padding-left: 116px;
 	}
 }

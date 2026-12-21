@@ -10,8 +10,8 @@ location: 'Zandvoort, Netherlands'
 <ul class="list-with-icon">
     {% for concept in data.concepts %}
     <li>
-        <img src="https://cdn.polgarand.org/windows/32x32/{{ concept.image }}" alt="{{ concept.name }}" width="64px"
-            height="64px" class="pixelated" />
+        <img src="https://cdn.polgarand.org/windows/32x32/{{ concept.image }}" alt="{{ concept.name }}" width="32"
+            height="32" class="pixelated-2x" />
         <a target="_blank" href="{{ concept.url }}">
             {{ concept.name }}
         </a><br />

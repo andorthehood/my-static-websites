@@ -2,151 +2,249 @@
   {
     "quote": "L’homme est bien insensé : Il ne sçauroit forger un ciron, et forge des Dieux à douzaines.",
     "author": "Michel de Montaigne",
-    "year": 1595
+    "year": 1595,
+    "portrait": "michel-de-montaigne-aea670a52ba3.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Michel_de_Montaigne,_circa_unknown.jpg",
+    "portrait_credit": "Unknown author. Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "It has, I believe, been often remarked, that a hen is only an egg’s way of making another egg.",
     "author": "Samuel Butler",
-    "year": 1877
+    "year": 1877,
+    "portrait": "samuel-butler-d2aefaa9014f.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Samuel_Butler_by_Charles_Gogin.jpg",
+    "portrait_credit": "Charles Gogin (died 1931). Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "Der Vortheil des schlechten Gedächtnisses ist, dass man die selben guten Dinge mehrere Male zum Ersten Male geniesst.",
     "author": "Friedrich Nietzsche",
-    "year": 1878
+    "year": 1878,
+    "portrait": "friedrich-nietzsche-1b6371d45837.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Nietzsche187a.jpg",
+    "portrait_credit": "Friedrich Hermann Hartmann. Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "It is the spectator, and not life, that art really mirrors.",
     "author": "Oscar Wilde",
-    "year": 1891
+    "year": 1891,
+    "portrait": "oscar-wilde-31a17dd71499.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Oscar_Wilde_by_Napoleon_Sarony._Three-quarter-length_photograph,_seated_(cropped).jpg",
+    "portrait_credit": "Napoleon Sarony / Adam Cuerden. Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "We do not know enough about the unknown to know that it is unknowable.",
     "author": "G. K. Chesterton",
-    "year": 1910
+    "year": 1910,
+    "portrait": "g-k-chesterton-444e0dd27015.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Gilbert_Chesterton.jpg",
+    "portrait_credit": "Ernest Herbert Mills. Public domain. Cropped and converted to grayscale."
+  },
+  {
+    "quote": "Olyan pechem van, hogyha milliárdos pályadíjat tűznének ki a legpechesebb ember számára a világon - azt se én nyerném meg.",
+    "author": "Karinthy Frigyes",
+    "year": 1927,
+    "portrait": "karinthy-frigyes-5234b78bb2e1.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Karinthy_Frigyes_c_1930.jpeg",
+    "portrait_credit": "unknown. Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "I have forced myself to contradict myself in order to avoid conforming to my own taste.",
     "author": "Marcel Duchamp",
-    "year": 1945
+    "year": 1945,
+    "portrait": "marcel-duchamp-72b603a037af.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Marcel_Duchamp_01.jpg",
+    "portrait_credit": "Unknown author. Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "… los Colegios de Cartógrafos levantaron un Mapa del Imperio, que tenía el Tamaño del Imperio y coincidía puntualmente con él.",
     "author": "Jorge Luis Borges",
-    "year": 1946
+    "year": 1946,
+    "portrait": "jorge-luis-borges-a86f05d94589.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Jorge_Luis_Borges_1951,_by_Grete_Stern_(full).jpg",
+    "portrait_credit": "Grete Stern. Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "… I was once assured by a fisherman that ‘fishes have no sense nor feeling’. I failed to find out how he had acquired this knowledge.",
     "author": "Bertrand Russell",
-    "year": 1948
+    "year": 1948,
+    "portrait": "bertrand-russell-5ce02b103b71.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Bertrand_Russell_in_1936.jpg",
+    "portrait_credit": "Bassano Ltd. Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "Instead of arguing continually over this point it is usual to have the polite convention that everyone thinks.",
     "author": "Alan Turing",
-    "year": 1950
+    "year": 1950,
+    "portrait": "alan-turing-155c2a114cad.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Alan_turing_header.jpg",
+    "portrait_credit": "Elliott & Fry. Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "Wenn ein Löwe sprechen könnte, wir könnten ihn nicht verstehen.",
     "author": "Ludwig Wittgenstein",
-    "year": 1953
+    "year": 1953,
+    "portrait": "ludwig-wittgenstein-ae1223595de4.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Ludwig_Wittgenstein_1929.jpg",
+    "portrait_credit": "Moritz Nähr. Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "… what we observe is not nature in itself but nature exposed to our method of questioning.",
     "author": "Werner Heisenberg",
-    "year": 1958
+    "year": 1958,
+    "portrait": "werner-heisenberg-2d45be0c32fe.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Werner_Heisenberg_Portrait_(3x4_cropped).jpg",
+    "portrait_credit": "Unknown author. CC BY-SA 3.0 de. Cropped and converted to grayscale."
   },
   {
     "quote": "The world is given to me only once, not one existing and one perceived. Subject and object are only one.",
     "author": "Erwin Schrödinger",
-    "year": 1958
+    "year": 1958,
+    "portrait": "erwin-schrodinger-b4974d94f2b4.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Erwin_Schr%C3%B6dinger_-_Narodowe_Archiwum_Cyfrowe_(1-E-939).jpg",
+    "portrait_credit": "Unknown author. Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "Nature uses only the longest threads to weave her patterns, so each small piece of her fabric reveals the organization of the entire tapestry.",
     "author": "Richard Feynman",
-    "year": 1964
+    "year": 1964,
+    "portrait": "richard-feynman-af3952201a39.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Richard_Feynman_1959_(cropped).png",
+    "portrait_credit": "Unknown author. Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "Once, men turned their thinking over to machines in the hope that this would set them free. But that only permitted other men with machines to enslave them.",
     "author": "Frank Herbert",
-    "year": 1965
+    "year": 1965,
+    "portrait": "frank-herbert-be0d0d25f672.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Frank_Herbert_1984_(square).jpg",
+    "portrait_credit": "Unknown photographer. Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "… weil dann eben auch diese Äußerung geträumt ist, ja auch das, daß diese Worte eine Bedeutung haben.",
     "author": "Ludwig Wittgenstein",
-    "year": 1969
+    "year": 1969,
+    "portrait": "ludwig-wittgenstein-ae1223595de4.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Ludwig_Wittgenstein_1929.jpg",
+    "portrait_credit": "Moritz Nähr. Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "… I photograph to find out what something will look like photographed.",
     "author": "Garry Winogrand",
-    "year": 1970
+    "year": 1970,
+    "portrait": "garry-winogrand-374ca00cb0f1.png",
+    "portrait_source": "https://en.wikipedia.org/wiki/File:Garry_Winogrand-crop.jpg",
+    "portrait_credit": "Attributed to Judith Teller (via SFFILM). Non-free source image. Cropped and converted to grayscale."
   },
   {
     "quote": "Reality is that which, when you stop believing in it, doesn't go away.",
     "author": "Philip K. Dick",
-    "year": 1972
+    "year": 1972,
+    "portrait": "philip-k-dick-6e3e7e916c3d.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Philip_K_Dick_in_early_1960s_Arthur_Knight_(3x4_cropped).jpg",
+    "portrait_credit": "Arthur Knight (photographer). Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "I never have taken a picture I’ve intended. They’re always better or worse.",
     "author": "Diane Arbus",
-    "year": 1972
+    "year": 1972,
+    "portrait": "diane-arbus-935f21dde811.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Diane_Nemerov_circa_1941.jpg",
+    "portrait_credit": "Unknown author. Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "Time eventually positions most photographs, even the very amateurish, at the level of art.",
     "author": "Susan Sontag",
-    "year": 1973
+    "year": 1973,
+    "portrait": "susan-sontag-ceab102de6d1.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Susan_Sontag_1979_%C2%A9Lynn_Gilbert_(headshot).jpg",
+    "portrait_credit": "Lynn Gilbert. CC BY-SA 4.0. Cropped and converted to grayscale."
   },
   {
     "quote": "If you wish to make an apple pie from scratch, you must first invent the universe.",
     "author": "Carl Sagan",
-    "year": 1980
+    "year": 1980,
+    "portrait": "carl-sagan-1ef8dcc213d1.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Carl_Sagan_Planetary_Society.JPG",
+    "portrait_credit": "NASA/JPL. Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "Because we do not understand the brain very well we are constantly tempted to use the latest technology as a model for trying to understand it. In my childhood we were always assured that the brain was a telephone switchboard. ('What else could it be?') I was amused to see that Sherrington, the great British neuroscientist, thought that the brain worked like a telegraph system. Freud often compared the brain to hydraulic and electro-magnetic systems. Leibniz compared it to a mill, and I am told some of the ancient Greeks thought the brain functions like a catapult. At present, obviously, the metaphor is the digital computer.",
     "author": "John R. Searle, Minds, Brains and Science, p. 44",
-    "year": 1984
+    "year": 1984,
+    "portrait": "john-searle-96754ed4cea6.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:John_Searle_speaking_at_Google_4_(cropped).jpg",
+    "portrait_credit": "FranksValli. CC BY-SA 4.0. Cropped and converted to grayscale."
   },
   {
     "quote": "I used to think I couldn’t lose anyone if I photographed them enough. … In fact, they show me how much I’ve lost.",
     "author": "Nan Goldin",
-    "year": 1990
+    "year": 1990,
+    "portrait": "nan-goldin-40a72d12b35b.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Nan_Goldin_Portrait.png",
+    "portrait_credit": "Hazzzzzzi. CC BY-SA 4.0. Cropped and converted to grayscale."
   },
   {
     "quote": "Whatever you now find weird, ugly, uncomfortable and nasty about a new medium will surely become its signature.",
     "author": "Brian Eno",
-    "year": 1995
+    "year": 1995,
+    "portrait": "brian-eno-8f855dc52d70.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Brian_Eno_2015.png",
+    "portrait_credit": "How We Get To Next. CC BY 3.0. Cropped and converted to grayscale."
   },
   {
     "quote": "What’s really going to bake your noodle later on is, would you still have broken it if I hadn’t said anything?",
     "author": "The Oracle, The Matrix",
-    "year": 1999
+    "year": 1999,
+    "portrait": "the-oracle-df15950df30d.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Gloria_Foster_1970.JPG",
+    "portrait_credit": "Gloria Foster (the Oracle). ABC Television. Public domain. Cropped and converted to grayscale."
   },
   {
     "quote": "I usually work in a direction until I know how to do it, then I stop.",
     "author": "Robert Rauschenberg",
-    "year": 2000
+    "year": 2000,
+    "portrait": "robert-rauschenberg-cb485a71fba7.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Robert_Rauschenberg_1999.jpg",
+    "portrait_credit": "Fvlcrvm. CC BY-SA 3.0. Cropped and converted to grayscale."
   },
   {
     "quote": "Nostalgia is truly one of the great human weaknesses. Second only to the neck.",
     "author": "Dwight Schrute, The Office, “The Farm” (Season 9, Episode 17)",
-    "year": 2013
+    "year": 2013,
+    "portrait": "dwight-schrute-d057a227862f.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Rainn_Wilson_2009_cropped.jpg",
+    "portrait_credit": "Rainn Wilson (Dwight Schrute). Rainn_Wilson_2009.jpg: Kristin Dos Santos derivative work: Beao. CC BY-SA 2.0. Cropped and converted to grayscale."
   },
   {
     "quote": "… there can be no general shortcut to history; to find how it plays out, one effectively just has to live through it…",
     "author": "Stephen Wolfram",
-    "year": 2018
+    "year": 2018,
+    "portrait": "stephen-wolfram-f4b2a5907a65.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Stephen_Wolfram_PR_(cropped).jpg",
+    "portrait_credit": "Stephen Wolfram's PR team/Stephen Faust. CC BY-SA 3.0. Cropped and converted to grayscale."
   },
   {
     "quote": "God is the name of the blanket we throw over the mystery to give it shape.",
     "author": "Barry Taylor (AC/DC's road manager)",
-    "year": 2019
+    "year": 2019,
+    "portrait": "barry-taylor-13391f950fa1.png",
+    "portrait_source": "https://www.stevehackman.net/episode-076-religion-theology-and-culture-with-barry-taylor-part-1/",
+    "portrait_credit": "Beyond the Pale. License not specified. Cropped and converted to grayscale."
   },
   {
     "quote": "… we could ‘perceive the whole of the future in one gulp’ and we wouldn’t need a notion of time at all.",
     "author": "Stephen Wolfram",
-    "year": 2024
+    "year": 2024,
+    "portrait": "stephen-wolfram-f4b2a5907a65.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Stephen_Wolfram_PR_(cropped).jpg",
+    "portrait_credit": "Stephen Wolfram's PR team/Stephen Faust. CC BY-SA 3.0. Cropped and converted to grayscale."
   },
   {
     "quote": "So in a sense the very notion that we can usefully talk about objective reality is a consequence of there being many similar observers.",
     "author": "Stephen Wolfram",
-    "year": 2026
+    "year": 2026,
+    "portrait": "stephen-wolfram-f4b2a5907a65.png",
+    "portrait_source": "https://commons.wikimedia.org/wiki/File:Stephen_Wolfram_PR_(cropped).jpg",
+    "portrait_credit": "Stephen Wolfram's PR team/Stephen Faust. CC BY-SA 3.0. Cropped and converted to grayscale."
   }
 ]

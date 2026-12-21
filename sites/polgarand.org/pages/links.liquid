@@ -11,7 +11,7 @@ css: 'google.scss'
     <li>
         <span class="title"><img
                 src="{% if link.favicon %}https://cdn.polgarand.org/favicons/{{link.favicon}}{% else %}https://cdn.polgarand.org/windows/16x16/html.gif{% endif %}"
-                class="favicon pixelated" loading="lazy" alt="" />
+                class="favicon pixelated-2x" width="16" height="16" loading="lazy" alt="" />
             <a href="{{link.url}}" target="_blank">{{link.title}}</a>
         </span>
         {% if link.description %}
