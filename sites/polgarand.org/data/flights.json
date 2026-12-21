@@ -68,6 +68,40 @@
     "note": ""
   },
   {
+    "date": "2026-03-07",
+    "flightNumber": "FR688",
+    "from": {
+      "name": "Eindhoven / Eindhoven",
+      "iata": "EIN",
+      "icao": "EHEH",
+      "countryCode": "nl"
+    },
+    "to": {
+      "name": "Vienna / Schwechat",
+      "iata": "VIE",
+      "icao": "LOWW",
+      "countryCode": "at"
+    },
+    "depTime": "11:05:00",
+    "arrTime": "12:45:00",
+    "duration": "01:40:00",
+    "airline": {
+      "name": "Ryanair",
+      "iata": "FR",
+      "icao": "RYR"
+    },
+    "aircraft": {
+      "name": "Airbus A320-200",
+      "icao": "A320",
+      "registration": "9H-LOB"
+    },
+    "seatNumber": "",
+    "seatType": "0",
+    "flightClass": "1",
+    "flightReason": "0",
+    "note": "Operated by Lauda Europe"
+  },
+  {
     "date": "2025-12-13",
     "flightNumber": "KL1780",
     "from": {
@@ -932,9 +966,9 @@
       "icao": "EGKK",
       "countryCode": "gb"
     },
-    "depTime": "18:55:00",
-    "arrTime": "20:30:00",
-    "duration": "02:35:00",
+    "depTime": "12:45:00",
+    "arrTime": "14:35:00",
+    "duration": "02:50:00",
     "airline": {
       "name": "Easyjet",
       "iata": "U2",
@@ -1153,6 +1187,40 @@
     "seatType": "1",
     "flightClass": "1",
     "flightReason": "1",
+    "note": ""
+  },
+  {
+    "date": "2024-07-31",
+    "flightNumber": "KL1906",
+    "from": {
+      "name": "Vienna / Schwechat",
+      "iata": "VIE",
+      "icao": "LOWW",
+      "countryCode": "at"
+    },
+    "to": {
+      "name": "Amsterdam / Schiphol",
+      "iata": "AMS",
+      "icao": "EHAM",
+      "countryCode": "nl"
+    },
+    "depTime": "20:10:00",
+    "arrTime": "21:45:00",
+    "duration": "01:35:00",
+    "airline": {
+      "name": "KLM Royal Dutch Airlines",
+      "iata": "KL",
+      "icao": "KLM"
+    },
+    "aircraft": {
+      "name": "Boeing 737-900",
+      "icao": "B739",
+      "registration": "PH-BXS"
+    },
+    "seatNumber": "",
+    "seatType": "0",
+    "flightClass": "1",
+    "flightReason": "0",
     "note": ""
   },
   {
@@ -1802,6 +1870,108 @@
     "note": ""
   },
   {
+    "date": "2023-11-05",
+    "flightNumber": "OS377",
+    "from": {
+      "name": "Vienna / Schwechat",
+      "iata": "VIE",
+      "icao": "LOWW",
+      "countryCode": "at"
+    },
+    "to": {
+      "name": "Amsterdam / Schiphol",
+      "iata": "AMS",
+      "icao": "EHAM",
+      "countryCode": "nl"
+    },
+    "depTime": "20:20:00",
+    "arrTime": "22:15:00",
+    "duration": "01:55:00",
+    "airline": {
+      "name": "Austrian Airlines",
+      "iata": "OS",
+      "icao": "AUA"
+    },
+    "aircraft": {
+      "name": "Airbus A320-200",
+      "icao": "A320",
+      "registration": "OE-LBK"
+    },
+    "seatNumber": "11D",
+    "seatType": "3",
+    "flightClass": "1",
+    "flightReason": "0",
+    "note": ""
+  },
+  {
+    "date": "2023-11-02",
+    "flightNumber": "OS376",
+    "from": {
+      "name": "Amsterdam / Schiphol",
+      "iata": "AMS",
+      "icao": "EHAM",
+      "countryCode": "nl"
+    },
+    "to": {
+      "name": "Vienna / Schwechat",
+      "iata": "VIE",
+      "icao": "LOWW",
+      "countryCode": "at"
+    },
+    "depTime": "20:00:00",
+    "arrTime": "21:50:00",
+    "duration": "01:50:00",
+    "airline": {
+      "name": "Austrian Airlines",
+      "iata": "OS",
+      "icao": "AUA"
+    },
+    "aircraft": {
+      "name": "Airbus A320-200",
+      "icao": "A320",
+      "registration": "OE-LXB"
+    },
+    "seatNumber": "",
+    "seatType": "0",
+    "flightClass": "1",
+    "flightReason": "0",
+    "note": ""
+  },
+  {
+    "date": "2023-09-25",
+    "flightNumber": "KL1980",
+    "from": {
+      "name": "Budapest / Franz Liszt International",
+      "iata": "BUD",
+      "icao": "LHBP",
+      "countryCode": "hu"
+    },
+    "to": {
+      "name": "Amsterdam / Schiphol",
+      "iata": "AMS",
+      "icao": "EHAM",
+      "countryCode": "nl"
+    },
+    "depTime": "19:15:00",
+    "arrTime": "21:00:00",
+    "duration": "01:45:00",
+    "airline": {
+      "name": "KLM Royal Dutch Airlines",
+      "iata": "KL",
+      "icao": "KLM"
+    },
+    "aircraft": {
+      "name": "Embraer E195-E2",
+      "icao": "E295",
+      "registration": "PH-NXO"
+    },
+    "seatNumber": "",
+    "seatType": "0",
+    "flightClass": "1",
+    "flightReason": "0",
+    "note": ""
+  },
+  {
     "date": "2023-09-07",
     "flightNumber": "OS374",
     "from": {
@@ -2054,8 +2224,8 @@
       "icao": "LEAM",
       "countryCode": "es"
     },
-    "depTime": "11:10:00",
-    "arrTime": "12:45:00",
+    "depTime": "15:30:00",
+    "arrTime": "17:05:00",
     "duration": "01:35:00",
     "airline": {
       "name": "Vueling Airlines",
@@ -2754,6 +2924,40 @@
     "note": ""
   },
   {
+    "date": "2022-05-13",
+    "flightNumber": "U24566",
+    "from": {
+      "name": "Amsterdam / Schiphol",
+      "iata": "AMS",
+      "icao": "EHAM",
+      "countryCode": "nl"
+    },
+    "to": {
+      "name": "Berlin / Brandenburg",
+      "iata": "BER",
+      "icao": "EDDB",
+      "countryCode": "de"
+    },
+    "depTime": "18:05:00",
+    "arrTime": "19:30:00",
+    "duration": "01:25:00",
+    "airline": {
+      "name": "Easyjet",
+      "iata": "U2",
+      "icao": "EZY"
+    },
+    "aircraft": {
+      "name": "Airbus A320-200",
+      "icao": "A320",
+      "registration": "OE-IZD"
+    },
+    "seatNumber": "",
+    "seatType": "0",
+    "flightClass": "1",
+    "flightReason": "0",
+    "note": ""
+  },
+  {
     "date": "2022-04-19",
     "flightNumber": "KL1290",
     "from": {
@@ -3346,9 +3550,9 @@
       "icao": "LSZH",
       "countryCode": "ch"
     },
-    "depTime": "00:00:00",
-    "arrTime": "00:00:00",
-    "duration": "01:11:00",
+    "depTime": "14:36:00",
+    "arrTime": "15:43:00",
+    "duration": "01:07:00",
     "airline": {
       "name": "Swiss European Airlines",
       "iata": "LX",
@@ -3380,8 +3584,8 @@
       "icao": "LIRF",
       "countryCode": "it"
     },
-    "depTime": "00:00:00",
-    "arrTime": "00:00:00",
+    "depTime": "13:22:00",
+    "arrTime": "14:33:00",
     "duration": "01:11:00",
     "airline": {
       "name": "Swiss European Airlines",
@@ -5645,6 +5849,40 @@
   },
   {
     "date": "2018-05-06",
+    "flightNumber": "KL868",
+    "from": {
+      "name": "Osaka / Kansai",
+      "iata": "KIX",
+      "icao": "RJBB",
+      "countryCode": "jp"
+    },
+    "to": {
+      "name": "Amsterdam / Schiphol",
+      "iata": "AMS",
+      "icao": "EHAM",
+      "countryCode": "nl"
+    },
+    "depTime": "11:00:00",
+    "arrTime": "15:00:00",
+    "duration": "12:00:00",
+    "airline": {
+      "name": "KLM Royal Dutch Airlines",
+      "iata": "KL",
+      "icao": "KLM"
+    },
+    "aircraft": {
+      "name": "Boeing 787-9",
+      "icao": "B789",
+      "registration": "PH-BHI"
+    },
+    "seatNumber": "",
+    "seatType": "1",
+    "flightClass": "1",
+    "flightReason": "1",
+    "note": ""
+  },
+  {
+    "date": "2018-05-06",
     "flightNumber": "NH93",
     "from": {
       "name": "Tokyo / Haneda",
@@ -5667,8 +5905,8 @@
       "icao": "ANA"
     },
     "aircraft": {
-      "name": "Boeing 737",
-      "icao": "B73X",
+      "name": "Airbus A320neo",
+      "icao": "A20N",
       "registration": "JA213A"
     },
     "seatNumber": "",
@@ -5701,8 +5939,8 @@
       "icao": "KLM"
     },
     "aircraft": {
-      "name": "Boeing 777-200",
-      "icao": "B772",
+      "name": "Boeing 777-300ER",
+      "icao": "B77W",
       "registration": "PH-BVO"
     },
     "seatNumber": "38A",
@@ -5845,40 +6083,6 @@
     "seatType": "1",
     "flightClass": "1",
     "flightReason": "2",
-    "note": ""
-  },
-  {
-    "date": "2018-03-06",
-    "flightNumber": "KL868",
-    "from": {
-      "name": "Osaka / Kansai",
-      "iata": "KIX",
-      "icao": "RJBB",
-      "countryCode": "jp"
-    },
-    "to": {
-      "name": "Amsterdam / Schiphol",
-      "iata": "AMS",
-      "icao": "EHAM",
-      "countryCode": "nl"
-    },
-    "depTime": "11:00:00",
-    "arrTime": "15:00:00",
-    "duration": "12:00:00",
-    "airline": {
-      "name": "KLM Royal Dutch Airlines",
-      "iata": "KL",
-      "icao": "KLM"
-    },
-    "aircraft": {
-      "name": "Boeing 787-9",
-      "icao": "B789",
-      "registration": "PH-BHI"
-    },
-    "seatNumber": "",
-    "seatType": "1",
-    "flightClass": "1",
-    "flightReason": "1",
     "note": ""
   },
   {
