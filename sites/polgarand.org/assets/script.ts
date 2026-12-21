@@ -16,6 +16,13 @@ document.getElementById('button-reload').addEventListener('click', function () {
 });
 
 const pageCache = new Map();
+const loadingImages = [170, 169, 168, 167].map(number => {
+	const image = new Image();
+	image.alt = 'Loading...';
+	image.className = 'loading-image pixelated-2x';
+	image.src = 'https://cdn.polgarand.org/windows/shell32-avi/tshell32_' + number + '.gif';
+	return image;
+});
 
 function getJsonPath(path) {
 	return (path === '/' || path === '') ? '/index.json' : path + '.json';
@@ -29,7 +36,8 @@ function resetUiState() {
 function showLoadingState() {
 	const content = document.querySelector('.content');
 	if (content) {
-		content.innerHTML = 'Loading...';
+		const image = loadingImages[Math.floor(Math.random() * loadingImages.length)];
+		content.replaceChildren(image);
 	}
 }
 

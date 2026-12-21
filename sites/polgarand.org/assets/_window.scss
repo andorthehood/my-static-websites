@@ -186,6 +186,13 @@
         background: #ffffff;
         padding: 10px;
         user-select: text;
+
+        .loading-image {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+        }
     }
 }
 
