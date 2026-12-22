@@ -147,6 +147,17 @@ pub fn render_page(
     // Process template tags on content_with_layout for JSON (without main layout)
     let json_content = render("json", &content_with_layout, Some(includes))?;
 
+    // Apply the same HTML transforms as the full page before escaping the fragment.
+    let json_content = if Path::new(&file_name)
+        .extension()
+        .and_then(|ext| ext.to_str())
+        == Some("html")
+    {
+        transform_page("html", &json_content).into_owned()
+    } else {
+        json_content
+    };
+
     // Extract title from variables (use original_title which is preserved before site title combination)
     let page_title = variables.get("original_title");
 
@@ -266,6 +277,45 @@ mod tests {
         );
 
         assert!(result.is_err());
+    }
+
+    #[test]
+    fn navigation_content_matches_rendered_html() {
+        use json_parser::{parse_json, JsonValue};
+
+        let output = tempfile::tempdir().unwrap();
+        let directory = format!("{}/", output.path().display());
+        let variables = Variables::from([
+            ("file_type".into(), "html".into()),
+            ("original_title".into(), "Reviews".into()),
+            ("css".into(), "reviews.css".into()),
+        ]);
+        let body = concat!(
+            "<span role=\"img\">\n",
+            "    <img src=\"star.gif\" alt=\"\" />\n",
+            "    <img src=\"star.gif\" alt=\"\" />\n",
+            "</span>"
+        );
+
+        render_page(
+            body,
+            &directory,
+            "reviews",
+            "{{body}}",
+            &TemplateIncludes::new(),
+            &variables,
+            &SiteConfig::default(),
+        )
+        .unwrap();
+
+        let html = fs::read_to_string(output.path().join("reviews.html")).unwrap();
+        let json = fs::read_to_string(output.path().join("reviews.json")).unwrap();
+        let JsonValue::Object(json) = parse_json(&json).unwrap() else {
+            panic!("expected a navigation payload object");
+        };
+
+        assert!(html.contains("/><img"));
+        assert_eq!(json.get("content"), Some(&JsonValue::String(html)));
     }
 
     #[test]
