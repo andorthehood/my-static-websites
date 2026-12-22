@@ -81,5 +81,10 @@
 		"href": "/category/photos/page1",
 		"icon": "camera.gif",
 		"label": "Photos"
+	},
+	{
+		"href": "/lists/reviews",
+		"icon": "pizza.gif",
+		"label": "Reviews"
 	}
 ]
