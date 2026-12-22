@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Taste of Culture",
+    "address": "Korte Leidsedwarsstraat 139-141, 1017 PZ Amsterdam, Netherlands",
+    "website": "tasteofcultureamsterdam.nl",
+    "rating": 5,
+    "review": "Of all the Chinese restaurants I've been to in the West, this one comes closest to the experience of eating at a restaurant in China. Unlike many Asian restaurants in Europe, they don't tone down the flavours to suit European tastes. My only criticism is that they're too eager to squeeze as many customers in as possible. During peak hours, expect to wait up to an hour even with a reservation. The service is still warm and friendly, so we forgive them."
+  },
+  {
+    "name": "Piatti",
+    "address": "Boulevard Barnaart 23, 2041 KB Zandvoort, Netherlands",
+    "website": "piattibeach.com",
+    "rating": 5,
+    "review": "This is the only pizza restaurant in the area that has a wood-fired pizza oven (which I think is the only acceptable way to make pizza). They even have nice desserts that they make themselves (most restaurants here buy theirs from a wholesale dessert supplier). The quality of service is a bit inconsistent, especially in the summer when they hire extra staff, but the quality of the food makes up for it. Never go without a reservation, it will be full even in the stormiest weather."
+  },
+  {
+    "name": "Yemeni Mandi",
+    "address": "Markt 38, 6811 CJ Arnhem, Netherlands",
+    "website": "yemenimandi.nl",
+    "rating": 5,
+    "review": "My favourite thing about this place is actually the rice. They probably put it into the clay oven alongside the other stuff they cook in it, so it absorbs this smoky flavour that makes it worth eating on its own."
+  },
+  {
+    "name": "Rangla Punjab",
+    "address": "Korte Leidsedwarsstraat 139-141, 1017 PZ Amsterdam, Netherlands",
+    "website": "tasteofcultureamsterdam.nl",
+    "rating": 5,
+    "review": ""
+  }
+]

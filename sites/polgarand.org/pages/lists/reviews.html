@@ -1,0 +1,37 @@
+---
+layout: page
+title: 'Reviews'
+---
+<p>I stopped trusting online reviews when I saw that a restaurant that had opened just the day before already had over a hundred five-star reviews. I then started writing down my own reviews in preparation for a world in which we once again rely on personal recommendations.</p>
+<ul>
+    {% for review in data.reviews %}
+    <li>
+        {% if review.website %}
+        <a href="https://{{ review.website }}" target="_blank">{{ review.name }}</a>
+        {% else %}
+        {{ review.name }}
+        {% endif %}
+        <span role="img" aria-label="{{ review.rating }} out of 5 stars">
+            {% if review.rating != 0 %}
+                <img src="https://cdn.polgarand.org/windows/16x16/rating-star.gif" class="pixelated-2x" width="16" height="16" alt="" />
+                {% if review.rating != 1 %}
+                    <img src="https://cdn.polgarand.org/windows/16x16/rating-star.gif" class="pixelated-2x" width="16" height="16" alt="" />
+                    {% if review.rating != 2 %}
+                        <img src="https://cdn.polgarand.org/windows/16x16/rating-star.gif" class="pixelated-2x" width="16" height="16" alt="" />
+                        {% if review.rating != 3 %}
+                            <img src="https://cdn.polgarand.org/windows/16x16/rating-star.gif" class="pixelated-2x" width="16" height="16" alt="" />
+                            {% if review.rating != 4 %}
+                                <img src="https://cdn.polgarand.org/windows/16x16/rating-star.gif" class="pixelated-2x" width="16" height="16" alt="" />
+                            {% endif %}
+                        {% endif %}
+                    {% endif %}
+                {% endif %}
+            {% endif %}
+        </span><br />
+        {{ review.address }}
+        {% if review.review %}
+        <p>{{ review.review }}</p>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
