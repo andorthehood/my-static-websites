@@ -1,5 +1,11 @@
 [
     {
+        "url": "https://eieio.games/shellvetica",
+        "favicon": "eieio.games.png",
+        "title": "The Shellvetica Font Operating System",
+        "description": "a portable operating system that runs inside a font"
+    },
+    {
         "url": "https://bastardica.mitpit.com/",
         "favicon": "bastardica.mitpit.com.png?v=1",
         "title": "Bastardica",

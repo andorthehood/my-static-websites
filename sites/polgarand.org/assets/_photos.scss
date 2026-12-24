@@ -1,6 +1,6 @@
 .photos.grid {
     --grid-columns: 3;
-    --grid-gap: 10px;
+    --grid-gap: 5px;
 }
 
 .photos li {
@@ -15,6 +15,6 @@
 .photos img {
     display: block;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
 }
