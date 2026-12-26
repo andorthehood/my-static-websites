@@ -1,0 +1,26 @@
+---
+layout: page
+title: 'Inventory'
+css: 'tables.scss'
+---
+<p>This is an inventory of electronic components I have lying around, so friends can see what they could borrow or trade for. Feel free to ask before ordering something from the other side of the world. Last updated: 26-12-2026</p>
+<div class="scrollable-table">
+    <table>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Tags</th>
+            <th scope="col">Description</th>
+        </tr>
+        {% for item in data.inventory %}
+        <tr>
+            <th scope="row">{{ forloop.index }}</th>
+            <td>{{ item.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{% for tag in item.tags %}{{ tag }}{% unless forloop.last %}, {% endunless %}{% endfor %}</td>
+            <td class="inventory-description">{{ item.description }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
