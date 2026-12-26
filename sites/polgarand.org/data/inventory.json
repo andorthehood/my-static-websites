@@ -6,12 +6,6 @@
         "quantity": 2
     },
     {
-        "name": "Grove 125kHz RFID reader v1.0",
-        "description": "SS-113020002",
-        "tags": ["peripheral"],
-        "quantity": 1
-    },
-    {
         "name": "1N4002",
         "description": "Rectifier diode",
         "tags": ["diode"],
@@ -192,6 +186,12 @@
         "quantity": 1
     },
     {
+        "name": "Electrosmith Daisy Seed",
+        "description": "1 MB version with headers",
+        "tags": ["microcontroller"],
+        "quantity": 2
+    },
+    {
         "name": "Electrosmith STlink V3 Mini Debugger",
         "description": "",
         "tags": ["peripheral"],
@@ -216,6 +216,12 @@
         "quantity": 1
     },
     {
+        "name": "Grove 125kHz RFID reader v1.0",
+        "description": "SS-113020002",
+        "tags": ["peripheral"],
+        "quantity": 1
+    },
+    {
         "name": "Grove 2-channel SPDT relay SS-103020132",
         "description": "",
         "tags": ["relay"],
@@ -228,6 +234,12 @@
         "quantity": 2
     },
     {
+        "name": "HDMI-to-composite adapter",
+        "description": "Allekabels 1197716",
+        "tags": ["peripheral"],
+        "quantity": 1
+    },
+    {
         "name": "Hobbytronics USB Host v2.4",
         "description": "USB Host controller, vendor doesn't seem to exist anymore, would be nice to find datasheet for this, it has a PIC24FJ64GB002 microcontroller on it.",
         "tags": ["peripheral"],
@@ -237,7 +249,7 @@
         "name": "HP4067 16-channel analog multiplexer/demultiplexer",
         "description": "https://www.ti.com/lit/ds/symlink/cd74hc4067.pdf",
         "tags": ["multiplexer"],
-        "quantity": 4
+        "quantity": 6
     },
     {
         "name": "HS-85MG servo",
@@ -336,6 +348,18 @@
         "quantity": 10
     },
     {
+        "name": "P1 USB smart meter cable",
+        "description": "Cedel",
+        "tags": ["peripheral"],
+        "quantity": 1
+    },
+    {
+        "name": "Parallel-port screw-terminal adapter",
+        "description": "Allekabels 1192616",
+        "tags": ["connector"],
+        "quantity": 1
+    },
+    {
         "name": "Pirate Audio Line-out PIM-483",
         "description": "Audio line-out for Raspberry Pi",
         "tags": ["peripheral"],
@@ -390,6 +414,12 @@
         "quantity": 2
     },
     {
+        "name": "Raspberry Pi Zero camera adapter",
+        "description": "Kiwi Electronics KW-1794",
+        "tags": ["peripheral"],
+        "quantity": 1
+    },
+    {
         "name": "Raspberry Pi Zero WH",
         "description": "",
         "tags": ["microcontroller"],
@@ -430,6 +460,18 @@
         "description": "Philips Teletext Video Processor IC",
         "tags": ["peripheral"],
         "quantity": 2
+    },
+    {
+        "name": "Serial D-sub screw-terminal adapter 1162779",
+        "description": "Allekabels",
+        "tags": ["connector"],
+        "quantity": 1
+    },
+    {
+        "name": "Serial D-sub screw-terminal adapter 1221384",
+        "description": "Allekabels",
+        "tags": ["connector"],
+        "quantity": 1
     },
     {
         "name": "SparkFun FTDI Basic Breakout 5 V",
