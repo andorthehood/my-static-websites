@@ -1,13 +1,13 @@
 [
     {
-        "name": "0.96 inch OLED Display 128*64 blue SPI",
-        "description": "",
+        "name": "0.96 inch OLED display 128×64 SPI",
+        "description": "One blue and one white.",
         "tags": ["peripheral"],
         "quantity": 2
     },
     {
-        "name": "125kHz RFID reader v1.0",
-        "description": "Possibly the Grove 125 kHz RFID reader (SS-113020002). I still need to check the markings on the board.",
+        "name": "Grove 125kHz RFID reader v1.0",
+        "description": "SS-113020002",
         "tags": ["peripheral"],
         "quantity": 1
     },
@@ -18,8 +18,8 @@
         "quantity": 100
     },
     {
-        "name": "2.42 inch OLED Dispaly 128x64 IIC",
-        "description": "",
+        "name": "2.42 inch OLED display 128×64 I2C",
+        "description": "One green and one yellow.",
         "tags": ["peripheral"],
         "quantity": 2
     },
@@ -138,6 +138,12 @@
         "quantity": 4
     },
     {
+        "name": "BPW40",
+        "description": "Phototransistor",
+        "tags": ["sensor"],
+        "quantity": 1
+    },
+    {
         "name": "CD4011BE",
         "description": "Quad 2-input NAND gate",
         "tags": ["logic"],
@@ -186,9 +192,33 @@
         "quantity": 1
     },
     {
+        "name": "Electrosmith STlink V3 Mini Debugger",
+        "description": "",
+        "tags": ["peripheral"],
+        "quantity": 1
+    },
+    {
+        "name": "Flexible shaft coupler 5 mm to 8 mm",
+        "description": "For the NEMA 23 stepper motor",
+        "tags": ["motor"],
+        "quantity": 1
+    },
+    {
+        "name": "Flexible shaft coupler 8 mm to 8 mm",
+        "description": "For the NEMA 23 stepper motor",
+        "tags": ["motor"],
+        "quantity": 1
+    },
+    {
         "name": "FT232RL USB-to-TTL adapter",
         "description": "",
         "tags": ["peripheral"],
+        "quantity": 1
+    },
+    {
+        "name": "Grove 2-channel SPDT relay SS-103020132",
+        "description": "",
+        "tags": ["relay"],
         "quantity": 1
     },
     {
@@ -210,9 +240,27 @@
         "quantity": 4
     },
     {
+        "name": "HS-85MG servo",
+        "description": "",
+        "tags": ["motor"],
+        "quantity": 1
+    },
+    {
         "name": "Intersil 7141L2CJN 18-pin CDIP SRAM",
         "description": "",
         "tags": ["memory"],
+        "quantity": 1
+    },
+    {
+        "name": "IR LED 940 nm, 5 mm",
+        "description": "",
+        "tags": ["led"],
+        "quantity": 4
+    },
+    {
+        "name": "Laser receiver",
+        "description": "Unknown model",
+        "tags": ["sensor"],
         "quantity": 1
     },
     {
@@ -262,6 +310,12 @@
         "description": "",
         "tags": ["peripheral"],
         "quantity": 2
+    },
+    {
+        "name": "NEMA 23 mounting bracket, 57 mm",
+        "description": "Stepper motor bracket",
+        "tags": ["motor"],
+        "quantity": 1
     },
     {
         "name": "NEMA 23 stepper motor JK57HS76-2804-76A",
@@ -342,10 +396,28 @@
         "quantity": 1
     },
     {
+        "name": "Red laser diode 650 nm",
+        "description": "5 V, 5 mW",
+        "tags": ["laser"],
+        "quantity": 2
+    },
+    {
+        "name": "Red laser module 650 nm",
+        "description": "5 V, 5 mW",
+        "tags": ["laser"],
+        "quantity": 1
+    },
+    {
         "name": "Resistor 2M 1% 600MW",
         "description": "",
         "tags": ["resistor"],
         "quantity": 100
+    },
+    {
+        "name": "Rigid shaft coupler 5 mm to 8 mm",
+        "description": "For the NEMA 23 stepper motor",
+        "tags": ["motor"],
+        "quantity": 1
     },
     {
         "name": "Robertsonics WAV Trigger",
@@ -385,15 +457,39 @@
     },
     {
         "name": "Teensy 4.1",
-        "description": "https://www.pjrc.com/store/teensy41.html",
+        "description": "Two with headers and one standard board. https://www.pjrc.com/store/teensy41.html",
         "tags": ["microcontroller"],
-        "quantity": 2
+        "quantity": 3
+    },
+    {
+        "name": "Texas Instruments CC2541 SensorTag development kit",
+        "description": "CC2541DK-SENSOR",
+        "tags": ["sensor"],
+        "quantity": 1
     },
     {
         "name": "TL072ACP",
         "description": "Dual BiFET operational amplifier",
         "tags": ["opamp"],
         "quantity": 4
+    },
+    {
+        "name": "TOPS-030TB2",
+        "description": "Infrared receiver",
+        "tags": ["sensor"],
+        "quantity": 1
+    },
+    {
+        "name": "TOPS-050TB2",
+        "description": "Infrared phototransistor",
+        "tags": ["sensor"],
+        "quantity": 1
+    },
+    {
+        "name": "TSAL7400",
+        "description": "Vishay 940 nm infrared LED, 5 mm",
+        "tags": ["led"],
+        "quantity": 1
     },
     {
         "name": "TSOP4833",
@@ -405,6 +501,12 @@
         "name": "TSOP4838",
         "description": "38 kHz infrared receiver",
         "tags": ["sensor"],
+        "quantity": 1
+    },
+    {
+        "name": "TSUS5402",
+        "description": "Vishay 950 nm infrared LED, 5 mm",
+        "tags": ["led"],
         "quantity": 1
     },
     {
