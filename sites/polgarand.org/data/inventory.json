@@ -36,6 +36,12 @@
         "quantity": 1
     },
     {
+        "name": "47 nF 50 V capacitor",
+        "description": "",
+        "tags": ["capacitor"],
+        "quantity": 10
+    },
+    {
         "name": "74HC00",
         "description": "Quad 2-input NAND gate",
         "tags": ["logic"],
@@ -138,6 +144,18 @@
         "quantity": 1
     },
     {
+        "name": "C320C475K3N5TA91707301",
+        "description": "X8L ceramic capacitor, 4.7 µF 25 V, 10%",
+        "tags": ["capacitor"],
+        "quantity": 20
+    },
+    {
+        "name": "C3X7R 100NA50",
+        "description": "Multilayer ceramic capacitor, 100 nF 50 V, 125°C",
+        "tags": ["capacitor"],
+        "quantity": 10
+    },
+    {
         "name": "CD4011BE",
         "description": "Quad 2-input NAND gate",
         "tags": ["logic"],
@@ -168,6 +186,42 @@
         "quantity": 2
     },
     {
+        "name": "Ceramic capacitor 1 nF 50 V",
+        "description": "",
+        "tags": ["capacitor"],
+        "quantity": 10
+    },
+    {
+        "name": "Ceramic capacitor 1 µF 50 V",
+        "description": "",
+        "tags": ["capacitor"],
+        "quantity": 20
+    },
+    {
+        "name": "Ceramic capacitor 10 µF 25 V",
+        "description": "",
+        "tags": ["capacitor"],
+        "quantity": 40
+    },
+    {
+        "name": "Ceramic capacitor 100 nF 50 V (000226)",
+        "description": "",
+        "tags": ["capacitor"],
+        "quantity": 10
+    },
+    {
+        "name": "Ceramic capacitor 100 nF 50 V (007095)",
+        "description": "",
+        "tags": ["capacitor"],
+        "quantity": 20
+    },
+    {
+        "name": "Ceramic capacitor set 2 pF–100 nF",
+        "description": "",
+        "tags": ["capacitor"],
+        "quantity": 1
+    },
+    {
         "name": "DF15RSMG 360° servo",
         "description": "",
         "tags": ["motor"],
@@ -196,6 +250,18 @@
         "description": "",
         "tags": ["peripheral"],
         "quantity": 1
+    },
+    {
+        "name": "FG16X7R1E225KNT00",
+        "description": "Radial multilayer ceramic capacitor, 2.2 µF 25 V",
+        "tags": ["capacitor"],
+        "quantity": 40
+    },
+    {
+        "name": "FG18X5R1E475KRT06",
+        "description": "Radial multilayer ceramic capacitor, 4.7 µF 25 V",
+        "tags": ["capacitor"],
+        "quantity": 20
     },
     {
         "name": "Flexible shaft coupler 5 mm to 8 mm",
@@ -270,6 +336,36 @@
         "quantity": 4
     },
     {
+        "name": "K101J15C0GF5TH5",
+        "description": "C0G/NP0 ceramic capacitor, 100 pF 50 V, 5%",
+        "tags": ["capacitor"],
+        "quantity": 40
+    },
+    {
+        "name": "K102K15X7RF53L2",
+        "description": "Radial multilayer ceramic capacitor, 1 nF 50 V",
+        "tags": ["capacitor"],
+        "quantity": 40
+    },
+    {
+        "name": "K102K15X7RF5TH5",
+        "description": "X7R ceramic capacitor, 1 nF 50 V, 10%",
+        "tags": ["capacitor"],
+        "quantity": 40
+    },
+    {
+        "name": "K222K15X7RF5TH5",
+        "description": "X7R ceramic capacitor, 2.2 nF 50 V, 10%",
+        "tags": ["capacitor"],
+        "quantity": 20
+    },
+    {
+        "name": "K222K15X7RF5TL2",
+        "description": "Radial multilayer ceramic capacitor, 2.2 nF 50 V",
+        "tags": ["capacitor"],
+        "quantity": 20
+    },
+    {
         "name": "Laser receiver",
         "description": "Unknown model",
         "tags": ["sensor"],
@@ -322,6 +418,30 @@
         "description": "",
         "tags": ["peripheral"],
         "quantity": 2
+    },
+    {
+        "name": "MKS2 PET film capacitor 10 µF 50 V",
+        "description": "5% tolerance, 5 mm lead spacing",
+        "tags": ["capacitor"],
+        "quantity": 10
+    },
+    {
+        "name": "MKS4 PET film capacitor 100 nF 250 V",
+        "description": "5% tolerance, 10 mm lead spacing",
+        "tags": ["capacitor"],
+        "quantity": 10
+    },
+    {
+        "name": "Monolithic ceramic capacitor set 20 pF–1 µF",
+        "description": "TinyTronics 002096",
+        "tags": ["capacitor"],
+        "quantity": 1
+    },
+    {
+        "name": "Murata X7R ceramic capacitor 100 nF 50 V",
+        "description": "10% tolerance, 2.5 mm lead spacing",
+        "tags": ["capacitor"],
+        "quantity": 10
     },
     {
         "name": "NEMA 23 mounting bracket, 57 mm",
@@ -480,6 +600,18 @@
         "quantity": 1
     },
     {
+        "name": "Tantalum capacitor 10 µF 25 V",
+        "description": "2.5 mm lead spacing",
+        "tags": ["capacitor"],
+        "quantity": 10
+    },
+    {
+        "name": "Tantalum capacitor 22 µF 16 V",
+        "description": "2.5 mm lead spacing",
+        "tags": ["capacitor"],
+        "quantity": 10
+    },
+    {
         "name": "TBA 1-0511",
         "description": "Isolated DC-DC Converter",
         "tags": ["power"],
@@ -562,5 +694,11 @@
         "description": "LTE modem for Raspberry Pi",
         "tags": ["peripheral"],
         "quantity": 1
+    },
+    {
+        "name": "X7R ceramic capacitor 100 nF 50 V",
+        "description": "10% tolerance, 5.08 mm lead spacing",
+        "tags": ["capacitor"],
+        "quantity": 20
     }
 ]
