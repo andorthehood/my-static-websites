@@ -1,0 +1,29 @@
+.scrollable-table {
+    overflow-x: scroll;
+}
+
+.scrollable-table table {
+    border-collapse: collapse;
+}
+
+.scrollable-table th,
+.scrollable-table td {
+    border: 2px solid #ccc;
+    white-space: nowrap;
+    padding: 4px 8px;
+}
+
+.scrollable-table th {
+    background: #eeeeee;
+    text-align: center;
+}
+
+.scrollable-table .country-flag {
+    vertical-align: middle;
+}
+
+.scrollable-table .inventory-description {
+    min-width: 24ch;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
