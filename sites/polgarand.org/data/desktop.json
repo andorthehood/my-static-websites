@@ -86,5 +86,10 @@
 		"href": "/lists/reviews",
 		"icon": "pizza.gif",
 		"label": "Reviews"
+	},
+	{
+		"href": "/lists/inventory",
+		"icon": "chip.gif",
+		"label": "Inventory"
 	}
 ]
