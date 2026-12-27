@@ -1,6 +1,7 @@
 [
     {
         "name": "0.96 inch OLED display 128×64 SPI",
+        "icon": "module.gif",
         "description": "One blue and one white.",
         "tags": ["peripheral"],
         "quantity": 2
@@ -13,6 +14,7 @@
     },
     {
         "name": "2.42 inch OLED display 128×64 I2C",
+        "icon": "module.gif",
         "description": "One green and one yellow.",
         "tags": ["peripheral"],
         "quantity": 2
@@ -25,12 +27,14 @@
     },
     {
         "name": "4-channel 5 V relay module KW-1613",
+        "icon": "module.gif",
         "description": "",
         "tags": ["relay"],
         "quantity": 3
     },
     {
         "name": "4-inch HDMI IPS LCD 800×480 WS-12030",
+        "icon": "module.gif",
         "description": "",
         "tags": ["peripheral"],
         "quantity": 1
@@ -43,96 +47,112 @@
     },
     {
         "name": "74HC00",
+        "icon": "chip.gif",
         "description": "Quad 2-input NAND gate",
         "tags": ["logic"],
         "quantity": 3
     },
     {
         "name": "74HC02",
+        "icon": "chip.gif",
         "description": "Quad 2-input NOR gate",
         "tags": ["logic"],
         "quantity": 3
     },
     {
         "name": "74HC08E",
+        "icon": "chip.gif",
         "description": "Quad 2-input AND gate",
         "tags": ["logic"],
         "quantity": 2
     },
     {
         "name": "74HC10",
+        "icon": "chip.gif",
         "description": "Triple 3-input NAND gate",
         "tags": ["logic"],
         "quantity": 2
     },
     {
         "name": "74HC11",
+        "icon": "chip.gif",
         "description": "Triple 3-input AND gate",
         "tags": ["logic"],
         "quantity": 2
     },
     {
         "name": "74HC20",
+        "icon": "chip.gif",
         "description": "Dual 4-input NAND gate",
         "tags": ["logic"],
         "quantity": 2
     },
     {
         "name": "74HC32",
+        "icon": "chip.gif",
         "description": "Quad 2-input OR gate",
         "tags": ["logic"],
         "quantity": 2
     },
     {
         "name": "74HC86",
+        "icon": "chip.gif",
         "description": "Quad 2-input XOR gate",
         "tags": ["logic"],
         "quantity": 3
     },
     {
         "name": "74LS30",
+        "icon": "chip.gif",
         "description": "8-input NAND gate",
         "tags": ["logic"],
         "quantity": 3
     },
     {
         "name": "Adafruit 2167 IR break beam sensor",
+        "icon": "module.gif",
         "description": "3 mm infrared emitter and receiver pair",
         "tags": ["sensor"],
         "quantity": 1
     },
     {
         "name": "Adafruit Standalone AVR ISP Programmer Shield Kit ADA-462",
+        "icon": "module.gif",
         "description": "Arduino shield for programming AVR microcontrollers",
         "tags": ["peripheral"],
         "quantity": 1
     },
     {
         "name": "Arduino Nano A000005",
+        "icon": "module.gif",
         "description": "",
         "tags": ["microcontroller"],
         "quantity": 1
     },
     {
         "name": "Arduino Nano Every (ATMega4809)",
+        "icon": "module.gif",
         "description": "https://store.arduino.cc/products/arduino-nano-every",
         "tags": ["microcontroller"],
         "quantity": 2
     },
     {
         "name": "Arduino Uno R3",
+        "icon": "module.gif",
         "description": "",
         "tags": ["microcontroller"],
         "quantity": 1
     },
     {
         "name": "Arduino UNO Wifi Rev2",
+        "icon": "module.gif",
         "description": "https://store.arduino.cc/products/arduino-uno-wifi-rev2",
         "tags": ["microcontroller"],
         "quantity": 1
     },
     {
         "name": "ATmega328P with Arduino bootloader",
+        "icon": "chip.gif",
         "description": "",
         "tags": ["microcontroller"],
         "quantity": 4
@@ -157,30 +177,35 @@
     },
     {
         "name": "CD4011BE",
+        "icon": "chip.gif",
         "description": "Quad 2-input NAND gate",
         "tags": ["logic"],
         "quantity": 2
     },
     {
         "name": "CD4013BE",
+        "icon": "chip.gif",
         "description": "Dual D-type flip-flop",
         "tags": ["logic"],
         "quantity": 2
     },
     {
         "name": "CD4051BE",
+        "icon": "chip.gif",
         "description": "8-channel analog multiplexer/demultiplexer",
         "tags": ["multiplexer"],
         "quantity": 4
     },
     {
         "name": "CD4070BE",
+        "icon": "chip.gif",
         "description": "Quad 2-input XOR gate",
         "tags": ["logic"],
         "quantity": 2
     },
     {
         "name": "CD4093BE",
+        "icon": "chip.gif",
         "description": "Quad 2-input NAND gate with Schmitt trigger inputs",
         "tags": ["logic"],
         "quantity": 2
@@ -235,18 +260,21 @@
     },
     {
         "name": "Electrosmith Daisy Pod",
+        "icon": "module.gif",
         "description": "https://www.electro-smith.com/daisy/pod",
         "tags": ["peripheral"],
         "quantity": 1
     },
     {
         "name": "Electrosmith Daisy Seed",
+        "icon": "module.gif",
         "description": "1 MB version with headers",
         "tags": ["microcontroller"],
         "quantity": 2
     },
     {
         "name": "Electrosmith STlink V3 Mini Debugger",
+        "icon": "module.gif",
         "description": "",
         "tags": ["peripheral"],
         "quantity": 1
@@ -277,24 +305,28 @@
     },
     {
         "name": "FT232RL USB-to-TTL adapter",
+        "icon": "module.gif",
         "description": "",
         "tags": ["peripheral"],
         "quantity": 1
     },
     {
         "name": "Grove 125kHz RFID reader v1.0",
+        "icon": "module.gif",
         "description": "SS-113020002",
         "tags": ["peripheral"],
         "quantity": 1
     },
     {
         "name": "Grove 2-channel SPDT relay SS-103020132",
+        "icon": "module.gif",
         "description": "",
         "tags": ["relay"],
         "quantity": 1
     },
     {
         "name": "HC-05 Bluetooth module",
+        "icon": "module.gif",
         "description": "",
         "tags": ["peripheral"],
         "quantity": 2
@@ -307,12 +339,14 @@
     },
     {
         "name": "Hobbytronics USB Host v2.4",
+        "icon": "module.gif",
         "description": "USB Host controller, vendor doesn't seem to exist anymore, would be nice to find datasheet for this, it has a PIC24FJ64GB002 microcontroller on it.",
         "tags": ["peripheral"],
         "quantity": 2
     },
     {
         "name": "HP4067 16-channel analog multiplexer/demultiplexer",
+        "icon": "module.gif",
         "description": "https://www.ti.com/lit/ds/symlink/cd74hc4067.pdf",
         "tags": ["multiplexer"],
         "quantity": 6
@@ -325,6 +359,7 @@
     },
     {
         "name": "Intersil 7141L2CJN 18-pin CDIP SRAM",
+        "icon": "chip.gif",
         "description": "",
         "tags": ["memory"],
         "quantity": 1
@@ -373,36 +408,42 @@
     },
     {
         "name": "MC7805ACTG 5 V TO-220",
+        "icon": "chip.gif",
         "description": "Fixed voltage regulator",
         "tags": ["power"],
         "quantity": 10
     },
     {
         "name": "MCP6002-I/P",
+        "icon": "chip.gif",
         "description": "Dual Operational Amplifier",
         "tags": ["opamp"],
         "quantity": 10
     },
     {
         "name": "MCP6004-I/P",
+        "icon": "chip.gif",
         "description": "Quad Operational Amplifier",
         "tags": ["opamp"],
         "quantity": 10
     },
     {
         "name": "MCP6021-I/P",
+        "icon": "chip.gif",
         "description": "Single operational amplifier",
         "tags": ["opamp"],
         "quantity": 12
     },
     {
         "name": "MCP6022-I/P",
+        "icon": "chip.gif",
         "description": "Dual operational amplifier",
         "tags": ["opamp"],
         "quantity": 4
     },
     {
         "name": "MCP6024-I/P",
+        "icon": "chip.gif",
         "description": "Quad operational amplifier",
         "tags": ["opamp"],
         "quantity": 4
@@ -415,6 +456,7 @@
     },
     {
         "name": "MH-SD Card Module",
+        "icon": "module.gif",
         "description": "",
         "tags": ["peripheral"],
         "quantity": 2
@@ -457,12 +499,14 @@
     },
     {
         "name": "OPA1652AID",
+        "icon": "chip.gif",
         "description": "Dual audio operational amplifier",
         "tags": ["opamp"],
         "quantity": 10
     },
     {
         "name": "OPA1654AIDR",
+        "icon": "chip.gif",
         "description": "Quad audio operational amplifier",
         "tags": ["opamp"],
         "quantity": 10
@@ -481,54 +525,63 @@
     },
     {
         "name": "Pirate Audio Line-out PIM-483",
+        "icon": "module.gif",
         "description": "Audio line-out for Raspberry Pi",
         "tags": ["peripheral"],
         "quantity": 1
     },
     {
         "name": "Pisound",
+        "icon": "module.gif",
         "description": "https://blokas.io/pisound/",
         "tags": ["peripheral"],
         "quantity": 1
     },
     {
         "name": "Pololu 3.3V, 500mA Step-Down Voltage Regulator D24V5F3",
+        "icon": "module.gif",
         "description": "https://www.pololu.com/product/2842",
         "tags": ["power"],
         "quantity": 1
     },
     {
         "name": "Pololu 5V, 2.5A Step-Down Voltage Regulator D24V22F5",
+        "icon": "module.gif",
         "description": "https://www.pololu.com/product/2858",
         "tags": ["power"],
         "quantity": 1
     },
     {
         "name": "Pro Micro 5V 16MHz (ATmega32U4)",
+        "icon": "module.gif",
         "description": "Arduino Micro compatible board with ATmega32U4 microcontroller",
         "tags": ["microcontroller"],
         "quantity": 1
     },
     {
         "name": "Raspberr Pi Camera V2.1",
+        "icon": "module.gif",
         "description": "https://www.raspberrypi.com/products/camera-module-v2/",
         "tags": ["peripheral"],
         "quantity": 2
     },
     {
         "name": "Raspberry Pi 1",
+        "icon": "module.gif",
         "description": "Can't believe it's vintage now, still works fine though.",
         "tags": ["microcontroller"],
         "quantity": 1
     },
     {
         "name": "Raspberry Pi 4 Model B (4GB)",
+        "icon": "module.gif",
         "description": "",
         "tags": ["microcontroller"],
         "quantity": 2
     },
     {
         "name": "Raspberry Pi 5 (4GB)",
+        "icon": "module.gif",
         "description": "",
         "tags": ["microcontroller"],
         "quantity": 2
@@ -541,6 +594,7 @@
     },
     {
         "name": "Raspberry Pi Zero WH",
+        "icon": "module.gif",
         "description": "",
         "tags": ["microcontroller"],
         "quantity": 1
@@ -571,12 +625,14 @@
     },
     {
         "name": "Robertsonics WAV Trigger",
+        "icon": "module.gif",
         "description": "https://www.robertsonics.com/wav-trigger/",
         "tags": ["peripheral"],
         "quantity": 1
     },
     {
         "name": "SAA5030",
+        "icon": "chip.gif",
         "description": "Philips Teletext Video Processor IC",
         "tags": ["peripheral"],
         "quantity": 2
@@ -595,6 +651,7 @@
     },
     {
         "name": "SparkFun FTDI Basic Breakout 5 V",
+        "icon": "module.gif",
         "description": "",
         "tags": ["peripheral"],
         "quantity": 1
@@ -625,24 +682,28 @@
     },
     {
         "name": "Teensy 4.0",
+        "icon": "module.gif",
         "description": "https://www.pjrc.com/store/teensy40.html",
         "tags": ["microcontroller"],
         "quantity": 1
     },
     {
         "name": "Teensy 4.1",
+        "icon": "module.gif",
         "description": "Two with headers and one standard board. https://www.pjrc.com/store/teensy41.html",
         "tags": ["microcontroller"],
         "quantity": 3
     },
     {
         "name": "Texas Instruments CC2541 SensorTag development kit",
+        "icon": "module.gif",
         "description": "CC2541DK-SENSOR",
         "tags": ["sensor"],
         "quantity": 1
     },
     {
         "name": "TL072ACP",
+        "icon": "chip.gif",
         "description": "Dual BiFET operational amplifier",
         "tags": ["opamp"],
         "quantity": 4
@@ -685,12 +746,14 @@
     },
     {
         "name": "Unknown breadboard power supply",
+        "icon": "module.gif",
         "description": "Takes 7-12 input voltage, has a switch to select between 3.3V and 5V output, and has a USB port for power input.",
         "tags": ["power"],
         "quantity": 1
     },
     {
         "name": "Waveshare SIM7600E LTE Cat-1 HAT",
+        "icon": "module.gif",
         "description": "LTE modem for Raspberry Pi",
         "tags": ["peripheral"],
         "quantity": 1
