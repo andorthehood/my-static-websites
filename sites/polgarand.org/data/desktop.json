@@ -91,5 +91,10 @@
 		"href": "/lists/inventory",
 		"icon": "chip.gif",
 		"label": "Inventory"
+	},
+	{
+		"href": "/lists/games",
+		"icon": "joystick.gif",
+		"label": "Games"
 	}
 ]

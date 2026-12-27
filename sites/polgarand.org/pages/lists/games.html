@@ -1,0 +1,18 @@
+---
+layout: page
+title: 'Games'
+---
+<nav class="icon-grid" aria-label="Games">
+g    <p>This is a list of PC games I remember playing as a kid.</p>
+    {% for game in data.games %}
+    <a href="{{ game.url }}" class="icon" draggable="false" target="_blank" rel="noopener">
+        <div class="icon-picture">
+            <img src="https://cdn.polgarand.org/windows/32x32/{{ game.icon }}" class="pixelated-2x" width="32"
+                height="32" draggable="false" alt="" />
+            <img class="shortcut pixelated-2x" src="https://cdn.polgarand.org/windows/32x32/overlay_shortcut.gif"
+                width="32" height="32" draggable="false" alt="" aria-hidden="true" />
+        </div>
+        <div class="icon-label">{{ game.title }}</div>
+    </a>
+    {% endfor %}
+</nav>

@@ -204,6 +204,9 @@ h3 {
 	left: 0;
 	right: 0;
 	bottom: 0;
+}
+
+.icon-grid {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 22px;
@@ -212,34 +215,40 @@ h3 {
 	padding: 11px 0;
 }
 
-.desktop .icon {
+.icon-grid .icon {
 	text-decoration: none;
 	text-align: center;
 	width: 180px;
+	overflow-wrap: anywhere;
+}
+
+.icon-grid .icon:hover {
+	text-decoration: none;
+}
+
+.icon-grid .icon .icon-label {
+	color: #000000;
+	display: inline;
+	padding: 0 2px;
+}
+
+.desktop .icon .icon-label {
+	background: #ccccff;
 }
 
 .desktop .icon:active .icon-label {
 	background: #9999cc;
 }
 
-.desktop .icon:hover {
-	text-decoration: none;
-}
-
-.desktop .icon .icon-label {
-	color: #000000;
-	background: #ccccff;
-	display: inline;
-	padding: 0 2px;
-}
-
-.desktop .icon .icon-picture {
+.icon-grid .icon .icon-picture {
 	position: relative;
 }
 
-.desktop .icon .icon-picture .shortcut {
+.icon-grid .icon .icon-picture .shortcut {
 	position: absolute;
-	left: 25%;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
 }
 
 .desktop .icon:nth-child(1) {
