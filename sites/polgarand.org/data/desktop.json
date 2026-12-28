@@ -16,7 +16,7 @@
 	},
 	{
 		"href": "/postmortem",
-		"icon": "ac_plug.gif",
+		"icon": "post_mortem.gif",
 		"label": "Post-mortem"
 	},
 	{
@@ -30,7 +30,7 @@
 		"label": "Privacy Policy"
 	},
 	{
-		"href": "/bookshelf",
+		"href": "/lists/books",
 		"icon": "msgren32_128.gif",
 		"label": "Bookshelf"
 	},
@@ -47,7 +47,7 @@
 		"target": "_blank"
 	},
 	{
-		"href": "/youtube",
+		"href": "/lists/youtube",
 		"icon": "network_television.gif",
 		"label": "TV"
 	},
@@ -57,7 +57,7 @@
 		"label": "Bookmarks"
 	},
 	{
-		"href": "/wikipedia",
+		"href": "/lists/userboxes",
 		"icon": "globe_map.gif",
 		"label": "Wikipedia"
 	},
