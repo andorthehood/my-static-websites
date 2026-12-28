@@ -68,7 +68,7 @@
 		"target": "_blank"
 	},
 	{
-		"href": "/flight-diary",
+		"href": "/lists/flights",
 		"icon": "FLIGHT.gif",
 		"label": "Flights"
 	},
