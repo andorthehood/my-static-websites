@@ -76,6 +76,20 @@
         ]
     },
     {
+        "title": "3-D Frog Man",
+        "year": 1998,
+        "url": "https://questlog.app/games/3-d-frog-man",
+        "icon": "3d_frog_man.gif",
+        "text": []
+    },
+    {
+        "title": "Anno 1602",
+        "year": 1998,
+        "url": "https://en.wikipedia.org/wiki/Anno_1602",
+        "icon": "anno_1602.gif",
+        "text": []
+    },
+    {
         "title": "Re-Volt",
         "year": 1999,
         "url": "https://en.wikipedia.org/wiki/Re-Volt",
