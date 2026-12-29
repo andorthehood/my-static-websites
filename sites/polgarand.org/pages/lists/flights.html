@@ -24,10 +24,10 @@ css: 'tables.scss'
             <tr>
                 <th>{{ forloop.index }}</th>
                 <td>{{flight.date}}</td>
-                <td>{% if flight.from.countryCode %}<img src="https://cdn.polgarand.org/flags/15x10/{{flight.from.countryCode}}.gif" class="country-flag pixelated-2x" width="15" height="10" alt="{{flight.from.countryCode}} flag"> {% endif %}{{flight.from.name}}</td>
-                <td>{% if flight.to.countryCode %}<img src="https://cdn.polgarand.org/flags/15x10/{{flight.to.countryCode}}.gif" class="country-flag pixelated-2x" width="15" height="10" alt="{{flight.to.countryCode}} flag"> {% endif %}{{flight.to.name}}</td>
+                <td>{% if flight.from.countryCode %}<img src="https://cdn.polgarand.org/flags/15x10/{{flight.from.countryCode}}.gif" class="country-flag pixelated-2x" width="15" height="10" alt="{{flight.from.countryCode}} flag" title="{{flight.from.name}}"> {% endif %}{% if flight.from.iata == "NA0" %}{{flight.from.icao}}{% else %}{{flight.from.iata}}{% endif %}</td>
+                <td>{% if flight.to.countryCode %}<img src="https://cdn.polgarand.org/flags/15x10/{{flight.to.countryCode}}.gif" class="country-flag pixelated-2x" width="15" height="10" alt="{{flight.to.countryCode}} flag" title="{{flight.to.name}}"> {% endif %}{% if flight.to.iata == "NA0" %}{{flight.to.icao}}{% else %}{{flight.to.iata}}{% endif %}</td>
                 <td>{{flight.flightNumber}}</td>
-                <td>{{flight.airline.name}}</td>
+                <td>{{flight.airline.icao}}</td>
                 <td>{{flight.aircraft.name}}</td>
                 <td>{% if flight.aircraft.registration %}<a href="https://www.jetphotos.com/registration/{{flight.aircraft.registration}}" target="_blank">{{flight.aircraft.registration}}</a>{% endif %}</td>
                 <td>{{flight.seatNumber}}</td>
