@@ -39,6 +39,13 @@
         ]
     },
     {
+        "title": "Sandwarriors",
+        "year": 1997,
+        "url": "https://www.mobygames.com/game/8164/sandwarriors/",
+        "icon": "sandwarriors.gif",
+        "text": []
+    },
+    {
         "title": "Monster Truck Madness 2",
         "year": 1998,
         "url": "https://en.wikipedia.org/wiki/Monster_Truck_Madness_2",
@@ -87,6 +94,13 @@
         "year": 1998,
         "url": "https://en.wikipedia.org/wiki/Anno_1602",
         "icon": "anno_1602.gif",
+        "text": []
+    },
+    {
+        "title": "Motocross Madness",
+        "year": 1998,
+        "url": "https://en.wikipedia.org/wiki/Motocross_Madness_(1998_video_game)",
+        "icon": "motocross_madness.gif",
         "text": []
     },
     {
@@ -162,6 +176,13 @@
         "text": [
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
         ]
+    },
+    {
+        "title": "1NSANE",
+        "year": 2000,
+        "url": "https://en.wikipedia.org/wiki/Insane_(2000_video_game)",
+        "icon": "1nsane.gif",
+        "text": []
     },
     {
         "title": "Grand Theft Auto III",
