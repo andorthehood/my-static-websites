@@ -1,7 +1,7 @@
 body,
 html {
 	color: #000000;
-	font-family: "avenir next", avenir;
+	font-family: Georgia, serif;
 	font-size: 18px;
 	margin: 0;
 	padding: 0;
@@ -14,11 +14,14 @@ a {
 	text-decoration-color: #999999;
 }
 
-main.article {
+main.article,
+main.index {
 	max-width: 500px;
 	margin: 0 auto;
 	padding: 4rem 1rem;
+}
 
+main.article {
 	h1 {
 		font-size: 1rem;
 		padding: 0 0 2rem 0;
@@ -27,10 +30,6 @@ main.article {
 
 ::selection {
 	background-color: rgba(0, 0, 0, 0.1);
-}
-
-.nowrap {
-	white-space: nowrap;
 }
 
 p {
@@ -51,15 +50,13 @@ ul {
 h1 {
 	font-size: 3rem;
 	line-height: 1;
-	font-family: "Fraunces", "Times New Roman", Times, serif;
 	padding-bottom: 1rem;
-	font-weight: 240;
+	font-weight: normal;
 }
 
 h2 {
 	font-size: 1.5rem;
-	font-family: "Fraunces", "Times New Roman", Times, serif;
-	font-weight: 240;
+	font-weight: normal;
 	padding-bottom: 1rem;
 	line-height: 1;
 }
@@ -79,23 +76,20 @@ article h2 {
 }
 
 main.index {
-	margin: 0 auto;
-	padding: 6rem 0 4rem 0;
-	max-width: 1280px;
+	overflow-wrap: anywhere;
 
-	header {
-		height: 24rem;
+	h1 {
+		font-size: clamp(2rem, 12vw, 3rem);
+	}
+
+	ul {
+		padding-bottom: 0;
 	}
 }
 
-.cols {
-	display: flex;
-	gap: 2rem;
-	flex-direction: row;
-}
-
-.col {
-	flex: 1;
+main.index header,
+main.index section {
+	margin-bottom: 3rem;
 }
 
 @media(max-width:1024px) {
