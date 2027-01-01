@@ -1,5 +1,141 @@
 [
   {
+    "date": "2027-01-17",
+    "flightNumber": "W61371",
+    "from": {
+      "name": "Warsaw / Chopin (Okecie)",
+      "iata": "WAW",
+      "icao": "EPWA",
+      "countryCode": "pl"
+    },
+    "to": {
+      "name": "Eindhoven / Eindhoven",
+      "iata": "EIN",
+      "icao": "EHEH",
+      "countryCode": "nl"
+    },
+    "depTime": "",
+    "arrTime": "",
+    "duration": "",
+    "airline": {
+      "name": "Wizz Air",
+      "iata": "W6",
+      "icao": "WZZ"
+    },
+    "aircraft": {
+      "name": "",
+      "icao": "",
+      "registration": ""
+    },
+    "seatNumber": "",
+    "seatType": "0",
+    "flightClass": "economy",
+    "flightReason": "0",
+    "note": ""
+  },
+  {
+    "date": "2027-01-15",
+    "flightNumber": "W61372",
+    "from": {
+      "name": "Eindhoven / Eindhoven",
+      "iata": "EIN",
+      "icao": "EHEH",
+      "countryCode": "nl"
+    },
+    "to": {
+      "name": "Warsaw / Chopin (Okecie)",
+      "iata": "WAW",
+      "icao": "EPWA",
+      "countryCode": "pl"
+    },
+    "depTime": "",
+    "arrTime": "",
+    "duration": "",
+    "airline": {
+      "name": "Wizz Air",
+      "iata": "W6",
+      "icao": "WZZ"
+    },
+    "aircraft": {
+      "name": "",
+      "icao": "",
+      "registration": ""
+    },
+    "seatNumber": "",
+    "seatType": "0",
+    "flightClass": "economy",
+    "flightReason": "0",
+    "note": ""
+  },
+  {
+    "date": "2026-09-19",
+    "flightNumber": "5F5737",
+    "from": {
+      "name": "Chișinău / Chișinău International",
+      "iata": "RMO",
+      "icao": "LUKK",
+      "countryCode": "md"
+    },
+    "to": {
+      "name": "Amsterdam / Schiphol",
+      "iata": "AMS",
+      "icao": "EHAM",
+      "countryCode": "nl"
+    },
+    "depTime": "",
+    "arrTime": "",
+    "duration": "",
+    "airline": {
+      "name": "FlyOne",
+      "iata": "5F",
+      "icao": "FIA"
+    },
+    "aircraft": {
+      "name": "Airbus A321",
+      "icao": "A321",
+      "registration": "ER-00001"
+    },
+    "seatNumber": "",
+    "seatType": "0",
+    "flightClass": "economy",
+    "flightReason": "0",
+    "note": ""
+  },
+  {
+    "date": "2026-09-12",
+    "flightNumber": "W43072",
+    "from": {
+      "name": "Eindhoven / Eindhoven",
+      "iata": "EIN",
+      "icao": "EHEH",
+      "countryCode": "nl"
+    },
+    "to": {
+      "name": "Bucharest / Henri Coanda",
+      "iata": "OTP",
+      "icao": "LROP",
+      "countryCode": "ro"
+    },
+    "depTime": "",
+    "arrTime": "",
+    "duration": "",
+    "airline": {
+      "name": "Wizz Air Malta",
+      "iata": "W4",
+      "icao": "WMT"
+    },
+    "aircraft": {
+      "name": "Airbus A321neo",
+      "icao": "A21N",
+      "registration": "9H-WDT"
+    },
+    "seatNumber": "",
+    "seatType": "0",
+    "flightClass": "economy",
+    "flightReason": "0",
+    "note": ""
+  },
+  {
     "date": "2026-08-08",
     "flightNumber": "HV6918",
     "from": {
@@ -100,6 +236,74 @@
     "flightClass": "economy",
     "flightReason": "0",
     "note": "Operated by Lauda Europe"
+  },
+  {
+    "date": "2026-01-12",
+    "flightNumber": "W61371",
+    "from": {
+      "name": "Warsaw / Chopin (Okecie)",
+      "iata": "WAW",
+      "icao": "EPWA",
+      "countryCode": "pl"
+    },
+    "to": {
+      "name": "Eindhoven / Eindhoven",
+      "iata": "EIN",
+      "icao": "EHEH",
+      "countryCode": "nl"
+    },
+    "depTime": "",
+    "arrTime": "",
+    "duration": "",
+    "airline": {
+      "name": "Wizz Air",
+      "iata": "W6",
+      "icao": "WZZ"
+    },
+    "aircraft": {
+      "name": "Airbus A321neo",
+      "icao": "A21N",
+      "registration": "9H-WDS"
+    },
+    "seatNumber": "",
+    "seatType": "0",
+    "flightClass": "economy",
+    "flightReason": "0",
+    "note": ""
+  },
+  {
+    "date": "2026-01-09",
+    "flightNumber": "W61372",
+    "from": {
+      "name": "Eindhoven / Eindhoven",
+      "iata": "EIN",
+      "icao": "EHEH",
+      "countryCode": "nl"
+    },
+    "to": {
+      "name": "Warsaw / Chopin (Okecie)",
+      "iata": "WAW",
+      "icao": "EPWA",
+      "countryCode": "pl"
+    },
+    "depTime": "",
+    "arrTime": "",
+    "duration": "",
+    "airline": {
+      "name": "Wizz Air",
+      "iata": "W6",
+      "icao": "WZZ"
+    },
+    "aircraft": {
+      "name": "Airbus A321neo",
+      "icao": "A21N",
+      "registration": "9H-WAD"
+    },
+    "seatNumber": "",
+    "seatType": "0",
+    "flightClass": "economy",
+    "flightReason": "0",
+    "note": ""
   },
   {
     "date": "2025-12-13",
